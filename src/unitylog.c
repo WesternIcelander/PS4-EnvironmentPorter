@@ -25,7 +25,8 @@ static struct {
 } g_kinds[KINDS];
 static int g_kind_count;
 
-// The message without what is quoted in it ('…'), so messages naming different objects count as one kind.
+// The message without what is quoted in it ('…') and without digits, so messages naming different objects or
+// carrying different numbers (times, ids) count as one kind.
 static void kind_key(const char *text, char *key, size_t size)
 {
     size_t k = 0;
@@ -35,7 +36,7 @@ static void kind_key(const char *text, char *key, size_t size)
             quoted = !quoted;
             continue;
         }
-        if (!quoted)
+        if (!quoted && (*p < '0' || *p > '9'))
             key[k++] = *p;
     }
     key[k] = 0;

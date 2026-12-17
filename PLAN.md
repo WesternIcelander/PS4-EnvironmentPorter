@@ -37,8 +37,8 @@ release; each user converts their own PC install. The plugin works without Custo
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md, PS4 lock hook |
 | Feasibility | ✅ `docs/recon/environments.md` |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
-| Work | Steps 1–8 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. Next: step 9 (play 5580e) |
-| Plugin | Skeleton, registration and scene loading done (steps 6–8) |
+| Work | Steps 1–9 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. 5580e plays in it (step 9, the proof of concept). Next: step 10 (Halloween2026) |
+| Plugin | Skeleton, registration, scene loading and the proof of concept done (steps 6–9) |
 
 ## Approach
 
@@ -183,6 +183,13 @@ on, the tool version, and the components dropped.
      results screen and the menu without a crash. Crashes during this step reset the console's player data.
 9. **Proof of concept: play 5580e** (No One Knows) in HipHopMixtape2 on the console. Lights react to the map,
    colors right, no crash on leaving the level. Screenshot, then quit. Commit and push.
+   - ✅ On the console (2026-12-17), through CustomMaps with no environment override (the map names
+     HipHopMixtape2Environment): Solo → All Songs → search (Chroma's `tools/fpfc-start-level.js`), Hard (the first
+     difficulty), No Fail. **The map plays in Hip Hop Mixtape 2**: lasers, hands and clouds switch and move with the
+     lightshow (v4 map, `Common.lightshow.dat`); the colors are the map's own scheme (notes `E50649` / `485567`,
+     lights `F29429` orange, white walls). Left at 45 s through the pause menu, back on the level's details, no crash;
+     the plugin's log has no Unity errors from the scene. Screenshot kept locally (`out/screenshots/`, not in git).
+     **The proof of concept works.**
 10. **Halloween2026.** No missing classes; depends on `theweekndenvironment` too.
 11. **The environments with missing classes, components dropped:** Prism, Prodigy, RockMixtape2, Grid, Coldplay
     (Texture3D; LutAzure and LaserGlowSprite2Wider converted from the user's PC `sharedassets` into its own bundle)
