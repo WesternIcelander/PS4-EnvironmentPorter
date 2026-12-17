@@ -1,0 +1,26 @@
+#pragma once
+// The game's classes and methods the plugin uses (CUSA12878 2.04), looked up by name once IL2CPP is up. Each method's
+// address is checked against the IL2CPP dump (../Analysis/CUSA12878-2.04/il2cpp/redux/cs/il2cpp.cs), so a different
+// game version shows up in the log instead of as a crash.
+
+#include "bridge/il2cpp_bridge.h"
+
+typedef struct {
+    Il2CppClass *EnvironmentsListModel, *EnvironmentInfoSO, *SceneInfo, *AssetBundle, *AssetBundleCreateRequest;
+    const MethodInfo *EnvironmentsListModel_ctor;                   // (IEnumerable<EnvironmentInfoSO>)
+    const MethodInfo *EnvironmentsListModel_CreateFromAddressables; // ()
+    const MethodInfo *EnvironmentsListModel_GetEnvironmentInfoBySerializedName;
+    const MethodInfo *AssetBundle_LoadFromFileAsync;                // (string path)
+    const MethodInfo *AssetBundle_LoadAssetAsync;                   // (string name, System.Type type)
+    const MethodInfo *AssetBundle_Unload;                           // (bool unloadAllLoadedObjects)
+    const MethodInfo *AssetBundleCreateRequest_get_assetBundle;
+} Game;
+
+extern Game g_game;
+
+// Field offsets (dump).
+#define ELM_ENV_INFOS    0x10 // EnvironmentsListModel._envInfos: EnvironmentInfoSO[]
+#define ELM_ENV_INFO_MAP 0x28 // EnvironmentsListModel._envInfoMap: Dictionary<string, EnvironmentInfoSO>
+
+// Looks everything up. Returns the number of lookups that failed or didn't match the dump (0 = all good).
+int game_lookup(void);

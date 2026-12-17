@@ -37,7 +37,7 @@ release; each user converts their own PC install. The plugin works without Custo
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md, PS4 lock hook |
 | Feasibility | ✅ `docs/recon/environments.md` |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
-| Converter | Steps 1–5 done: layouts file, reader and writer, object conversion, textures, `converter/convert.js`. Next: step 6 (plugin skeleton) |
+| Converter | Steps 1–5 done: layouts file, reader and writer, object conversion, textures, `converter/convert.js`. Step 6 (plugin skeleton) built; its console check is pending (the PS4 was in use) |
 | Plugin | Not started |
 
 ## Approach
@@ -134,6 +134,13 @@ on, the tool version, and the components dropped.
 6. **Plugin skeleton.** Build setup from `../BeatSaverDownloader` (`Makefile`, `docker/build.sh SHARED=../Shared`),
    entry, title check, log file, name lookups. Loads with CustomMaps and without it; nothing happens when
    `/data/beatsaber/environments/` is empty.
+   - Built (`docker/build.sh` → `bin/environmentporter.prx`). `src/main.c`: title check, log
+     `/data/beatsaber/environmentporter.log` (`[EP]`), bridge. `src/envs.c`: reads each
+     `environments/<name>/environment.json` (CustomMaps' `json.c`, compiled in from the submodule) and checks its
+     bundles exist. `src/game.c`: classes and methods for steps 7–8 by name, each address checked against the dump.
+     With no environments it doesn't even look anything up. CustomMaps is only reported.
+   - **To check on the console:** logs with no environments folder (idle), with HipHopMixtape2 uploaded (lookups
+     all match, "ready"), with and without `custommaps.prx` in `plugins.ini`.
 7. **Register the environment.** Recon: how `EnvironmentsListModel` is built and when, and where the game reads
    `EnvironmentInfoSO`s (selection, level detail, `GetEnvironmentInfoBySerializedName`). Load the bundle
    (`LoadFromFileAsync`, the PS4 has no sync `LoadFromFile`), add its `EnvironmentInfoSO` before CustomMaps' lookup.
