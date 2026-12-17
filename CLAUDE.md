@@ -28,9 +28,8 @@ This was step 14 of CustomMaps (`../CustomMaps/PLAN.md`); Siggi gave it its own 
   1. Convert it.
   2. Load it from the plugin.
   3. Play that map in it on the console.
-- **First write `PLAN.md`** with the steps, and agree it with Siggi.
-- **Open decision:** the converter needs the PS4's layouts (type trees). The tool could read them from the user's
-  console over FTP, or ship them (structure only, no game content). Ask Siggi once it matters.
+- **`PLAN.md` is the roadmap** (agreed with Siggi 2026-12-17), with his decisions: public release, PS4 layouts shipped
+  as a structure-only layouts file (no copyrighted game content), missing classes dropped first and implemented later.
 
 ## Where things are
 
