@@ -37,8 +37,8 @@ release; each user converts their own PC install. The plugin works without Custo
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md, PS4 lock hook |
 | Feasibility | ✅ `docs/recon/environments.md` |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
-| Converter | Steps 1–5 done: layouts file, reader and writer, object conversion, textures, `converter/convert.js`. Steps 1–7 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered on the console. Next: step 8 (load the scene) |
-| Plugin | Not started |
+| Work | Steps 1–8 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. Next: step 9 (play 5580e) |
+| Plugin | Skeleton, registration and scene loading done (steps 6–8) |
 
 ## Approach
 
@@ -161,6 +161,26 @@ on, the tool version, and the components dropped.
 8. **Load the scene.** Recon: how the game loads environment scenes (`SceneInfo._sceneName`, the scene transition
    path, Addressables). Make the shared bundles it depends on loaded (Addressables), then load our scene from our
    bundle. Check on the console: the scene loads, the log has no missing script or shader errors.
+   - ✅ Recon (PS4 dump): the game loads environment scenes by scene name through Addressables
+     (`ZenjectSceneLoader.LoadSceneFromAddressablesAsync` → `Addressables.LoadSceneAsync`), which looks the key up with
+     `AddressablesImpl.GetResourceLocations(key, type, out locations)`.
+   - `src/loader.c` builds, per environment, a `SceneProvider` location for the scene (`ResourceLocationBase`, kept in a
+     private `ResourceLocationMap`) whose dependencies are the game's own locations of the PS4 bundles ours use
+     (`environment.json` `ps4Bundles`, found in the game's catalog; `Locate` returns an `IResourceLocation[]`), so
+     Addressables loads and counts them as for its own scenes. It hooks `GetResourceLocations` and answers our scene
+     names from that map; everything else goes to the original. **Adding the map with
+     `Addressables.AddResourceLocator` crashed the game in the menu** (~8 s after reaching it, no input), so it isn't.
+   - `src/unitylog.c` copies Unity's log messages (Debug.Log and the engine's errors) into the plugin's log
+     (`Application.CallLogCallback` hook, an empty `logMessageReceived` handler registered); repeated messages are
+     counted, not repeated. On a retail console Unity's output goes nowhere else.
+   - **Missing scripts:** the first scene loads reported every MonoBehaviour's script missing, then crashed on a
+     ZenjectException (`LightWithIdManager` unresolved). On PC (Unity 6) a scene's MonoScripts are local copies in its
+     sharedAssets file; on the PS4 they are in the MonoScripts bundle, and the scene's `PreloadData` lists every
+     MonoScript the scene uses so Unity loads them first. The converter now adds them (and the MonoScripts bundle to
+     its dependencies); see `docs/conversion.md`.
+   - On the console (2026-12-17), environment override = Hip Hop Mixtape 2, $100 Bills: **the scene loads and renders**
+     (speakers, hands, boombox, lasers); no missing script or shader messages; the level runs and leaves to the
+     results screen and the menu without a crash. Crashes during this step reset the console's player data.
 9. **Proof of concept: play 5580e** (No One Knows) in HipHopMixtape2 on the console. Lights react to the map,
    colors right, no crash on leaving the level. Screenshot, then quit. Commit and push.
 10. **Halloween2026.** No missing classes; depends on `theweekndenvironment` too.

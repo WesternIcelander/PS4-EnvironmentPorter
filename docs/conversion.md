@@ -37,6 +37,12 @@ The `AssetBundle` objects are written after everything else, since conversion ad
 - Objects a rule adds go at the end of their owner's preload range: the PS4's SceneInfos are in their
   EnvironmentInfoSO's range, not in the container.
 
+A scene's `PreloadData` (in its sharedAssets file) is also written last. On PC the scene's MonoScripts are local
+copies in the sharedAssets file and load with it; the converter drops them. On the PS4, `PreloadData.m_Assets` lists
+every MonoScript the scene bundle's files use (sorted by path id, grouped by file like the other entries), so Unity
+loads them before the scene's objects; without them every script in the scene is missing. Its `m_Dependencies` are
+the bundle's (as above).
+
 Before writing, the tool re-reads what it built and fails on: an object that doesn't read back to its size, an
 external that is neither ours, a PS4 bundle (layouts file) nor built-in, stream data outside its `.resS`, an unknown
 dependency, not exactly one scene, or a scene not named after `_serializedName`. All 7 bundled environments pass.

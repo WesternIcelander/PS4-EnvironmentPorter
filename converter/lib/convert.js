@@ -165,7 +165,43 @@ class Converter {
     const out = files.map(f => ({ cab: f.cab, sf: this.convertFile(f.cab, f.sf) }));
     out.resources = [...this.resources].map(([name, r]) => ({ name, data: Buffer.concat(r.parts) }));
     for (const f of out) if (f.sf._assetBundle) this.finishAssetBundle(f, out);
+    for (const f of out) if (f.sf._preloadData) this.finishPreloadData(f, out);
     return out;
+  }
+
+  // The files of f's bundle (CAB names), and the bundles they reference: the union of the archive externals of those
+  // files minus their own, lowercased and sorted (the PS4's AssetBundle and PreloadData dependencies).
+  bundleFiles(f, all) {
+    const bundle = this.pc.cabIndex.get(f.cab);
+    const own = new Set(all.filter(g => this.pc.cabIndex.get(g.cab) === bundle).map(g => g.cab));
+    const deps = new Set();
+    for (const g of all) if (own.has(g.cab)) for (const e of g.sf.externals) if (e.path.startsWith('archive:/') && !own.has(e.cab)) deps.add(e.cab.toLowerCase());
+    return { own, deps: [...deps].sort() };
+  }
+
+  // A scene's PreloadData (in its sharedAssets file), written last. On PC the scene's MonoScripts are local copies in
+  // the sharedAssets file, loaded with it; on the PS4 they are in the MonoScripts bundle, and PreloadData lists every
+  // one the scene's files use (sorted by path id, grouped by file like the other entries) so Unity loads them before
+  // the scene's objects. Without them every script in the scene is missing. Its dependencies are the bundle's.
+  finishPreloadData(f, all) {
+    const { index, value, tree, externalIndex } = f.sf._preloadData; delete f.sf._preloadData;
+    const { own, deps } = this.bundleFiles(f, all);
+    const scripts = new Map(); // 'cab:pathID' -> { cab, pathID }
+    for (const g of all) if (own.has(g.cab)) for (const sc of g.sf.scripts) {
+      const cab = sc.file === 0 ? g.cab : g.sf.externals[sc.file - 1].cab;
+      scripts.set(cab + ':' + sc.id, { cab, pathID: BigInt(sc.id) });
+    }
+    const have = new Set(value.m_Assets.map(a => a.m_FileID + ':' + a.m_PathID));
+    let added = 0;
+    for (const { cab, pathID } of [...scripts.values()].sort((a, b) => (a.pathID < b.pathID ? -1 : a.pathID > b.pathID ? 1 : 0))) {
+      const p = { m_FileID: externalIndex(cab), m_PathID: pathID };
+      if (!have.has(p.m_FileID + ':' + p.m_PathID)) { value.m_Assets.push(p); added++; }
+    }
+    // Stable: entries stay grouped by file in external order, the existing ones in their order.
+    value.m_Assets = value.m_Assets.map((a, i) => ({ a, i })).sort((x, y) => x.a.m_FileID - y.a.m_FileID || x.i - y.i).map(x => x.a);
+    value.m_Dependencies = deps;
+    this.report.preloadScripts = (this.report.preloadScripts || 0) + added;
+    f.sf.objects[index].data = writeObject(value, tree, true);
   }
 
   // The AssetBundle object, written last: its dependencies are the bundles its files reference (as on the PS4: the
@@ -173,11 +209,8 @@ class Converter {
   // the PS4's MonoScripts. Objects a rule added go into their owner's preload range (the PS4's SceneInfos are there).
   finishAssetBundle(f, all) {
     const { index, value, tree } = f.sf._assetBundle; delete f.sf._assetBundle;
-    const bundle = this.pc.cabIndex.get(f.cab);
-    const own = new Set(all.filter(g => this.pc.cabIndex.get(g.cab) === bundle).map(g => g.cab));
-    const deps = new Set();
-    for (const g of all) if (own.has(g.cab)) for (const e of g.sf.externals) if (e.path.startsWith('archive:/') && !own.has(e.cab)) deps.add(e.cab.toLowerCase());
-    value.m_Dependencies = [...deps].sort();
+    const { own, deps } = this.bundleFiles(f, all);
+    value.m_Dependencies = deps;
     for (const g of all) if (own.has(g.cab)) for (const a of g.sf._added || []) {
       if (g.cab !== f.cab) throw new Error('added object outside the AssetBundle file: not handled');
       const owner = value.m_Container.find(x => x.second.asset.m_FileID === 0 && x.second.asset.m_PathID === a.owner);
@@ -277,8 +310,10 @@ class Converter {
         rule({ pc: pcValue, value, pathID: o.pathID, cab, pcSf, out, converter: this, layouts: L,
           addObject: (scriptName, v, pathID) => added.push({ scriptName, v, pathID, owner: o.pathID }), externalIndex });
       }
+      const deferred = o.classID === 142 || o.classID === 150;
       if (o.classID === 142) out._assetBundle = { index: out.objects.length, value: stripMarks(value), tree: st }; // finishAssetBundle
-      out.objects.push({ pathID: o.pathID, typeIndex: typeFor(o.classID, name, entry), data: o.classID === 142 ? null : writeObject(stripMarks(value), st, true) });
+      if (o.classID === 150) out._preloadData = { index: out.objects.length, value: stripMarks(value), tree: st, externalIndex }; // finishPreloadData
+      out.objects.push({ pathID: o.pathID, typeIndex: typeFor(o.classID, name, entry), data: deferred ? null : writeObject(stripMarks(value), st, true) });
     }
     for (const a of added) {
       const entry = L.scripts[a.scriptName]; const ms = entry.monoScript;
