@@ -12,6 +12,7 @@
 #include "custommaps.h"
 #include "envs.h"
 #include "game.h"
+#include "loader.h"
 #include "log.h"
 
 #define attr_public __attribute__((visibility("default")))
@@ -29,7 +30,14 @@ attr_public uint32_t g_pluginVersion = EP_VERSION;
 static volatile int g_lookups_failed = -1;
 
 // Runs on the game's main thread right after il2cpp_init returns, before any managed code.
-static void on_runtime_ready(void) { g_lookups_failed = game_lookup(); }
+static void on_runtime_ready(void)
+{
+    g_lookups_failed = game_lookup();
+    if (g_lookups_failed == 0 && loader_install() != 0) {
+        LOG("hooking EnvironmentsListModel failed");
+        g_lookups_failed = 1;
+    }
+}
 
 static void *attr_entry main_thread(void *arg)
 {
@@ -43,9 +51,9 @@ static void *attr_entry main_thread(void *arg)
     else if (!bridge_wait_ready(120 * 1000))
         LOG("IL2CPP not ready: staying idle");
     else if (g_lookups_failed != 0)
-        LOG("%d game lookups failed: staying idle", g_lookups_failed);
+        LOG("%d game lookups or hooks failed: staying idle", g_lookups_failed);
     else
-        LOG("ready: %d environments (loading comes in later steps)", g_env_count);
+        LOG("ready: %d environments, loaded when the game builds its environment list", g_env_count);
 
     // Only reported: the plugin doesn't need CustomMaps (custom levels are what use these environments).
     custommaps_api_version_fn cm = (custommaps_api_version_fn)custommaps_find("custommaps_api_version");

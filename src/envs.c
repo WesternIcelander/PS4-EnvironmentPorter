@@ -106,9 +106,8 @@ static int read_manifest(const char *folder, EnvEntry *e)
     const JsonNode *scene = json_get(root, "scene"), *info = json_get(root, "environmentInfo");
     if (!copy_str(e->serialized_name, sizeof(e->serialized_name), json_get_str(root, "serializedName")) || !scene ||
         !copy_str(e->scene_name, sizeof(e->scene_name), json_get_str(scene, "name")) || !info ||
-        !json_get_str(info, "pathID"))
+        !copy_str(e->info_asset, sizeof(e->info_asset), json_get_str(info, "asset")))
         goto done;
-    e->environment_info_path_id = strtoll(json_get_str(info, "pathID"), NULL, 10);
     const JsonNode *bundles = json_get(root, "bundles"), *deps = json_get(root, "ps4Bundles");
     if (!bundles || bundles->type != JSON_ARRAY || !deps || deps->type != JSON_ARRAY)
         goto done;
@@ -129,7 +128,11 @@ static int read_manifest(const char *folder, EnvEntry *e)
         if (d->type != JSON_STRING || e->ps4_bundle_count >= ENV_PS4_DEPS ||
             !copy_str(e->ps4_bundles[e->ps4_bundle_count++], sizeof(e->ps4_bundles[0]), d->str))
             goto done;
-    ok = e->bundle_count > 0;
+    e->info_bundle = -1;
+    for (int i = 0; i < e->bundle_count; i++)
+        if (json_get_str(info, "bundle") && strcmp(e->bundles[i], json_get_str(info, "bundle")) == 0)
+            e->info_bundle = i;
+    ok = e->bundle_count > 0 && e->info_bundle >= 0;
 done:
     json_free(&j);
     if (!ok)

@@ -65,7 +65,7 @@ function check(env, files) {
     for (const x of b.files) ours.add(x.path);
     read.push({ f, b });
   }
-  const ps4Cabs = new Set(); let env_ = null; let scene = null; let objects = 0;
+  const ps4Cabs = new Set(); let env_ = null; let scene = null; let objects = 0; const containers = new Map(); // pathID -> path
   for (const { f, b } of read) {
     const res = new Map(b.files.filter(x => isResource(x.path)).map(x => [x.path, x.data.length]));
     for (const x of b.files) {
@@ -89,6 +89,7 @@ function check(env, files) {
           if (n === undefined || Number(sd.offset) + sd.size > n) fail(`${x.path}: ${v.m_Name} stream data outside ${sd.path}`);
         }
         if (o.classID === 142) {
+          for (const c of v.m_Container) if (c.second.asset.m_FileID === 0) containers.set(c.second.asset.m_PathID.toString(), c.first);
           for (const d of v.m_Dependencies) if (![...ours].some(p => p.toLowerCase() === d) && !Object.keys(L.bundles).some(c => c.toLowerCase() === d)) fail(`${f.name}: dependency ${d} unknown`);
           if (v.m_IsStreamedSceneAssetBundle) {
             if (v.m_SceneHashes.length !== 1) fail(`${f.name}: ${v.m_SceneHashes.length} scenes`);
@@ -103,13 +104,14 @@ function check(env, files) {
     }
   }
   if (!env_) fail('no EnvironmentInfoSO');
+  const asset = containers.get(env_.pathID); if (!asset) fail('the EnvironmentInfoSO is not in its bundle\'s container');
   if (!scene) fail('no scene bundle');
   const sceneName = path.basename(scene.path, '.unity');
   if (sceneName !== env_.serializedName) fail(`scene ${sceneName} is not ${env_.serializedName}`);
   return {
     format: 1,
     serializedName: env_.serializedName,
-    environmentInfo: { bundle: env_.bundle, pathID: env_.pathID },
+    environmentInfo: { bundle: env_.bundle, asset, pathID: env_.pathID }, // asset: its container path, to load it by
     scene: { name: sceneName, path: scene.path, bundle: scene.bundle },
     bundles: files.map(f => f.name),
     // The PS4 game's bundles these reference: loaded (by the game or the plugin) before ours are used.

@@ -7,13 +7,15 @@
 
 typedef struct {
     Il2CppClass *EnvironmentsListModel, *EnvironmentInfoSO, *SceneInfo, *AssetBundle, *AssetBundleCreateRequest;
+    Il2CppClass *AssetBundleRequest;
     const MethodInfo *EnvironmentsListModel_ctor;                   // (IEnumerable<EnvironmentInfoSO>)
     const MethodInfo *EnvironmentsListModel_CreateFromAddressables; // ()
     const MethodInfo *EnvironmentsListModel_GetEnvironmentInfoBySerializedName;
     const MethodInfo *AssetBundle_LoadFromFileAsync;                // (string path)
     const MethodInfo *AssetBundle_LoadAssetAsync;                   // (string name, System.Type type)
     const MethodInfo *AssetBundle_Unload;                           // (bool unloadAllLoadedObjects)
-    const MethodInfo *AssetBundleCreateRequest_get_assetBundle;
+    const MethodInfo *AssetBundleCreateRequest_get_assetBundle;     // blocks until loaded
+    const MethodInfo *AssetBundleRequest_get_asset;                 // blocks until loaded
 } Game;
 
 extern Game g_game;
@@ -21,6 +23,9 @@ extern Game g_game;
 // Field offsets (dump).
 #define ELM_ENV_INFOS    0x10 // EnvironmentsListModel._envInfos: EnvironmentInfoSO[]
 #define ELM_ENV_INFO_MAP 0x28 // EnvironmentsListModel._envInfoMap: Dictionary<string, EnvironmentInfoSO>
+#define EIS_SERIALIZED_NAME 0x30 // EnvironmentInfoSO._serializedName: string
+#define LIST_ITEMS 0x10 // List<T>._items: T[]
+#define LIST_SIZE  0x18 // List<T>._size: int
 
 // Looks everything up. Returns the number of lookups that failed or didn't match the dump (0 = all good).
 int game_lookup(void);

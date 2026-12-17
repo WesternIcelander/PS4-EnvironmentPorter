@@ -27,7 +27,7 @@ prefixes, default `hiphopmixtape2environment`; `--out` defaults to `out/`, which
 - **The converted bundles**, one per PC bundle, named without the hash (`hiphopmixtape2environment_assets_all.bundle`,
   `…_scenes_all.bundle`). Same CAB names, file order and file flags as PC (and as the PS4's own environments, which
   are split the same way); engine 2022.3.33f1; LZ4 blocks of 128 KiB.
-- **`environment.json`**: `serializedName`, `environmentInfo` (bundle and path id of the EnvironmentInfoSO),
+- **`environment.json`**: `serializedName`, `environmentInfo` (the EnvironmentInfoSO: bundle, container path to load it by, path id),
   `scene` (name, path, bundle), `bundles` (ours, in load order) and `ps4Bundles`: the PS4 game's bundles ours
   reference, which have to be loaded before ours are used (Unity resolves them by CAB name among loaded bundles).
 

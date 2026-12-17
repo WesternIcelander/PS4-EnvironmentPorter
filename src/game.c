@@ -22,6 +22,7 @@ static const ClassLookup CLASSES[] = {
     {&g_game.SceneInfo, "", "SceneInfo"},
     {&g_game.AssetBundle, "UnityEngine", "AssetBundle"},
     {&g_game.AssetBundleCreateRequest, "UnityEngine", "AssetBundleCreateRequest"},
+    {&g_game.AssetBundleRequest, "UnityEngine", "AssetBundleRequest"},
 };
 
 static const MethodLookup METHODS[] = {
@@ -35,6 +36,7 @@ static const MethodLookup METHODS[] = {
     {&g_game.AssetBundle_Unload, "UnityEngine", "AssetBundle", "Unload", 1, 0x02DE1EA0},
     {&g_game.AssetBundleCreateRequest_get_assetBundle, "UnityEngine", "AssetBundleCreateRequest", "get_assetBundle", 0,
      0x02DE1F60},
+    {&g_game.AssetBundleRequest_get_asset, "UnityEngine", "AssetBundleRequest", "get_asset", 0, 0x01A76870},
 };
 
 int game_lookup(void)

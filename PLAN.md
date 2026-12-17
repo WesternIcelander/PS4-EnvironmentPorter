@@ -37,7 +37,7 @@ release; each user converts their own PC install. The plugin works without Custo
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md, PS4 lock hook |
 | Feasibility | ✅ `docs/recon/environments.md` |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
-| Converter | Steps 1–5 done: layouts file, reader and writer, object conversion, textures, `converter/convert.js`. Steps 1–6 done: layouts file, reader and writer, object conversion, textures, `converter/convert.js`, plugin skeleton. Next: step 7 (register the environment) |
+| Converter | Steps 1–5 done: layouts file, reader and writer, object conversion, textures, `converter/convert.js`. Steps 1–7 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered on the console. Next: step 8 (load the scene) |
 | Plugin | Not started |
 
 ## Approach
@@ -146,6 +146,18 @@ on, the tool version, and the components dropped.
    `EnvironmentInfoSO`s (selection, level detail, `GetEnvironmentInfoBySerializedName`). Load the bundle
    (`LoadFromFileAsync`, the PS4 has no sync `LoadFromFile`), add its `EnvironmentInfoSO` before CustomMaps' lookup.
    Check: the 5580e map shows HipHopMixtape2 instead of the default in the CustomMaps log/detail.
+   - ✅ Recon (PC 1.40.6 source, PS4 dump): `EnvironmentsAsyncInstaller` loads every `EnvironmentInfo`-labelled asset
+     through Addressables, then `InstallBindings` binds `new EnvironmentsListModel(_environmentInfos)` (a
+     `List<EnvironmentInfoSO>`); the constructor sorts by `order` and builds the name map and the normal-environment
+     lists. On the console it runs twice per start (~16 s and ~22 s).
+   - `src/loader.c` hooks that constructor: the first time, it loads our bundles with `LoadFromFileAsync` and the
+     blocking `AssetBundleCreateRequest.assetBundle`, then the EnvironmentInfoSO by its container path
+     (`environment.json` `environmentInfo.asset`) with `LoadAssetAsync` + the blocking `AssetBundleRequest.asset`
+     (GC handles keep them). Each time it adds ours to the list before the original runs (skipping names the game
+     has). Then it checks `GetEnvironmentInfoBySerializedName` finds ours.
+   - On the console (2026-12-17): **the PS4 loads our converted bundles** (both, ~5 ms); the model has 45
+     environments and finds HipHopMixtape2 by name; CustomMaps' probe lists it, and CustomMaps builds 5580e after
+     it's there (so its name lookup finds it instead of falling back). The game reaches the menu normally.
 8. **Load the scene.** Recon: how the game loads environment scenes (`SceneInfo._sceneName`, the scene transition
    path, Addressables). Make the shared bundles it depends on loaded (Addressables), then load our scene from our
    bundle. Check on the console: the scene loads, the log has no missing script or shader errors.

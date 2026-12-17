@@ -15,7 +15,8 @@ typedef struct {
     int bundle_count;
     char ps4_bundles[ENV_PS4_DEPS][112];        // the PS4 game's bundles ours reference
     int ps4_bundle_count;
-    long long environment_info_path_id;         // the EnvironmentInfoSO, in bundles[0]
+    char info_asset[192];                       // the EnvironmentInfoSO's container path in bundles[info_bundle]
+    int info_bundle;
 } EnvEntry;
 
 extern EnvEntry g_envs[ENVS_MAX];

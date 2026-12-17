@@ -72,7 +72,8 @@ test('convert.js: HipHopMixtape2 bundles pass the offline checks, manifest as th
   const m = r.manifest;
   assert.strictEqual(m.serializedName, 'HipHopMixtape2Environment');
   assert.deepStrictEqual(m.bundles, ['hiphopmixtape2environment_assets_all.bundle', 'hiphopmixtape2environment_scenes_all.bundle']);
-  assert.strictEqual(m.scene.name, 'HipHopMixtape2Environment'); assert.strictEqual(m.scene.bundle, m.bundles[1]);
+  assert.strictEqual(m.scene.name, 'HipHopMixtape2Environment');
+  assert.match(m.environmentInfo.asset, /\/HipHopMixtape2EnvironmentInfo\.asset$/); assert.strictEqual(m.scene.bundle, m.bundles[1]);
   assert.ok(m.ps4Bundles.some(b => /_monoscripts_/.test(b)), 'depends on the PS4 MonoScripts');
   // AssetBundle objects: dependencies are the other bundles' CABs; the SceneInfo is in its EnvironmentInfo's preload range.
   const files = r.files.map(f => U.readBundle(f.data).files);
