@@ -118,14 +118,33 @@ function readSerialized(buf, common) {
 // Resolve a file index (0 = this file, n = externals[n-1]) to a CAB name.
 function fileCab(sf, cab, fileIndex) { return fileIndex === 0 ? cab : sf.externals[fileIndex - 1].cab; }
 
-// Deserialize an object with its type tree into a JS value.
-function readObject(obj, le = true) {
-  const tree = obj.type.tree; if (!tree) throw new Error('no type tree');
+// Children of each node of a type tree (indices), cached on the tree.
+function treeKids(tree) {
+  if (tree.kids) return tree.kids;
+  const kids = tree.map(() => []); const stack = [];
+  tree.forEach((n, i) => { while (stack.length && tree[stack[stack.length - 1]].level >= n.level) stack.pop(); if (stack.length) kids[stack[stack.length - 1]].push(i); stack.push(i); });
+  Object.defineProperty(tree, 'kids', { value: kids }); return kids;
+}
+
+const ALIGN = 0x4000;
+const BYTE_TYPES = ['UInt8', 'char', 'SInt8'];
+// The managed reference type a ReferencedObjectData is read with: refTypes entry for its ReferencedManagedType.
+function findRefType(refTypes, t) {
+  if (!t || t.class === '') return null; // terminator / null reference: no data
+  const rt = refTypes.find(x => x.klass === t.class && x.ns === t.ns && x.asm === t.asm);
+  if (!rt) throw new Error(`managed reference type ${t.ns}.${t.class} (${t.asm}) not in the file`);
+  return rt;
+}
+
+// Deserialize an object with its type tree into a JS value. 64-bit integers are BigInts, byte arrays and
+// TypelessData are Buffers, strings that aren't valid UTF-8 stay Buffers. refTypes: the file's managed reference
+// types (for ManagedReferencesRegistry).
+function readObject(obj, le = true, refTypes = []) {
+  if (!obj.type.tree) throw new Error('no type tree');
   const r = new Reader(obj.data, le);
-  const kids = tree.map(() => []);
-  { const stack = []; tree.forEach((n, i) => { while (stack.length && tree[stack[stack.length - 1]].level >= n.level) stack.pop(); if (stack.length) kids[stack[stack.length - 1]].push(i); stack.push(i); }); }
-  function read(idx) {
-    const n = tree[idx]; let v; let align = (n.meta & 0x4000) !== 0;
+  function read(tree, idx) {
+    const kids = treeKids(tree);
+    const n = tree[idx]; let v; let align = (n.meta & ALIGN) !== 0;
     switch (n.type) {
       case 'SInt8': v = r.i8(); break;
       case 'UInt8': case 'char': v = r.u8(); break;
@@ -138,26 +157,37 @@ function readObject(obj, le = true) {
       case 'UInt64': case 'unsigned long long': case 'FileSize': v = r.u64(); break;
       case 'float': v = r.f32(); break;
       case 'double': v = r.f64(); break;
-      case 'string': { const len = r.i32(); v = r.b.toString('utf8', r.p, r.p + len); r.p += len; const ch = kids[idx]; if (ch.length && (tree[ch[0]].meta & 0x4000)) align = true; break; }
-      case 'TypelessData': { const len = r.i32(); v = r.bytes(len); break; }
+      case 'string': {
+        const raw = r.bytes(r.i32()); const s = raw.toString('utf8');
+        v = Buffer.byteLength(s) === raw.length && Buffer.from(s).equals(raw) ? s : Buffer.from(raw);
+        const ch = kids[idx]; if (ch.length && (tree[ch[0]].meta & ALIGN)) align = true; break;
+      }
+      case 'TypelessData': v = r.bytes(r.i32()); break;
+      case 'ReferencedObject': {
+        // { rid, type, data }: data is laid out by the referenced class's own tree.
+        v = {}; for (const c of kids[idx]) {
+          if (tree[c].type === 'ReferencedObjectData') { const rt = findRefType(refTypes, v.type); v[tree[c].name] = rt ? read(rt.tree, 0) : null; }
+          else v[tree[c].name] = read(tree, c);
+        }
+        break;
+      }
       default: {
         const ch = kids[idx];
         if (ch.length === 1 && tree[ch[0]].type === 'Array') {
-          const arr = ch[0]; const ac = kids[arr]; const len = r.i32();
-          if (tree[arr].meta & 0x4000) align = true;
-          const el = ac[1]; const et = tree[el];
-          if (['UInt8', 'char', 'SInt8'].includes(et.type) && !kids[el].length) v = r.bytes(len);
-          else { v = []; for (let k = 0; k < len; k++) v.push(read(el)); }
+          const arr = ch[0]; const el = kids[arr][1]; const len = r.i32();
+          if (tree[arr].meta & ALIGN) align = true;
+          if (BYTE_TYPES.includes(tree[el].type) && !kids[el].length) v = r.bytes(len);
+          else { v = []; for (let k = 0; k < len; k++) v.push(read(tree, el)); }
         } else if (n.type === 'Array' || (n.flags & 1)) {
-          const ac = kids[idx]; const len = r.i32(); v = []; for (let k = 0; k < len; k++) v.push(read(ac[1]));
-        } else { v = {}; for (const c of ch) v[tree[c].name] = read(c); }
+          const len = r.i32(); v = []; for (let k = 0; k < len; k++) v.push(read(tree, kids[idx][1]));
+        } else { v = {}; for (const c of ch) v[tree[c].name] = read(tree, c); }
       }
     }
     if (align) r.align(4);
     return v;
   }
-  const value = read(0);
+  const value = read(obj.type.tree, 0);
   return { value, consumed: r.p, size: obj.data.length };
 }
 
-module.exports = { lz4, Reader, readCommonStrings, readBundle, readTypeTree, readSerialized, readObject, fileCab, stripArchive };
+module.exports = { lz4, Reader, readCommonStrings, readBundle, readTypeTree, readSerialized, readObject, treeKids, findRefType, fileCab, stripArchive, ALIGN, BYTE_TYPES };

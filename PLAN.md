@@ -37,7 +37,7 @@ release; each user converts their own PC install. The plugin works without Custo
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md, PS4 lock hook |
 | Feasibility | ✅ `docs/recon/environments.md` |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
-| Converter | Step 1 done: PS4 layouts file (`converter/data/ps4-layouts.json`). Next: step 2 (reader and writer) |
+| Converter | Steps 1–2 done: PS4 layouts file, reader and writer (byte-identical round trip). Next: step 3 (object conversion) |
 | Plugin | Not started |
 
 ## Approach
@@ -79,11 +79,19 @@ on, the tool version, and the components dropped.
      user's own PC player at run time, not shipped.
    - `tools/layouts/coverage.js` against PC 1.44.2: every Unity class the 8 environments use is covered; the only
      scripts without a layout are the 14 classes the PS4 lacks. HipHopMixtape2, Halloween2026, Halloween2 complete.
-2. **Reader and writer.** `converter/` (Node, no packages), from `unityfs.js`:
-   - Reader: clean up, explain and fix the `MonoBehaviour`s that come up 4 bytes short (likely managed references).
-   - Writer: SerializedFile v22 and UnityFS (LZ4 blocks).
-   - Test: read a PS4 bundle from `../GameDump`, write it back, read it again: same objects. Byte-identical if
-     practical.
+2. ✅ **Reader and writer.** Done 2026-12-17. `converter/lib/unityfs.js` (reading) and `converter/lib/writer.js`
+   (objects, SerializedFile v22, UnityFS with LZ4), Node, no packages.
+   - **The 4 bytes short** were managed references: `LightGroupSO._countProvider` points into a
+     `ManagedReferencesRegistry`, whose `ReferencedObjectData` is laid out by the referenced class's own tree from the
+     file's ref types (`LightGroupCountProviderDefault`, one int). All 109k objects of the PC environments and
+     265k of the PS4 now read to exactly their size. The PS4 bundles have no managed references at all.
+   - **Byte-identical round trip:** every PS4 object, all 207 serialized files and the content of all 138 bundles
+     write back identically (`converter/test/roundtrip.test.js`, `FULL=1` for all, ~25 s; skipped without
+     `../GameDump`). Layout rules learnt from the PS4's files: object table sorted by path id, data in table order
+     at 8-byte boundaries (one monoscripts file differs: the test keeps original order there), data at a 16-byte
+     boundary; bundles: 128 KiB blocks, blocks info after the header, zero hash, files back to back.
+   - Our LZ4 is a simple greedy one: 15% larger than Unity's LZ4HC (84 vs 73 MB on 4 environments). Whether the PS4
+     loads bundles we write is checked in step 8.
 3. **Object conversion.** Walk the PC type tree and the PS4 one together: same fields by name, defaults for missing
    ones (`m_ForcedFallbackFormat` etc.), drop new ones (ray tracing, mesh LOD, `_nextGroupId`), type renames
    (`PPtr<PhysicsMaterial>` → `PPtr<PhysicMaterial>`), `EnvironmentInfoSO` (`_sceneInfo`), `LightGroupSO` (managed
