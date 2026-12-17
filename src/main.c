@@ -29,25 +29,19 @@ attr_public uint32_t g_pluginVersion = EP_VERSION;
 static volatile int g_lookups_failed = -1;
 
 // Runs on the game's main thread right after il2cpp_init returns, before any managed code.
-static void on_runtime_ready(void)
-{
-    if (g_env_count == 0)
-        return; // nothing to load: stay out of the game
-    g_lookups_failed = game_lookup();
-}
+static void on_runtime_ready(void) { g_lookups_failed = game_lookup(); }
 
 static void *attr_entry main_thread(void *arg)
 {
-    // The environments first (file reads only), so on_runtime_ready knows whether there's anything to do.
-    envs_scan();
+    // The environments first (file reads only): with none, the plugin doesn't touch the game at all.
     // Then the bridge, before il2cpp_init runs.
-    int have_bridge = bridge_start(120 * 1000, on_runtime_ready);
-    if (!have_bridge)
+    int have_bridge = envs_scan() > 0 && bridge_start(120 * 1000, on_runtime_ready);
+    if (g_env_count == 0)
+        LOG("no environments: staying idle");
+    else if (!have_bridge)
         LOG("IL2CPP bridge unavailable: staying idle");
     else if (!bridge_wait_ready(120 * 1000))
         LOG("IL2CPP not ready: staying idle");
-    else if (g_env_count == 0)
-        LOG("no environments: staying idle");
     else if (g_lookups_failed != 0)
         LOG("%d game lookups failed: staying idle", g_lookups_failed);
     else
