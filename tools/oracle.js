@@ -20,14 +20,22 @@ const psCommon = L.commonStrings.join('\0') + '\0';
 
 const pc = new PcGame(PC);
 const psFiles = new Map(); // CAB -> { sf, env }
+const psRes = new Map(); // resource file name -> data
+const T = require('../converter/lib/textures');
+// Bytes of a tiled texture that hold texels (1) rather than tile padding (0): the PS4's padding holds leftovers.
+function textureMask(v) {
+  let n = 0, w = v.m_Width, h = v.m_Height;
+  for (let m = 0; m < v.m_MipCount; m++) { n += T.linearSize(v.m_TextureFormat, w, h); w = Math.max(1, w >> 1); h = Math.max(1, h >> 1); }
+  return T.toPS4({ format: v.m_TextureFormat, width: v.m_Width, height: v.m_Height, mips: v.m_MipCount }, Buffer.alloc(n, 0xff));
+}
 for (const f of fs.readdirSync(PSDIR)) {
   const env = (f.match(/^([a-z0-9]+environment)_/) || [])[1];
   if (!env || fs.statSync(path.join(PSDIR, f)).size === 0) continue;
-  for (const x of U.readBundle(path.join(PSDIR, f)).files) if (!isResource(x.path)) psFiles.set(x.path, { sf: U.readSerialized(x.data, psCommon), env });
+  for (const x of U.readBundle(path.join(PSDIR, f)).files) if (!isResource(x.path)) psFiles.set(x.path, { sf: U.readSerialized(x.data, psCommon), env }); else psRes.set(x.path, x.data);
 }
 const envs = args.length ? args : [...new Set([...psFiles.values()].map(v => v.env))].sort();
 
-const diffs = {}; const ex = {}; const tot = { objects: 0, same: 0, pcOnly: {}, psOnly: {}, files: 0, externalsDiffer: 0 };
+const diffs = {}; const ex = {}; const tot = { texData: {}, objects: 0, same: 0, pcOnly: {}, psOnly: {}, files: 0, externalsDiffer: 0 };
 const count = (m, k, n = 1) => { m[k] = (m[k] || 0) + n; };
 const show = v => typeof v === 'bigint' ? v + 'n' : Buffer.isBuffer(v) ? `<${v.length} bytes>` : JSON.stringify(v, (k, x) => typeof x === 'bigint' ? x + 'n' : Buffer.isBuffer(x) ? `<${x.length} bytes>` : x)?.slice(0, 120);
 function diff(a, b, key, where, ra, rb) {
@@ -75,12 +83,26 @@ for (const env of envs) {
       if (bid === undefined) { count(tot.pcOnly, x.cls); if (!ex['only ours ' + x.cls]) ex['only ours ' + x.cls] = env + ' ' + k; continue; }
       seenB.add(bid); tot.objects++;
       bad = false; diff(x.v, B.objs.get(bid).v, x.cls, `${env} ${k}`, refOf(side.ours, A), refOf(side.ps, B)); if (!bad) tot.same++;
+      // Texture data end to end: through the rebuilt resource files, against the PS4's (padding inside tiles ignored).
+      const y = B.objs.get(bid).v;
+      if ((x.cls === 'Texture2D' || x.cls === 'Cubemap') && x.v.m_TextureFormat === y.m_TextureFormat && x.v.m_Width === y.m_Width && x.v.m_Height === y.m_Height) {
+        const get = (v, res) => v.m_StreamData.size ? res(v.m_StreamData.path.split('/').pop()).subarray(Number(v.m_StreamData.offset), Number(v.m_StreamData.offset) + v.m_StreamData.size) : v['image data'];
+        const da = get(x.v, n => out.resources.find(r => r.name === n).data), db = get(y, n => psRes.get(n));
+        let same = da.length === db.length;
+        if (same && x.v.m_IsPreProcessed) {
+          const mask = textureMask(x.v);
+          for (let i = 0; i < da.length; i++) if (mask[i] && da[i] !== db[i]) { same = false; break; }
+        } else if (same) same = da.equals(db);
+        count(tot.texData, `${x.cls} ${x.v.m_IsPreProcessed ? 'tiled' : 'in PC layout'} ${same ? 'same' : 'DIFFERENT'}`);
+        if (!same) (ex['texture data differs'] ||= []).push(`${env} ${k}`);
+      }
     }
     for (const [id, k] of B.keys) if (!seenB.has(id)) { const c = B.objs.get(id).cls; count(tot.psOnly, c); if (!ex['only PS4 ' + c]) ex['only PS4 ' + c] = env + ' ' + k; }
   }
   process.stdout.write('.');
 }
 console.log(`\n${envs.length} environments, ${tot.files} files, externals differ in ${tot.externalsDiffer}; objects compared ${tot.objects}, identical ${tot.same}`);
-console.log('only in ours (by class):', JSON.stringify(tot.pcOnly)); console.log('only on PS4 (by class):', JSON.stringify(tot.psOnly));
+console.log('texture data:', JSON.stringify(tot.texData)); console.log('only in ours (by class):', JSON.stringify(tot.pcOnly)); console.log('only on PS4 (by class):', JSON.stringify(tot.psOnly));
 for (const [k, n] of Object.entries(diffs).sort((a, b) => b[1] - a[1])) console.log(`${String(n).padStart(7)}  ${k}${examples ? '\n           ' + ex[k] : ''}`);
 for (const [k, v] of Object.entries(ex)) if (/^only |^externals/.test(k)) console.log(k + ': ' + v);
+if (ex['texture data differs']) console.log('texture data differs: ' + ex['texture data differs'].join(', '));

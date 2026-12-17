@@ -29,9 +29,36 @@ Result (2026-12-17): 211k objects compared, 96.6% identical. The rest:
 - **Version drift** (PS4 2.04 is about PC 1.40; the environments changed since): shadow and probe flags on ~2,000
   renderers, layers, enabled flags, colors, track definitions, some meshes moved to shared bundles, components added
   (`SetParticleSystemSeed`), Avatar string table order. Not conversion errors; the converted values are PC 1.44's.
-- **Textures and their data** (`m_IsPreProcessed`, sizes, `.resS` offsets): step 4.
+- **Textures:** format choices of the PS4 build (e.g. DXT5 → Alpha8 in Britney, 59 textures; ours keep PC's
+  format), and `.resS` offsets (ours are in object order). Texture data: see Textures.
 - **Material keywords:** by design, see rules.
 - **AssetBundle preload tables and dependencies:** the PS4's builds list a few more; ours are PC's.
+
+## Textures
+
+The PS4 stores most textures **tiled** (`m_IsPreProcessed` true): blocks (pixels, or 4×4 blocks for BC formats) in
+8×8 tiles, Morton order inside a tile, tiles in rows, each mip padded to whole tiles. `converter/lib/textures.js`
+does the same. Worked out against the textures both platforms have (`tools/texoracle.js`, by format):
+
+| Case | PS4 | Checked |
+|---|---|---|
+| BC7, DXT1, DXT5, RGBA32 | tiled | 192 + 19 + 34 + 31 identical (2 BC7 differ by content) |
+| Alpha8, R8 (8-bit) | tiled; the tile pitch is rounded up to 2 tiles (16 pixels) | 4 + 2 (1 differs by content) |
+| RGB24 | tiled, 4 bytes a pixel (RGBX, X = 0xFF); format stays RGB24 | 119 |
+| Small mips | each mip at least 256 bytes (matters for 8-bit formats) | in the above |
+| Non-power-of-two sizes | PC layout (`m_IsPreProcessed` false) | 4 RGB24 + 8 RGBA32 (1 differs by content) |
+| Cubemaps | PC layout | 84 RGB24 + 2 DXT1 |
+| Crunched (DXT5Crunched) | PC layout | 2 |
+| Readable textures | PC layout (TextMeshPro atlases) | survey only |
+
+Tile padding isn't compared: the PS4's holds leftover bytes, ours zeros; it's never sampled. Texture3D, BC4/5/6H and
+half/float formats have no PS4 example, so they stay in PC layout, which the PS4 loads (it lays out textures with
+`m_IsPreProcessed` false itself). The 7 bundled environments use only checked cases, plus one Texture3D in Coldplay.
+
+Streamed data (textures, meshes) goes into a new `.resS` of the same name, 16-byte aligned (the PS4's are 16, 256 or
+4096; tiled textures at 16 exist), with `m_StreamData`, `m_CompleteImageSize` and `m_IsPreProcessed` updated. End to
+end through the rebuilt `.resS` (`tools/oracle.js`), 497 of 501 textures are identical to the PS4's; the 4 others are
+content edits between versions (95, 4 and 6 texels; LightDotsGlow re-encoded).
 
 ## Rules (from the oracle)
 

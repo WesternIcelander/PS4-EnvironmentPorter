@@ -10,6 +10,7 @@
 // - Class-specific rules (lib/rules.js) handle what can't be done by name.
 const { readObject, treeKids, fileCab, BYTE_TYPES } = require('./unityfs');
 const { writeObject } = require('./writer');
+const { convertTexture } = require('./textures');
 
 const NUM = new Set(['SInt8', 'UInt8', 'char', 'bool', 'SInt16', 'short', 'UInt16', 'unsigned short', 'SInt32', 'int', 'UInt32',
   'unsigned int', 'Type*', 'SInt64', 'long long', 'UInt64', 'unsigned long long', 'FileSize', 'float', 'double']);
@@ -102,7 +103,7 @@ function mapPtrs(t, i, v, fn, key) {
   return v;
 }
 
-const emptyReport = () => ({ addedObjects: {}, droppedObjects: {}, stubbed: {}, dropped: {}, defaulted: {}, retyped: {}, nulledRefs: {}, unresolved: {}, unresolvedRefs: [], builtinRefs: {}, removedComponents: 0, rules: {} });
+const emptyReport = () => ({ textures: {}, addedObjects: {}, droppedObjects: {}, stubbed: {}, dropped: {}, defaulted: {}, retyped: {}, nulledRefs: {}, unresolved: {}, unresolvedRefs: [], builtinRefs: {}, removedComponents: 0, rules: {} });
 
 class Converter {
   // layouts: converter/data/ps4-layouts.json; pc: PcGame; rules: { name: fn(ctx) } (lib/rules.js).
@@ -160,7 +161,23 @@ class Converter {
       if (groupTargets.has(key)) { this.stubSet.add(key); count(this.report.stubbed, name + ' -> ' + STUB_CLASS); }
       else { this.droppedSet.add(key); count(this.report.droppedObjects, name); }
     }
-    return files.map(f => ({ cab: f.cab, sf: this.convertFile(f.cab, f.sf) }));
+    this.resources = new Map(); // resource file name -> { parts, size }
+    const out = files.map(f => ({ cab: f.cab, sf: this.convertFile(f.cab, f.sf) }));
+    out.resources = [...this.resources].map(([name, r]) => ({ name, data: Buffer.concat(r.parts) }));
+    return out;
+  }
+
+  // Streamed data (textures, meshes): copied into the new resource file of the same name, 16-byte aligned (as the
+  // PS4's), textures converted on the way. Returns the new { offset, size }.
+  streamData(sd, convert) {
+    const name = sd.path.split('/').pop();
+    const src = this.pc.resource(name).subarray(Number(sd.offset), Number(sd.offset) + sd.size);
+    if (src.length !== sd.size) throw new Error(`${name}: ${sd.size} bytes at ${sd.offset} out of range`);
+    const data = convert ? convert(src) : src;
+    let r = this.resources.get(name); if (!r) this.resources.set(name, r = { parts: [], size: 0 });
+    const pad = (16 - (r.size % 16)) % 16; if (pad) { r.parts.push(Buffer.alloc(pad)); r.size += pad; }
+    const offset = r.size; r.parts.push(data); r.size += data.length;
+    return { offset: BigInt(offset), size: data.length };
   }
 
   convertFile(cab, pcSf) {
@@ -224,6 +241,11 @@ class Converter {
         value.m_Component = value.m_Component.filter(c => !c.component._dropped);
         this.report.removedComponents += before - value.m_Component.length;
       }
+      // Data: textures converted (tiled where the PS4 tiles), streamed data moved into the new resource files.
+      const isTexture = o.classID === 28 || o.classID === 89 || o.classID === 117;
+      const tex = isTexture ? src => { const d = convertTexture(o.classID, value, src); count(this.report.textures, `${name} ${value.m_IsPreProcessed ? 'tiled' : 'in PC layout'}`); return d; } : null;
+      if (value.m_StreamData && value.m_StreamData.size > 0) Object.assign(value.m_StreamData, this.streamData(value.m_StreamData, tex));
+      else if (tex && value['image data']) value['image data'] = tex(value['image data']);
       const rule = this.rules[name];
       if (rule) {
         count(this.report.rules, name);

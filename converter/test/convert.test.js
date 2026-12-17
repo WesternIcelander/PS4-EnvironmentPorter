@@ -33,7 +33,7 @@ test('incompatible types fail loudly', () => {
 // Converts real environments from the PC install (not in git): skipped without it. BS_PC = the PC Beat Saber folder.
 const PC = process.env.BS_PC || 'D:/Software/SteamLibrary/steamapps/common/Beat Saber';
 const havePc = fs.existsSync(path.join(PC, 'UnityPlayer.dll'));
-test('HipHopMixtape2 and Halloween2026 convert completely', { skip: !havePc && 'no PC install (BS_PC)' }, () => {
+test('HipHopMixtape2 and Halloween2026 convert completely, with their textures', { skip: !havePc && 'no PC install (BS_PC)' }, () => {
   const U = require('../lib/unityfs'); const { PcGame, isResource } = require('../lib/pcgame'); const { Converter } = require('../lib/convert');
   const { writeSerialized } = require('../lib/writer'); const RULES = require('../lib/rules'); const L = require('../data/ps4-layouts.json');
   const pc = new PcGame(PC); const common = L.commonStrings.join('\0') + '\0';
@@ -51,5 +51,16 @@ test('HipHopMixtape2 and Halloween2026 convert completely', { skip: !havePc && '
       for (const o of back.objects) { const r = U.readObject(o, true); assert.strictEqual(r.consumed, r.size); objects++; }
     }
     assert.ok(objects > 8000, env + ': ' + objects + ' objects');
+    // Streamed data: every texture and mesh points into the new resource file, the textures tiled.
+    const T = require('../lib/textures'); const res = new Map(out.resources.map(r => [r.name, r.data])); let streamed = 0;
+    for (const { sf } of out) for (const o of U.readSerialized(writeSerialized(sf, common), common).objects) {
+      if (![28, 43, 89, 117].includes(o.classID)) continue;
+      const v = U.readObject(o, true).value; const sd = v.m_StreamData; if (!sd || !sd.size) continue; streamed++;
+      const data = res.get(sd.path.split('/').pop()); assert.ok(data, sd.path);
+      assert.ok(Number(sd.offset) % 16 === 0 && Number(sd.offset) + sd.size <= data.length, env + ': ' + v.m_Name);
+      if (v.m_IsPreProcessed) assert.strictEqual(sd.size, v.m_CompleteImageSize, v.m_Name);
+    }
+    assert.ok(streamed > 20, env + ': ' + streamed + ' streamed objects');
+    assert.ok(c.report.textures['Texture2D tiled'] > 10, env + ': ' + JSON.stringify(c.report.textures));
   }
 });

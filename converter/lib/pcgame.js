@@ -58,6 +58,11 @@ class PcGame {
     }
     return this._files.get(cab);
   }
+  // A resource file (.resS, .resource) by name, from whichever bundle has it.
+  resource(name) {
+    const b = this.cabIndex.get(name); if (!b) throw new Error('no PC bundle has ' + name);
+    return this.bundle(b).files.find(y => y.path === name).data;
+  }
   // Full class name ("Namespace.Class") of the MonoScript at cab:pathID, or null.
   monoScript(cab, pathID) {
     const key = cab + ':' + pathID;

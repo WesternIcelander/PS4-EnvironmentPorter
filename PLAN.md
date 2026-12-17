@@ -37,7 +37,7 @@ release; each user converts their own PC install. The plugin works without Custo
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md, PS4 lock hook |
 | Feasibility | ✅ `docs/recon/environments.md` |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
-| Converter | Steps 1–3 done: layouts file, reader and writer, object conversion. Next: step 4 (textures) |
+| Converter | Steps 1–4 done: layouts file, reader and writer, object conversion, textures. Next: step 5 (convert HipHopMixtape2) |
 | Plugin | Not started |
 
 ## Approach
@@ -109,9 +109,17 @@ on, the tool version, and the components dropped.
    - All 7 bundled environments convert and re-read with PS4 layouts; HipHopMixtape2 and Halloween2026 with
      nothing dropped and every reference resolved (`converter/test/convert.test.js`). Coldplay's only unresolved
      references are the 2 known textures (step 11).
-4. **Textures.** Tiling for the formats HipHopMixtape2 uses first, then all of them: non-power-of-two, RGB24
-   (4 bytes per pixel on PS4), Alpha8 small mips, cubemaps, format 63, Texture3D. Check each against textures that
-   exist on both platforms (as the recon did for BC7/DXT).
+4. **Textures.** ✅ `converter/lib/textures.js`; details in `docs/conversion.md` (Textures).
+   - Tiled like the PS4's builds: 2D, power-of-two, not readable, in a checked format (Alpha8, R8, RGB24, RGBA32,
+     DXT1, DXT5, BC7). RGB24 is stored as RGBX; 8-bit formats have a pitch of 2 tiles; each mip takes at least 256
+     bytes. Cubemaps, non-power-of-two, crunched and other formats stay in PC layout, as the PS4's do.
+   - Checked against every texture both platforms have (`tools/texoracle.js`, and end to end through the rebuilt
+     `.resS` in `tools/oracle.js`): 497 of 501 identical; the 4 others are content edits (a few texels, one
+     re-encode). The tiling choice agrees with the PS4's for all of them.
+   - The converter rebuilds each `.resS` (16-byte aligned, as the PS4's), with new `m_StreamData` offsets and sizes,
+     `m_IsPreProcessed` and `m_CompleteImageSize`. The 7 bundled environments need only the checked cases (one
+     Texture3D in Coldplay, kept in PC layout).
+   - Not covered (no PS4 example; they'd stay in PC layout): BC4, BC5, BC6H, half and float formats tiled.
 5. **Convert HipHopMixtape2.** `node converter/convert.js` writes `out/`. Offline checks of step 3 pass; the
    bundle's CAB name, dependencies and scene path are what the plugin will expect.
 6. **Plugin skeleton.** Build setup from `../BeatSaverDownloader` (`Makefile`, `docker/build.sh SHARED=../Shared`),
