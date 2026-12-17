@@ -6,33 +6,76 @@
 #include "game.h"
 #include "log.h"
 
-#define MAX_LINES 3000 // per game start; the log file is truncated at each start
+// Unity can repeat one message thousands of times (a missing script per component). Each distinct message (with the
+// game object's name taken out) is logged the first REPEATS times, then counted; the counts are logged every
+// SUMMARY_EVERY repeats. Errors and exceptions are always logged in full while there is room.
+#define KINDS 64
+#define REPEATS 3
+#define SUMMARY_EVERY 500
+#define MAX_LINES 4000 // per game start; the log file is truncated at each start
 
 typedef void (*call_log_fn)(Il2CppString *msg, Il2CppString *stack, int32_t type, bool main_thread,
                             const MethodInfo *mi);
 static call_log_fn orig_call_log;
-static volatile int g_lines;
+static int g_lines;
 static int g_started;
+static struct {
+    char key[96];
+    int count;
+} g_kinds[KINDS];
+static int g_kind_count;
+
+// The message without what is quoted in it ('…'), so messages naming different objects count as one kind.
+static void kind_key(const char *text, char *key, size_t size)
+{
+    size_t k = 0;
+    int quoted = 0;
+    for (const char *p = text; *p && k + 1 < size; p++) {
+        if (*p == '\'') {
+            quoted = !quoted;
+            continue;
+        }
+        if (!quoted)
+            key[k++] = *p;
+    }
+    key[k] = 0;
+}
 
 static void hook_call_log(Il2CppString *msg, Il2CppString *stack, int32_t type, bool main_thread, const MethodInfo *mi)
 {
     static const char *types[] = {"error", "assert", "warning", "log", "exception"};
     if (g_lines < MAX_LINES) {
-        char text[400], where[160];
+        char text[400], where[160], key[96];
         bridge_string_utf8(msg, text, sizeof(text));
         char *nl = strchr(text, '\n');
         if (nl)
             *nl = 0;
-        where[0] = 0;
-        if (type != 3 && stack) { // first frame of the stack trace for problems
-            bridge_string_utf8(stack, where, sizeof(where));
-            nl = strchr(where, '\n');
-            if (nl)
-                *nl = 0;
+        kind_key(text, key, sizeof(key));
+        int k = 0;
+        while (k < g_kind_count && strcmp(g_kinds[k].key, key) != 0)
+            k++;
+        if (k == g_kind_count && k < KINDS) {
+            strcpy(g_kinds[k].key, key);
+            g_kind_count++;
         }
-        g_lines++;
-        LOG("[unity %s%s] %s%s%s", type >= 0 && type <= 4 ? types[type] : "?", main_thread ? "" : ", thread", text,
-            where[0] ? " @ " : "", where);
+        int count = k < KINDS ? ++g_kinds[k].count : 1;
+        if (count <= REPEATS) {
+            where[0] = 0;
+            if (type != 3 && stack) { // first frame of the stack trace for problems
+                bridge_string_utf8(stack, where, sizeof(where));
+                nl = strchr(where, '\n');
+                if (nl)
+                    *nl = 0;
+            }
+            g_lines++;
+            LOG("[unity %s%s] %s%s%s", type >= 0 && type <= 4 ? types[type] : "?", main_thread ? "" : ", thread", text,
+                where[0] ? " @ " : "", where);
+            if (count == REPEATS)
+                LOG("[unity] (more of this message are counted, not logged)");
+        } else if (count % SUMMARY_EVERY == 0) {
+            g_lines++;
+            LOG("[unity] %dx so far: %s", count, key);
+        }
         if (g_lines == MAX_LINES)
             LOG("[unity] %d lines: no more Unity messages in this log", MAX_LINES);
     }

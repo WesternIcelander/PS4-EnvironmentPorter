@@ -15,6 +15,8 @@ typedef struct {
     const MethodInfo *EnvironmentsListModel_GetEnvironmentInfoBySerializedName;
     const MethodInfo *AssetBundle_LoadFromFileAsync;                // (string path)
     const MethodInfo *AssetBundle_LoadAssetAsync;                   // (string name, System.Type type)
+    const MethodInfo *AssetBundle_GetAllLoadedAssetBundles_Native; // () -> AssetBundle[]
+    const MethodInfo *Object_get_name;
     const MethodInfo *AssetBundle_Unload;                           // (bool unloadAllLoadedObjects)
     const MethodInfo *AssetBundleCreateRequest_get_assetBundle;     // blocks until loaded
     const MethodInfo *AssetBundleRequest_get_asset;                 // blocks until loaded

@@ -221,6 +221,30 @@ static get_locations_fn orig_get_locations;
 static const MethodInfo *g_map_locate;
 static Il2CppClass *g_string_class;
 
+// Diagnostics: the names of all loaded asset bundles, one line.
+static void log_loaded_bundles(void)
+{
+    char err[256];
+    Il2CppArray *all = (Il2CppArray *)bridge_invoke(g_game.AssetBundle_GetAllLoadedAssetBundles_Native, NULL, NULL, err,
+                                                    sizeof(err));
+    if (err[0] || !all) {
+        LOG("loaded bundles: %s", err[0] ? err : "null");
+        return;
+    }
+    int n = (int)il2cpp.array_length(all);
+    char line[3000];
+    int len = snprintf(line, sizeof(line), "%d loaded bundles:", n);
+    for (int i = 0; i < n && len < (int)sizeof(line) - 80; i++) {
+        Il2CppObject *b = (Il2CppObject *)bridge_array_data(all)[i];
+        Il2CppString *s = b ? (Il2CppString *)bridge_invoke(g_game.Object_get_name, b, NULL, err, sizeof(err)) : NULL;
+        char name[64] = "?";
+        if (s)
+            bridge_string_utf8(s, name, sizeof(name));
+        len += snprintf(line + len, sizeof(line) - len, " %s", name);
+    }
+    LOG("%s", line);
+}
+
 static bool hook_get_locations(void *self, void *key, void *type, void **locations, const MethodInfo *mi)
 {
     if (g_scene_map && key && bridge_object_class(key) == g_string_class) {
@@ -235,6 +259,7 @@ static bool hook_get_locations(void *self, void *key, void *type, void **locatio
             Il2CppObject *ok = bridge_invoke(g_map_locate, g_scene_map, args, err, sizeof(err));
             if (!err[0] && ok && *(uint8_t *)il2cpp.object_unbox(ok) && found) {
                 LOG("%s: scene location given to Addressables", g_envs[i].serialized_name);
+                log_loaded_bundles();
                 *locations = found;
                 return true;
             }
@@ -256,6 +281,7 @@ static void hook_env_ctor(void *self, void *list, const MethodInfo *mi)
         LOG("loaded %d of %d environments", ok, g_env_count);
         if (ok)
             LOG("%d scenes registered with Addressables", register_scenes());
+        log_loaded_bundles();
     }
     if (list)
         add_to_list(list);
