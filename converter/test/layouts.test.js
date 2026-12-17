@@ -26,7 +26,7 @@ function checkTree(tree, what) {
 }
 
 test('top level', () => {
-  keysAre(L, ['format', 'about', 'game', 'unity', 'platform', 'serializedVersion', 'commonStrings', 'classes', 'scripts', 'bundles', 'objects'], 'file');
+  keysAre(L, ['format', 'about', 'game', 'unity', 'platform', 'serializedVersion', 'commonStrings', 'classes', 'scripts', 'bundles', 'objects', 'builtin'], 'file');
   assert.strictEqual(L.format, 1);
   assert.deepStrictEqual(L.game, { title: 'CUSA12878', version: '2.04' });
   assert.strictEqual(L.unity, '2022.3.33f1'); assert.strictEqual(L.platform, 31); assert.strictEqual(L.serializedVersion, 22);
@@ -69,6 +69,11 @@ test('objects: class ids and path ids only', () => {
     assert.match(cab, CAB); assert.ok(L.bundles[cab], cab + ' has a bundle');
     for (const [cls, ids] of Object.entries(byClass)) { assert.match(cls, /^[0-9]+$/); for (const id of ids) assert.match(id, ID); }
   }
+});
+
+test('builtin: class ids and path ids of Unity\'s built-in resources', () => {
+  assert.deepStrictEqual(Object.keys(L.builtin).sort(), ['Library/unity default resources', 'Resources/unity_builtin_extra']);
+  for (const byClass of Object.values(L.builtin)) for (const [cls, ids] of Object.entries(byClass)) { assert.match(cls, /^[0-9]+$/); for (const id of ids) assert.match(id, ID); }
 });
 
 test('the environments\' needs are covered', () => {

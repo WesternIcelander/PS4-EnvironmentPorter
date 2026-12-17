@@ -1,0 +1,55 @@
+'use strict';
+const test = require('node:test'); const assert = require('node:assert');
+const fs = require('fs'); const path = require('path');
+const { convertValue, defaultValue, emptyReport } = require('../lib/convert');
+
+// Type tree nodes from [level, type, name, flags] (meta 0, sizes unused by the converter).
+const tree = rows => rows.map(([level, type, name, flags = 0], index) => ({ level, type, name, size: -1, flags, version: 1, meta: 0, index, refHash: 0n }));
+
+test('fields by name: kept, cast, defaulted, dropped, renamed pointer types', () => {
+  const pc = tree([[0, 'Thing', 'Base'], [1, 'int', 'a'], [1, 'SInt64', 'b'], [1, 'float', 'onlyPc'], [1, 'PPtr<PhysicsMaterial>', 'm'], [2, 'int', 'm_FileID'], [2, 'SInt64', 'm_PathID'],
+    [1, 'vector', 'list'], [2, 'Array', 'Array', 1], [3, 'int', 'size'], [3, 'Item', 'data'], [4, 'int', 'x'], [4, 'int', 'pcOnly']]);
+  const ps = tree([[0, 'Thing', 'Base'], [1, 'int', 'b'], [1, 'SInt64', 'a'], [1, 'bool', 'onlyPs'], [1, 'PPtr<PhysicMaterial>', 'm'], [2, 'int', 'm_FileID'], [2, 'SInt64', 'm_PathID'],
+    [1, 'vector', 'list'], [2, 'Array', 'Array', 1], [3, 'int', 'size'], [3, 'Item', 'data'], [4, 'int', 'x'], [4, 'string', 'psOnly']]);
+  const report = emptyReport();
+  const v = convertValue(pc, 0, { a: 7, b: 9n, onlyPc: 1.5, m: { m_FileID: 2, m_PathID: 5n }, list: [{ x: 1, pcOnly: 2 }, { x: 3, pcOnly: 4 }] }, ps, 0, 'Thing', report);
+  assert.deepStrictEqual(v, { b: 9, a: 7n, onlyPs: false, m: { m_FileID: 2, m_PathID: 5n }, list: [{ x: 1, psOnly: '' }, { x: 3, psOnly: '' }] });
+  assert.deepStrictEqual(report.defaulted, { 'Thing.onlyPs': 1, 'Thing.list[].psOnly': 2 });
+  assert.deepStrictEqual(report.dropped, { 'Thing.onlyPc': 1, 'Thing.list[].pcOnly': 2 });
+  assert.deepStrictEqual(report.retyped, {});
+});
+
+test('defaults: numbers, strings, byte arrays, nested', () => {
+  const t = tree([[0, 'T', 'Base'], [1, 'UInt64', 'u'], [1, 'string', 's'], [1, 'vector', 'bytes'], [2, 'Array', 'Array', 1], [3, 'int', 'size'], [3, 'UInt8', 'data'], [1, 'Vector3f', 'v'], [2, 'float', 'x']]);
+  const d = defaultValue(t, 0);
+  assert.strictEqual(d.u, 0n); assert.strictEqual(d.s, ''); assert.ok(Buffer.isBuffer(d.bytes) && d.bytes.length === 0); assert.deepStrictEqual(d.v, { x: 0 });
+});
+
+test('incompatible types fail loudly', () => {
+  const a = tree([[0, 'T', 'Base'], [1, 'string', 'f']]), b = tree([[0, 'T', 'Base'], [1, 'int', 'f']]);
+  assert.throws(() => convertValue(a, 0, { f: 'x' }, b, 0, 'T', emptyReport()), /string -> int/);
+});
+
+// Converts real environments from the PC install (not in git): skipped without it. BS_PC = the PC Beat Saber folder.
+const PC = process.env.BS_PC || 'D:/Software/SteamLibrary/steamapps/common/Beat Saber';
+const havePc = fs.existsSync(path.join(PC, 'UnityPlayer.dll'));
+test('HipHopMixtape2 and Halloween2026 convert completely', { skip: !havePc && 'no PC install (BS_PC)' }, () => {
+  const U = require('../lib/unityfs'); const { PcGame, isResource } = require('../lib/pcgame'); const { Converter } = require('../lib/convert');
+  const { writeSerialized } = require('../lib/writer'); const RULES = require('../lib/rules'); const L = require('../data/ps4-layouts.json');
+  const pc = new PcGame(PC); const common = L.commonStrings.join('\0') + '\0';
+  for (const env of ['hiphopmixtape2environment', 'halloween2026environment']) {
+    const cabs = pc.bundlesOf(env).flatMap(b => pc.bundle(b).files.map(x => x.path)).filter(p => !isResource(p));
+    const c = new Converter({ layouts: L, pc, rules: RULES }); const out = c.convert(cabs);
+    assert.deepStrictEqual(c.report.unresolved, {}, env + ': unresolved references');
+    assert.deepStrictEqual(c.report.nulledRefs, {}, env + ': nulled references');
+    assert.deepStrictEqual(c.report.addedObjects, { SceneInfo: 1 }, env);
+    assert.deepStrictEqual(Object.keys(c.report.droppedObjects), ['MonoScript (copy; the PS4 has its own)'], env);
+    let objects = 0;
+    for (const { sf } of out) {
+      const back = U.readSerialized(writeSerialized(sf, common), common);
+      assert.strictEqual(back.unityVersion, '2022.3.33f1'); assert.strictEqual(back.platform, 31); assert.strictEqual(back.refTypes.length, 0);
+      for (const o of back.objects) { const r = U.readObject(o, true); assert.strictEqual(r.consumed, r.size); objects++; }
+    }
+    assert.ok(objects > 8000, env + ': ' + objects + ' objects');
+  }
+});

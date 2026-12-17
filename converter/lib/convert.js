@@ -1,0 +1,252 @@
+'use strict';
+// PLAN.md step 3: convert the serialized files of a PC environment (Unity 6 layouts) into PS4 ones (Unity 2022.3,
+// platform 31), with the layouts in converter/data/ps4-layouts.json.
+//
+// - Every object is rebuilt on its PS4 layout: fields by name, values cast where only the number type changed,
+//   PS4-only fields get defaults (or a rule's value), PC-only fields are left out. All of it is counted in the report.
+// - Components of script classes the PS4 lacks are dropped; references to them become null, and GameObjects lose
+//   them from their component list.
+// - References to MonoScripts point at the PS4's MonoScripts (by class name).
+// - Class-specific rules (lib/rules.js) handle what can't be done by name.
+const { readObject, treeKids, fileCab, BYTE_TYPES } = require('./unityfs');
+const { writeObject } = require('./writer');
+
+const NUM = new Set(['SInt8', 'UInt8', 'char', 'bool', 'SInt16', 'short', 'UInt16', 'unsigned short', 'SInt32', 'int', 'UInt32',
+  'unsigned int', 'Type*', 'SInt64', 'long long', 'UInt64', 'unsigned long long', 'FileSize', 'float', 'double']);
+const BIG = new Set(['SInt64', 'long long', 'UInt64', 'unsigned long long', 'FileSize']);
+const ZERO_GUID = '0'.repeat(32);
+const STUB_CLASS = 'FloatFxGroupEffectCollectionTarget';
+
+// Layout entry (classes/scripts of the layouts file) -> type tree nodes as the reader makes them.
+function layoutTree(entry) {
+  if (!entry._nodes) Object.defineProperty(entry, '_nodes', {
+    value: entry.tree.map(([level, type, name, size, flags, version, meta], index) => ({ level, type, name, size, flags, version, meta, index, refHash: 0n })),
+  });
+  return entry._nodes;
+}
+
+function isByteArray(tree, idx) {
+  const kids = treeKids(tree); const ch = kids[idx];
+  if (ch.length !== 1 || tree[ch[0]].type !== 'Array') return false;
+  const el = kids[ch[0]][1]; return BYTE_TYPES.includes(tree[el].type) && !kids[el].length;
+}
+
+function defaultValue(tree, idx) {
+  const kids = treeKids(tree); const n = tree[idx];
+  if (NUM.has(n.type)) return BIG.has(n.type) ? 0n : n.type === 'bool' ? false : 0;
+  if (n.type === 'string') return '';
+  if (n.type === 'TypelessData') return Buffer.alloc(0);
+  const ch = kids[idx];
+  if (ch.length === 1 && tree[ch[0]].type === 'Array') return isByteArray(tree, idx) ? Buffer.alloc(0) : [];
+  if (n.type === 'Array' || (n.flags & 1)) return [];
+  const v = {}; for (const c of ch) v[tree[c].name] = defaultValue(tree, c); return v;
+}
+
+function castNumber(v, to) {
+  if (BIG.has(to)) return typeof v === 'bigint' ? v : BigInt(typeof v === 'boolean' ? +v : Math.trunc(v));
+  if (typeof v === 'bigint') v = Number(v);
+  if (typeof v === 'boolean') v = +v;
+  if (to === 'bool') return v !== 0;
+  if (to === 'float' || to === 'double') return v;
+  return Math.trunc(v);
+}
+
+const isPtr = t => t.startsWith('PPtr<');
+const count = (m, k, n = 1) => { m[k] = (m[k] || 0) + n; };
+
+// Rebuild value v (PC tree pt, node pi) on PS4 tree st, node si. key: "Class.path" for the report.
+function convertValue(pt, pi, v, st, si, key, report) {
+  const pn = pt[pi], sn = st[si];
+  if (NUM.has(sn.type)) {
+    if (!NUM.has(pn.type)) throw new Error(`${key}: ${pn.type} -> ${sn.type}`);
+    return pn.type === sn.type ? v : castNumber(v, sn.type);
+  }
+  if (sn.type === 'string' || sn.type === 'TypelessData') {
+    if (pn.type !== sn.type) throw new Error(`${key}: ${pn.type} -> ${sn.type}`);
+    return v;
+  }
+  const pk = treeKids(pt)[pi], sk = treeKids(st)[si];
+  if (sk.length === 1 && st[sk[0]].type === 'Array') {
+    if (!(pk.length === 1 && pt[pk[0]].type === 'Array')) throw new Error(`${key}: ${pn.type} -> array ${sn.type}`);
+    if (isByteArray(st, si)) { if (!isByteArray(pt, pi)) throw new Error(`${key}: array -> bytes`); return v; }
+    const pe = treeKids(pt)[pk[0]][1], se = treeKids(st)[sk[0]][1];
+    return v.map(e => convertValue(pt, pe, e, st, se, key + '[]', report));
+  }
+  if (sn.type === 'Array' || (sn.flags & 1)) {
+    const pe = pk[1], se = sk[1];
+    return v.map(e => convertValue(pt, pe, e, st, se, key + '[]', report));
+  }
+  if (sn.type !== pn.type && !(isPtr(sn.type) && isPtr(pn.type))) count(report.retyped, `${key}: ${pn.type} -> ${sn.type}`);
+  const out = {}; const byName = new Map(pk.map(c => [pt[c].name, c]));
+  for (const c of sk) {
+    const name = st[c].name; const pc = byName.get(name);
+    if (pc === undefined) { out[name] = defaultValue(st, c); count(report.defaulted, key + '.' + name); }
+    else { out[name] = convertValue(pt, pc, v[name], st, c, key + '.' + name, report); byName.delete(name); }
+  }
+  for (const name of byName.keys()) count(report.dropped, key + '.' + name);
+  return out;
+}
+
+// Visit every PPtr in value v (tree t, node i); fn(ptr, key) returns the replacement.
+function mapPtrs(t, i, v, fn, key) {
+  const n = t[i];
+  if (isPtr(n.type)) return fn(v, key);
+  if (NUM.has(n.type) || n.type === 'string' || n.type === 'TypelessData') return v;
+  const kids = treeKids(t)[i];
+  if (kids.length === 1 && t[kids[0]].type === 'Array') {
+    if (isByteArray(t, i)) return v;
+    const el = treeKids(t)[kids[0]][1]; return v.map(e => mapPtrs(t, el, e, fn, key + '[]'));
+  }
+  if (n.type === 'Array' || (n.flags & 1)) return v.map(e => mapPtrs(t, kids[1], e, fn, key + '[]'));
+  for (const c of kids) v[t[c].name] = mapPtrs(t, c, v[t[c].name], fn, key + '.' + t[c].name);
+  return v;
+}
+
+const emptyReport = () => ({ addedObjects: {}, droppedObjects: {}, stubbed: {}, dropped: {}, defaulted: {}, retyped: {}, nulledRefs: {}, unresolved: {}, unresolvedRefs: [], builtinRefs: {}, removedComponents: 0, rules: {} });
+
+class Converter {
+  // layouts: converter/data/ps4-layouts.json; pc: PcGame; rules: { name: fn(ctx) } (lib/rules.js).
+  constructor({ layouts, pc, rules = {} }) {
+    this.L = layouts; this.pc = pc; this.rules = rules;
+    this.common = layouts.commonStrings.join('\0') + '\0';
+    this.report = emptyReport();
+  }
+
+  // Class name of a PC object: "Namespace.Class" for MonoBehaviours, else the Unity class.
+  className(sf, cab, o) {
+    if (o.classID !== 114) return o.type.tree[0].type;
+    const sc = sf.scripts[o.type.scriptIndex];
+    return sc ? this.pc.monoScript(fileCab(sf, cab, sc.file), sc.id) || '?script' : '?script';
+  }
+  layoutOf(sf, cab, o) {
+    if (o.classID === 114) { const s = this.L.scripts[this.className(sf, cab, o)]; return s && s.tree ? s : null; }
+    return this.L.classes[o.classID] || null;
+  }
+
+  // Does a reference outside the converted files exist on the PS4? Counted in the report: unresolved (a PS4 file
+  // without that object, or a file the PS4 doesn't have), builtinRefs (found in Unity's built-in resources).
+  checkTarget(target, pathID, key) {
+    if (this.cabs.has(target)) return;
+    if (!/^CAB-/.test(target)) { // Unity's built-in resources
+      const byClass = this.L.builtin[target]; const ok = byClass && Object.values(byClass).some(ids => ids.includes(String(pathID)));
+      if (ok) { count(this.report.builtinRefs, target); return; }
+      count(this.report.unresolved, `${key} -> ${target} (${byClass ? 'object not on PS4' : 'file not on PS4'})`);
+      this.report.unresolvedRefs.push({ key, target, pathID: String(pathID), what: 'builtin' }); return;
+    }
+    let ids = this.psObjects.get(target);
+    if (ids === undefined) {
+      const byClass = this.L.objects[target]; ids = byClass ? new Set(Object.values(byClass).flat()) : null;
+      this.psObjects.set(target, ids);
+    }
+    const what = !ids ? (this.L.bundles[target] ? 'PS4 scene file' : 'file not on PS4') : ids.has(String(pathID)) ? null : 'object not on PS4';
+    if (what) { count(this.report.unresolved, `${key} -> ${target} (${what})`); this.report.unresolvedRefs.push({ key, target, pathID: String(pathID), what }); }
+  }
+
+  // Convert the PC files (CAB names) of one environment. Returns [{ cab, sf }] with PS4 serialized files.
+  convert(cabs) {
+    this.cabs = new Set(cabs); this.psObjects ||= new Map();
+    const files = cabs.map(cab => ({ cab, ...this.pc.file(cab) }));
+    // Pre-pass, across all files (references between them are common): objects without a PS4 layout are dropped,
+    // except effect targets a FloatFxGroup lists: those become stubs (STUB_CLASS, a no-op target the PS4 has) with the
+    // same path id, so the group's element ids (positions in its list) stay right and nothing calls a null target.
+    const groupTargets = new Set();
+    for (const { cab, sf } of files) for (const o of sf.objects) if (o.classID === 114 && this.className(sf, cab, o) === 'FloatFxGroup') {
+      for (const t of readObject(o, sf.le, sf.refTypes).value._targets)
+        if (t.m_PathID !== 0n) groupTargets.add((t.m_FileID === 0 ? cab : sf.externals[t.m_FileID - 1].cab) + ':' + t.m_PathID);
+    }
+    this.droppedSet = new Set(); this.stubSet = new Set();
+    for (const { cab, sf } of files) for (const o of sf.objects) if (!this.layoutOf(sf, cab, o)) {
+      const key = cab + ':' + o.pathID; const name = this.className(sf, cab, o);
+      if (groupTargets.has(key)) { this.stubSet.add(key); count(this.report.stubbed, name + ' -> ' + STUB_CLASS); }
+      else { this.droppedSet.add(key); count(this.report.droppedObjects, name); }
+    }
+    return files.map(f => ({ cab: f.cab, sf: this.convertFile(f.cab, f.sf) }));
+  }
+
+  convertFile(cab, pcSf) {
+    const L = this.L;
+    const out = { version: 22, unityVersion: L.unity, platform: L.platform, hasTT: true, types: [], objects: [], scripts: [],
+      externals: pcSf.externals.map(e => ({ tmp: e.tmp, guid: e.guid, type: e.type, path: e.path, cab: e.cab })), refTypes: [], userInfo: pcSf.userInfo };
+    const typeIndex = new Map(); const scriptIndex = new Map();
+    const externalIndex = cabName => {
+      if (cabName === cab) return 0;
+      let k = out.externals.findIndex(e => e.cab === cabName);
+      if (k < 0) { out.externals.push({ tmp: '', guid: ZERO_GUID, type: 0, path: `archive:/${cabName}/${cabName}`, cab: cabName }); k = out.externals.length - 1; }
+      return k + 1;
+    };
+    const scriptRef = name => {
+      const ms = L.scripts[name].monoScript; const file = externalIndex(ms.cab); const key = file + ':' + ms.pathID;
+      if (!scriptIndex.has(key)) { scriptIndex.set(key, out.scripts.length); out.scripts.push({ file, id: BigInt(ms.pathID) }); }
+      return scriptIndex.get(key);
+    };
+    const typeFor = (classID, name, entry) => {
+      const key = classID === 114 ? 'script ' + name : 'class ' + classID;
+      if (!typeIndex.has(key)) {
+        const t = { classID, stripped: false, scriptIndex: -1, hash: entry.hash || ZERO_GUID, tree: layoutTree(entry), deps: [] };
+        if (classID === 114) { t.scriptIndex = scriptRef(name); t.scriptID = entry.scriptID; }
+        typeIndex.set(key, out.types.length); out.types.push(t);
+      }
+      return typeIndex.get(key);
+    };
+    // References: dropped objects -> null, PC MonoScripts -> PS4 MonoScripts.
+    const mapPtr = (p, key) => {
+      if (p.m_FileID === 0 && p.m_PathID === 0n) return p;
+      const target = p.m_FileID === 0 ? cab : pcSf.externals[p.m_FileID - 1]?.cab;
+      if (!target) return p;
+      if (this.droppedSet.has(target + ':' + p.m_PathID)) { count(this.report.nulledRefs, key); return { m_FileID: 0, m_PathID: 0n, _dropped: true }; }
+      const ms = this.pc.cabIndex.has(target) ? this.pc.monoScript(target, p.m_PathID) : null;
+      if (ms) {
+        if (!L.scripts[ms]) { count(this.report.nulledRefs, key + ' (MonoScript ' + ms + ')'); return { m_FileID: 0, m_PathID: 0n }; }
+        const m = L.scripts[ms].monoScript; return { m_FileID: externalIndex(m.cab), m_PathID: BigInt(m.pathID) };
+      }
+      this.checkTarget(target, p.m_PathID, key);
+      return p;
+    };
+
+    const added = [];
+    for (const o of pcSf.objects) {
+      if (this.droppedSet.has(cab + ':' + o.pathID)) continue;
+      // PC files carry copies of their MonoScripts; references go to the PS4's own (mapPtr), so the copies go.
+      if (o.classID === 115) { count(this.report.droppedObjects, 'MonoScript (copy; the PS4 has its own)'); continue; }
+      const stub = this.stubSet.has(cab + ':' + o.pathID);
+      const name = stub ? STUB_CLASS : this.className(pcSf, cab, o); const entry = stub ? L.scripts[STUB_CLASS] : this.layoutOf(pcSf, cab, o);
+      const st = layoutTree(entry);
+      const pcValue = readObject(o, pcSf.le, pcSf.refTypes).value;
+      let value;
+      if (stub) { // the MonoBehaviour fields of the dropped component, an empty target list
+        value = defaultValue(st, 0);
+        for (const k of ['m_GameObject', 'm_Enabled', 'm_Name']) value[k] = pcValue[k];
+      } else value = convertValue(o.type.tree, 0, pcValue, st, 0, name, this.report);
+      value = mapPtrs(st, 0, value, mapPtr, name);
+      if (stub) { const ms = entry.monoScript; value.m_Script = { m_FileID: externalIndex(ms.cab), m_PathID: BigInt(ms.pathID) }; }
+      if (o.classID === 1) { // GameObject: forget dropped components
+        const before = value.m_Component.length;
+        value.m_Component = value.m_Component.filter(c => !c.component._dropped);
+        this.report.removedComponents += before - value.m_Component.length;
+      }
+      const rule = this.rules[name];
+      if (rule) {
+        count(this.report.rules, name);
+        rule({ pc: pcValue, value, pathID: o.pathID, cab, pcSf, out, converter: this, layouts: L,
+          addObject: (scriptName, v, pathID) => added.push({ scriptName, v, pathID }), externalIndex });
+      }
+      out.objects.push({ pathID: o.pathID, typeIndex: typeFor(o.classID, name, entry), data: writeObject(stripMarks(value), st, true) });
+    }
+    for (const a of added) {
+      const entry = L.scripts[a.scriptName]; const ms = entry.monoScript;
+      a.v.m_Script = { m_FileID: externalIndex(ms.cab), m_PathID: BigInt(ms.pathID) };
+      count(this.report.addedObjects, a.scriptName);
+      out.objects.push({ pathID: a.pathID, typeIndex: typeFor(114, a.scriptName, entry), data: writeObject(a.v, layoutTree(entry), true) });
+    }
+    return out;
+  }
+}
+
+function stripMarks(v) {
+  if (v && typeof v === 'object' && !Buffer.isBuffer(v)) {
+    if (Array.isArray(v)) v.forEach(stripMarks); else { delete v._dropped; for (const k in v) stripMarks(v[k]); }
+  }
+  return v;
+}
+
+module.exports = { Converter, convertValue, defaultValue, mapPtrs, layoutTree, emptyReport };

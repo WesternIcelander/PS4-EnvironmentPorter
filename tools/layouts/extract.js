@@ -14,6 +14,7 @@
 // - scripts: script class -> assembly, MonoScript (CAB, path id), script hash, type hash, type tree.
 // - bundles: CAB name -> PS4 bundle file name.
 // - objects: for the PS4's asset (non-scene) bundles, CAB -> classID -> path ids, to check references.
+// - builtin: the same for Unity's built-in resources (by the external path files use for them).
 // Type trees are [level, type, name, byteSize, typeFlags, version, metaFlags] per node.
 const fs = require('fs'); const path = require('path');
 const U = require('../../converter/lib/unityfs');
@@ -115,6 +116,15 @@ if (DUMP) {
   }
 } else console.warn('no --unity-dump: classes ' + FROM_DUMP.join(', ') + ' left out');
 
+// Unity's built-in resources (no type trees): object ids by class, to check references into them.
+const BUILTIN = { 'Library/unity default resources': 'Media/Resources/unity default resources', 'Resources/unity_builtin_extra': 'Media/Resources/unity_builtin_extra' };
+const builtin = {};
+for (const [ext, file] of Object.entries(BUILTIN)) {
+  const sf = U.readSerialized(fs.readFileSync(path.join(PS4, file)), common); const byClass = {};
+  for (const o of sf.objects) (byClass[o.classID] ||= []).push(String(o.pathID));
+  builtin[ext] = byClass;
+}
+
 // Write: one entry per line, so diffs stay readable.
 const sortKeys = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 const sortedObjects = sortKeys(Object.fromEntries(Object.entries(objects).map(([cab, byClass]) => [cab,
@@ -130,7 +140,8 @@ out += `  "commonStrings": ${JSON.stringify(common.split('\0').slice(0, -1))},\n
 out += section('classes', Object.fromEntries(Object.entries(classes).sort(([a], [b]) => a - b)));
 out += section('scripts', sortKeys(scripts));
 out += section('bundles', sortKeys(bundles));
-out += section('objects', sortedObjects, true);
+out += section('objects', sortedObjects);
+out += section('builtin', builtin, true);
 out += '}\n';
 JSON.parse(out);
 fs.mkdirSync(path.dirname(OUT), { recursive: true });

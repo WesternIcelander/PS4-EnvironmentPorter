@@ -37,7 +37,7 @@ release; each user converts their own PC install. The plugin works without Custo
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md, PS4 lock hook |
 | Feasibility | ✅ `docs/recon/environments.md` |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
-| Converter | Steps 1–2 done: PS4 layouts file, reader and writer (byte-identical round trip). Next: step 3 (object conversion) |
+| Converter | Steps 1–3 done: layouts file, reader and writer, object conversion. Next: step 4 (textures) |
 | Plugin | Not started |
 
 ## Approach
@@ -92,12 +92,23 @@ on, the tool version, and the components dropped.
      boundary; bundles: 128 KiB blocks, blocks info after the header, zero hash, files back to back.
    - Our LZ4 is a simple greedy one: 15% larger than Unity's LZ4HC (84 vs 73 MB on 4 environments). Whether the PS4
      loads bundles we write is checked in step 8.
-3. **Object conversion.** Walk the PC type tree and the PS4 one together: same fields by name, defaults for missing
-   ones (`m_ForcedFallbackFormat` etc.), drop new ones (ray tracing, mesh LOD, `_nextGroupId`), type renames
-   (`PPtr<PhysicsMaterial>` → `PPtr<PhysicMaterial>`), `EnvironmentInfoSO` (`_sceneInfo`), `LightGroupSO` (managed
-   references → PS4 fields). Retarget MonoScripts. Drop components of missing classes and the references to them.
-   Test: every converted object parses with the PS4 layout, every external reference resolves against the PS4
-   bundle index.
+3. ✅ **Object conversion.** Done 2026-12-17. `converter/lib/convert.js`, `rules.js`, `pcgame.js`; details and
+   evidence in `docs/conversion.md`.
+   - Field by field by name on the PS4 layout, MonoScript references to the PS4's MonoScripts, the PC files'
+     MonoScript copies dropped, references out of the files checked against the PS4 (incl. Unity's built-in
+     resources, now in the layouts file).
+   - **The oracle** (`tools/oracle.js`): the PC copies of the 44 environments the PS4 also has, converted and
+     compared with the PS4's own files (objects matched by identity: path ids in scene files differ between
+     builds). 96.6% of 211k objects identical; the rest is version drift, textures (step 4) and material keywords.
+   - **Rules** from it: texture fallback format, GI workflow mode, material keywords (all valid: to check on the
+     console), TextMeshPro word wrapping, SaberBurnMarkArea's PS4 line prefab, and a new SceneInfo per
+     EnvironmentInfoSO.
+   - **Missing classes:** components dropped, except targets a `FloatFxGroup` lists: they become no-op
+     `FloatFxGroupEffectCollectionTarget`s with the same path id, so element ids (list positions) stay right and no
+     event hits a null target. Light ids need nothing: PC's new composite ids are unset (-1) in all environments.
+   - All 7 bundled environments convert and re-read with PS4 layouts; HipHopMixtape2 and Halloween2026 with
+     nothing dropped and every reference resolved (`converter/test/convert.test.js`). Coldplay's only unresolved
+     references are the 2 known textures (step 11).
 4. **Textures.** Tiling for the formats HipHopMixtape2 uses first, then all of them: non-power-of-two, RGB24
    (4 bytes per pixel on PS4), Alpha8 small mips, cubemaps, format 63, Texture3D. Check each against textures that
    exist on both platforms (as the recon did for BC7/DXT).
