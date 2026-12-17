@@ -1,0 +1,11 @@
+build/
+bin/
+*.o
+*.elf
+*.oelf
+*.prx
+.mcp.json
+.claude/settings.local.json
+# converter output and game data: never in git
+out/
+*.bundle
