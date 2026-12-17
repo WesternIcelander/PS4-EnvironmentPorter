@@ -37,7 +37,7 @@ release; each user converts their own PC install. The plugin works without Custo
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md, PS4 lock hook |
 | Feasibility | ✅ `docs/recon/environments.md` |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
-| Converter | Not started (reader in `tools/analysis/unityfs.js`) |
+| Converter | Step 1 done: PS4 layouts file (`converter/data/ps4-layouts.json`). Next: step 2 (reader and writer) |
 | Plugin | Not started |
 
 ## Approach
@@ -67,16 +67,18 @@ on, the tool version, and the components dropped.
 
 ## Steps
 
-1. **Layouts file.** `tools/layouts/extract.js` (dev only) reads every bundle in
-   `../GameDump/CUSA12878-patch0/Media/StreamingAssets/aa/PS4/` and writes `converter/data/ps4-layouts.json`:
-   - the type tree of each Unity class and each script class the environments use (keyed by class id, and by
-     script class name for MonoBehaviours);
-   - the 2022.3 common strings;
-   - MonoScript class name → CAB + path id in the shared bundles (covers the 4 that moved).
-   Fill the gaps the recon found (CapsuleCollider, Texture3D, ComputeShader): search all PS4 bundles, else the PC
-   1.40.x bundles (also 2022.3.33f1) and note the source. A test checks the file only has structure: no object
-   data, no strings beyond type and field names. The Unity 6 strings are read from the user's own PC player at run
-   time, not shipped.
+1. ✅ **Layouts file.** Done 2026-12-17. `tools/layouts/extract.js` (dev only) reads every PS4 bundle and writes
+   `converter/data/ps4-layouts.json` (2.2 MB): all 56 Unity class layouts and all 1,043 script layouts the PS4
+   bundles have, the 2022.3 common strings, every MonoScript (class name → CAB + path id; covers the 4 that moved),
+   CAB → bundle names, and the object ids of the 89 asset CABs to check references against. Details:
+   `tools/layouts/README.md`.
+   - CapsuleCollider, Texture3D and ComputeShader have no type tree on the PS4 (nor in PC 1.40.x). They come from
+     Unity's own 2022.3.33f1 dump (AssetRipper TypeTreeDumps), which matches all 56 PS4 layouts exactly. Their type
+     hash is unknown (`null`): check on the console that Unity reads them anyway (step 11).
+   - `converter/test/layouts.test.js` checks the file has structure only. The Unity 6 strings are read from the
+     user's own PC player at run time, not shipped.
+   - `tools/layouts/coverage.js` against PC 1.44.2: every Unity class the 8 environments use is covered; the only
+     scripts without a layout are the 14 classes the PS4 lacks. HipHopMixtape2, Halloween2026, Halloween2 complete.
 2. **Reader and writer.** `converter/` (Node, no packages), from `unityfs.js`:
    - Reader: clean up, explain and fix the `MonoBehaviour`s that come up 4 bytes short (likely managed references).
    - Writer: SerializedFile v22 and UnityFS (LZ4 blocks).
