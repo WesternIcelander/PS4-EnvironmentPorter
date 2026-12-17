@@ -191,6 +191,18 @@ on, the tool version, and the components dropped.
      the plugin's log has no Unity errors from the scene. Screenshot kept locally (`out/screenshots/`, not in git).
      **The proof of concept works.**
 10. **Halloween2026.** No missing classes; depends on `theweekndenvironment` too.
+   - Converts cleanly (12,371 objects, nothing dropped, no unresolved references); shows in the game's environment
+     menu as **Ghastly**. **The game crashes as a level starts in it** (2026-12-17, environment override, $100 Bills):
+     right after Addressables gets our scene location, with no Unity message and nothing useful in the klog.
+   - Ruled out (offline, against HipHopMixtape2 which works and the PS4's own scenes): type table, script mapping,
+     PreloadData (80 MonoScripts), object sizes against the type trees, Sprite and mesh data (mesh LODs trivial),
+     texture sizes (small textures padded to whole 8×8 tiles as on the PS4), Cubemaps (identical to the PS4's), the
+     classes of every referenced PS4 object (TheWeeknd's 8 LightGroupSOs included), light groups.
+   - Ruled out on the console (`tools/variant.js` writes a copy of a scene bundle with chosen GameObjects off):
+     the 9 script classes only Halloween2026 has (switched off: still crashes); **every GameObject switched off:
+     still crashes**, so it happens while loading the data, not when objects wake up; the TheWeeknd bundle dropped
+     from the dependencies: still crashes; the lightning and mirror materials moved to `Custom/SimpleLit`: still
+     crashes. Next: bisect the sharedAssets assets (textures, meshes, materials, sprites) or catch the crash itself.
 11. **The environments with missing classes, components dropped:** Prism, Prodigy, RockMixtape2, Grid, Coldplay
     (Texture3D; LutAzure and LaserGlowSprite2Wider converted from the user's PC `sharedassets` into its own bundle)
     and Halloween2 (an extra scene in `halloweenenvironment`, which the PS4 has without that scene: convert only the
