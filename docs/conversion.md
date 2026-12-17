@@ -18,6 +18,29 @@ the class-specific rules.
 - **References out of the converted files** are checked against the PS4 (object ids in the layouts file, also for
   Unity's built-in resources). Anything missing is reported as unresolved.
 
+## Output (`converter/convert.js`)
+
+`node converter/convert.js [--pc <Beat Saber folder>] [--out <folder>] [environment …]` (environments as bundle
+prefixes, default `hiphopmixtape2environment`; `--out` defaults to `out/`, which git ignores). Per environment,
+`<out>/<SerializedName>/` holds:
+
+- **The converted bundles**, one per PC bundle, named without the hash (`hiphopmixtape2environment_assets_all.bundle`,
+  `…_scenes_all.bundle`). Same CAB names, file order and file flags as PC (and as the PS4's own environments, which
+  are split the same way); engine 2022.3.33f1; LZ4 blocks of 128 KiB.
+- **`environment.json`**: `serializedName`, `environmentInfo` (bundle and path id of the EnvironmentInfoSO),
+  `scene` (name, path, bundle), `bundles` (ours, in load order) and `ps4Bundles`: the PS4 game's bundles ours
+  reference, which have to be loaded before ours are used (Unity resolves them by CAB name among loaded bundles).
+
+The `AssetBundle` objects are written after everything else, since conversion adds externals:
+- `m_Dependencies`: like the PS4's, the union of the archive externals of the bundle's files minus its own files,
+  lowercased and sorted. That now includes the PS4's MonoScripts bundle (`cab-cf9ac86c…`, as in every PS4 environment).
+- Objects a rule adds go at the end of their owner's preload range: the PS4's SceneInfos are in their
+  EnvironmentInfoSO's range, not in the container.
+
+Before writing, the tool re-reads what it built and fails on: an object that doesn't read back to its size, an
+external that is neither ours, a PS4 bundle (layouts file) nor built-in, stream data outside its `.resS`, an unknown
+dependency, not exactly one scene, or a scene not named after `_serializedName`. All 7 bundled environments pass.
+
 ## The oracle
 
 `tools/oracle.js` converts the PC 1.44.2 copies of the 44 environments the PS4 also has and compares them with the

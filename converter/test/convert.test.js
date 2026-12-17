@@ -64,3 +64,27 @@ test('HipHopMixtape2 and Halloween2026 convert completely, with their textures',
     assert.ok(c.report.textures['Texture2D tiled'] > 10, env + ': ' + JSON.stringify(c.report.textures));
   }
 });
+
+test('convert.js: HipHopMixtape2 bundles pass the offline checks, manifest as the plugin expects', { skip: !havePc && 'no PC install (BS_PC)' }, () => {
+  const { convertEnvironment } = require('../convert'); const { PcGame } = require('../lib/pcgame');
+  const U = require('../lib/unityfs'); const L = require('../data/ps4-layouts.json'); const common = L.commonStrings.join('\0') + '\0';
+  const r = convertEnvironment(new PcGame(PC), 'hiphopmixtape2environment'); // throws if a check fails
+  const m = r.manifest;
+  assert.strictEqual(m.serializedName, 'HipHopMixtape2Environment');
+  assert.deepStrictEqual(m.bundles, ['hiphopmixtape2environment_assets_all.bundle', 'hiphopmixtape2environment_scenes_all.bundle']);
+  assert.strictEqual(m.scene.name, 'HipHopMixtape2Environment'); assert.strictEqual(m.scene.bundle, m.bundles[1]);
+  assert.ok(m.ps4Bundles.some(b => /_monoscripts_/.test(b)), 'depends on the PS4 MonoScripts');
+  // AssetBundle objects: dependencies are the other bundles' CABs; the SceneInfo is in its EnvironmentInfo's preload range.
+  const files = r.files.map(f => U.readBundle(f.data).files);
+  const sf = U.readSerialized(files[0][0].data, common);
+  const ab = U.readObject(sf.objects.find(o => o.classID === 142), true).value;
+  assert.ok(ab.m_Dependencies.includes('cab-cf9ac86c2ed77ac060bd45558343938a') && !ab.m_Dependencies.some(d => d === files[0][0].path.toLowerCase()));
+  const info = ab.m_Container.find(c => c.second.asset.m_PathID === BigInt(m.environmentInfo.pathID)).second;
+  const si = sf.objects.find(o => o.classID === 114 && U.readObject(o, true).value.m_Name === 'HipHopMixtape2EnvironmentSceneInfo');
+  const at = ab.m_PreloadTable.findIndex(p => p.m_FileID === 0 && p.m_PathID === si.pathID);
+  assert.ok(at >= info.preloadIndex && at < info.preloadIndex + info.preloadSize);
+  const scenes = U.readSerialized(files[1][0].data, common);
+  const sab = U.readObject(scenes.objects.find(o => o.classID === 142), true).value;
+  assert.ok(sab.m_Dependencies.includes(files[0][0].path.toLowerCase()), 'scenes depend on assets');
+  assert.ok(!sab.m_Dependencies.some(d => files[1].some(x => x.path.toLowerCase() === d)), 'not on its own files');
+});

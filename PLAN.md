@@ -37,7 +37,7 @@ release; each user converts their own PC install. The plugin works without Custo
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md, PS4 lock hook |
 | Feasibility | ✅ `docs/recon/environments.md` |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
-| Converter | Steps 1–4 done: layouts file, reader and writer, object conversion, textures. Next: step 5 (convert HipHopMixtape2) |
+| Converter | Steps 1–5 done: layouts file, reader and writer, object conversion, textures, `converter/convert.js`. Next: step 6 (plugin skeleton) |
 | Plugin | Not started |
 
 ## Approach
@@ -120,8 +120,17 @@ on, the tool version, and the components dropped.
      `m_IsPreProcessed` and `m_CompleteImageSize`. The 7 bundled environments need only the checked cases (one
      Texture3D in Coldplay, kept in PC layout).
    - Not covered (no PS4 example; they'd stay in PC layout): BC4, BC5, BC6H, half and float formats tiled.
-5. **Convert HipHopMixtape2.** `node converter/convert.js` writes `out/`. Offline checks of step 3 pass; the
-   bundle's CAB name, dependencies and scene path are what the plugin will expect.
+5. **Convert HipHopMixtape2.** ✅ `node converter/convert.js [--pc <folder>] [--out <folder>] [env…]` writes
+   `out/<SerializedName>/`: the PC bundles converted (same CABs, file order and split: `*_assets_all.bundle`,
+   `*_scenes_all.bundle`) and `environment.json` (scene name and path, the EnvironmentInfoSO, our bundles, and the
+   PS4 game bundles they reference). Details in `docs/conversion.md` (Output).
+   - `AssetBundle` objects are finished last: dependencies from the files' final externals (as on the PS4: now with
+     the PS4's MonoScripts bundle), and the added SceneInfo in its EnvironmentInfoSO's preload range (where the PS4's
+     are).
+   - Offline checks on the written bundles (the tool fails otherwise): every object reads back to its size, every
+     external is ours, a PS4 bundle or built-in, stream data is in range, one scene named `_serializedName`.
+     All 7 bundled environments pass. HipHopMixtape2 uses 5 PS4 bundles (MonoScripts, maincore, sharedassets,
+     coretrackdefinitions, textmeshprofonts); Halloween2026 also `theweekndenvironment`.
 6. **Plugin skeleton.** Build setup from `../BeatSaverDownloader` (`Makefile`, `docker/build.sh SHARED=../Shared`),
    entry, title check, log file, name lookups. Loads with CustomMaps and without it; nothing happens when
    `/data/beatsaber/environments/` is empty.

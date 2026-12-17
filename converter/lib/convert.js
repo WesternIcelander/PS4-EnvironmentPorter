@@ -103,7 +103,7 @@ function mapPtrs(t, i, v, fn, key) {
   return v;
 }
 
-const emptyReport = () => ({ textures: {}, addedObjects: {}, droppedObjects: {}, stubbed: {}, dropped: {}, defaulted: {}, retyped: {}, nulledRefs: {}, unresolved: {}, unresolvedRefs: [], builtinRefs: {}, removedComponents: 0, rules: {} });
+const emptyReport = () => ({ preloadAdded: {}, textures: {}, addedObjects: {}, droppedObjects: {}, stubbed: {}, dropped: {}, defaulted: {}, retyped: {}, nulledRefs: {}, unresolved: {}, unresolvedRefs: [], builtinRefs: {}, removedComponents: 0, rules: {} });
 
 class Converter {
   // layouts: converter/data/ps4-layouts.json; pc: PcGame; rules: { name: fn(ctx) } (lib/rules.js).
@@ -164,7 +164,32 @@ class Converter {
     this.resources = new Map(); // resource file name -> { parts, size }
     const out = files.map(f => ({ cab: f.cab, sf: this.convertFile(f.cab, f.sf) }));
     out.resources = [...this.resources].map(([name, r]) => ({ name, data: Buffer.concat(r.parts) }));
+    for (const f of out) if (f.sf._assetBundle) this.finishAssetBundle(f, out);
     return out;
+  }
+
+  // The AssetBundle object, written last: its dependencies are the bundles its files reference (as on the PS4: the
+  // union of the externals of all files of the bundle, minus its own files, lowercased, sorted), which now include
+  // the PS4's MonoScripts. Objects a rule added go into their owner's preload range (the PS4's SceneInfos are there).
+  finishAssetBundle(f, all) {
+    const { index, value, tree } = f.sf._assetBundle; delete f.sf._assetBundle;
+    const bundle = this.pc.cabIndex.get(f.cab);
+    const own = new Set(all.filter(g => this.pc.cabIndex.get(g.cab) === bundle).map(g => g.cab));
+    const deps = new Set();
+    for (const g of all) if (own.has(g.cab)) for (const e of g.sf.externals) if (e.path.startsWith('archive:/') && !own.has(e.cab)) deps.add(e.cab.toLowerCase());
+    value.m_Dependencies = [...deps].sort();
+    for (const g of all) if (own.has(g.cab)) for (const a of g.sf._added || []) {
+      if (g.cab !== f.cab) throw new Error('added object outside the AssetBundle file: not handled');
+      const owner = value.m_Container.find(x => x.second.asset.m_FileID === 0 && x.second.asset.m_PathID === a.owner);
+      if (!owner) continue;
+      const at = owner.second.preloadIndex + owner.second.preloadSize;
+      value.m_PreloadTable.splice(at, 0, { m_FileID: 0, m_PathID: a.pathID });
+      for (const x of [...value.m_Container.map(y => y.second), value.m_MainAsset]) if (x !== owner.second && x.preloadIndex >= at && x.preloadSize > 0) x.preloadIndex++;
+      owner.second.preloadSize++;
+      count(this.report.preloadAdded, a.scriptName);
+    }
+    f.sf.objects[index].data = writeObject(value, tree, true);
+    delete f.sf._added;
   }
 
   // Streamed data (textures, meshes): copied into the new resource file of the same name, 16-byte aligned (as the
@@ -250,9 +275,10 @@ class Converter {
       if (rule) {
         count(this.report.rules, name);
         rule({ pc: pcValue, value, pathID: o.pathID, cab, pcSf, out, converter: this, layouts: L,
-          addObject: (scriptName, v, pathID) => added.push({ scriptName, v, pathID }), externalIndex });
+          addObject: (scriptName, v, pathID) => added.push({ scriptName, v, pathID, owner: o.pathID }), externalIndex });
       }
-      out.objects.push({ pathID: o.pathID, typeIndex: typeFor(o.classID, name, entry), data: writeObject(stripMarks(value), st, true) });
+      if (o.classID === 142) out._assetBundle = { index: out.objects.length, value: stripMarks(value), tree: st }; // finishAssetBundle
+      out.objects.push({ pathID: o.pathID, typeIndex: typeFor(o.classID, name, entry), data: o.classID === 142 ? null : writeObject(stripMarks(value), st, true) });
     }
     for (const a of added) {
       const entry = L.scripts[a.scriptName]; const ms = entry.monoScript;
@@ -260,6 +286,7 @@ class Converter {
       count(this.report.addedObjects, a.scriptName);
       out.objects.push({ pathID: a.pathID, typeIndex: typeFor(114, a.scriptName, entry), data: writeObject(a.v, layoutTree(entry), true) });
     }
+    out._added = added.map(a => ({ scriptName: a.scriptName, pathID: a.pathID, owner: a.owner }));
     return out;
   }
 }
