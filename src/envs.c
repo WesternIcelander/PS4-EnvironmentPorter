@@ -105,7 +105,8 @@ static int read_manifest(const char *folder, EnvEntry *e)
     }
     const JsonNode *scene = json_get(root, "scene"), *info = json_get(root, "environmentInfo");
     if (!copy_str(e->serialized_name, sizeof(e->serialized_name), json_get_str(root, "serializedName")) || !scene ||
-        !copy_str(e->scene_name, sizeof(e->scene_name), json_get_str(scene, "name")) || !info ||
+        !copy_str(e->scene_name, sizeof(e->scene_name), json_get_str(scene, "name")) ||
+        !copy_str(e->scene_path, sizeof(e->scene_path), json_get_str(scene, "path")) || !info ||
         !copy_str(e->info_asset, sizeof(e->info_asset), json_get_str(info, "asset")))
         goto done;
     const JsonNode *bundles = json_get(root, "bundles"), *deps = json_get(root, "ps4Bundles");

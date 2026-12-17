@@ -13,6 +13,7 @@
 #include "envs.h"
 #include "game.h"
 #include "loader.h"
+#include "unitylog.h"
 #include "log.h"
 
 #define attr_public __attribute__((visibility("default")))
@@ -33,6 +34,8 @@ static volatile int g_lookups_failed = -1;
 static void on_runtime_ready(void)
 {
     g_lookups_failed = game_lookup();
+    if (g_lookups_failed == 0 && unitylog_install() != 0)
+        LOG("Unity log hook failed (Unity's messages won't be in this log)");
     if (g_lookups_failed == 0 && loader_install() != 0) {
         LOG("hooking EnvironmentsListModel failed");
         g_lookups_failed = 1;

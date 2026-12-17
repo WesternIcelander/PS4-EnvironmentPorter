@@ -10,6 +10,7 @@
 typedef struct {
     char serialized_name[64];
     char scene_name[64];
+    char scene_path[192];                       // the scene's path in its bundle (Packages/.../X.unity)
     char dir[160];                              // ENVS_DIR "/" folder
     char bundles[ENV_BUNDLES][96];              // ours, in load order (file names in dir)
     int bundle_count;

@@ -12,9 +12,11 @@ typedef struct {
 typedef struct {
     const MethodInfo **out;
     const char *ns, *klass, *method;
-    int argc;
+    int argc;     // -1: find by rva (overloads with the same argument count)
     uint32_t rva; // dump address
 } MethodLookup;
+
+#define RL "UnityEngine.ResourceManagement.ResourceLocations"
 
 static const ClassLookup CLASSES[] = {
     {&g_game.EnvironmentsListModel, "", "EnvironmentsListModel"},
@@ -23,6 +25,12 @@ static const ClassLookup CLASSES[] = {
     {&g_game.AssetBundle, "UnityEngine", "AssetBundle"},
     {&g_game.AssetBundleCreateRequest, "UnityEngine", "AssetBundleCreateRequest"},
     {&g_game.AssetBundleRequest, "UnityEngine", "AssetBundleRequest"},
+    {&g_game.Application, "UnityEngine", "Application"},
+    {&g_game.Addressables, "UnityEngine.AddressableAssets", "Addressables"},
+    {&g_game.ResourceLocationMap, "UnityEngine.AddressableAssets.ResourceLocators", "ResourceLocationMap"},
+    {&g_game.ResourceLocationBase, RL, "ResourceLocationBase"},
+    {&g_game.IResourceLocation, RL, "IResourceLocation"},
+    {&g_game.SceneInstance, "UnityEngine.ResourceManagement.ResourceProviders", "SceneInstance"},
 };
 
 static const MethodLookup METHODS[] = {
@@ -37,6 +45,15 @@ static const MethodLookup METHODS[] = {
     {&g_game.AssetBundleCreateRequest_get_assetBundle, "UnityEngine", "AssetBundleCreateRequest", "get_assetBundle", 0,
      0x02DE1F60},
     {&g_game.AssetBundleRequest_get_asset, "UnityEngine", "AssetBundleRequest", "get_asset", 0, 0x01A76870},
+    {&g_game.ResourceLocationMap_ctor, "UnityEngine.AddressableAssets.ResourceLocators", "ResourceLocationMap", ".ctor", -1,
+     0x02842C70},
+    {&g_game.ResourceLocationMap_Add, "UnityEngine.AddressableAssets.ResourceLocators", "ResourceLocationMap", "Add", -1,
+     0x02845E60},
+    {&g_game.ResourceLocationBase_ctor, RL, "ResourceLocationBase", ".ctor", 5, 0x02CC9E90},
+    {&g_game.Application_CallLogCallback, "UnityEngine", "Application", "CallLogCallback", 4, 0x02DF15F0},
+    {&g_game.Application_add_logMessageReceived, "UnityEngine", "Application", "add_logMessageReceived", 1, 0},
+    {&g_game.AddressablesImpl_GetResourceLocations, "UnityEngine.AddressableAssets", "AddressablesImpl",
+     "GetResourceLocations", 3, 0x0282ACA0},
 };
 
 int game_lookup(void)
@@ -52,9 +69,10 @@ int game_lookup(void)
     }
     for (unsigned i = 0; i < sizeof(METHODS) / sizeof(METHODS[0]); i++) {
         const MethodLookup *m = &METHODS[i];
-        const MethodInfo *mi = bridge_find_method(NULL, m->ns, m->klass, m->method, m->argc);
+        const MethodInfo *mi = m->argc < 0 ? bridge_find_method_rva(NULL, m->ns, m->klass, m->rva)
+                                           : bridge_find_method(NULL, m->ns, m->klass, m->method, m->argc);
         uintptr_t rva = mi ? bridge_rva((uintptr_t)mi->methodPointer) : 0;
-        if (!mi || rva != m->rva) {
+        if (!mi || (m->rva && rva != m->rva)) { // rva 0: not checked (not in the dump)
             if (!mi)
                 LOG("method %s.%s/%d not found", m->klass, m->method, m->argc);
             else
