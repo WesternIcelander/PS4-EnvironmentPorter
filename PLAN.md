@@ -238,7 +238,9 @@ on, the tool version, and the components dropped.
     - Highest light ids: Grid 541, Coldplay 473, RockMixtape2 408, Prism 365, Prodigy 304: Grid needs step 10's raise.
     - **Console (2026-12-18)**, all 8 installed, No Fail on, no crash, log clean: Paradise (library map, Coldplay) and
       Gdzie mój dom (library map, Grid) pick their environment themselves; Prism, Prodigy, RockMixtape2 and Halloween2
-      (Spoooky) through the override with $100 Bills. Prism, Prodigy, RockMixtape2, Halloween2 and Coldplay look
+      (Spoooky) through the override with $100 Bills. Later, maps that name them, no override: BeatSaver 556e8 (The
+      Ghost (Nightcore), Halloween2) and 514df (Millionaire, Prodigy) pick their environment themselves; no crash. No
+      map found for Prism or RockMixtape2 (none in the library; BeatSaver's 3,000 newest maps have none). Prism, Prodigy, RockMixtape2, Halloween2 and Coldplay look
       complete; Grid (Cube) is mostly empty, as its cube grid is the dropped GridElementController: a candidate for
       step 13 (implementing missing classes).
 12. **The PC tool for users.** `envporter` CLI:
