@@ -11,6 +11,13 @@
 const { readObject, treeKids, fileCab, BYTE_TYPES } = require('./unityfs');
 const { writeObject } = require('./writer');
 const { convertTexture } = require('./textures');
+const crypto = require('crypto');
+
+// Path id for an object the converter adds: from its name, so it is the same on every run (as in rules.js).
+function newPathID(name) {
+  const id = crypto.createHash('md5').update('EnvironmentPorter/' + name).digest().readBigInt64LE(0);
+  return id === 0n ? 1n : id;
+}
 
 const NUM = new Set(['SInt8', 'UInt8', 'char', 'bool', 'SInt16', 'short', 'UInt16', 'unsigned short', 'SInt32', 'int', 'UInt32',
   'unsigned int', 'Type*', 'SInt64', 'long long', 'UInt64', 'unsigned long long', 'FileSize', 'float', 'double']);
@@ -103,12 +110,13 @@ function mapPtrs(t, i, v, fn, key) {
   return v;
 }
 
-const emptyReport = () => ({ preloadAdded: {}, textures: {}, addedObjects: {}, droppedObjects: {}, stubbed: {}, dropped: {}, defaulted: {}, retyped: {}, nulledRefs: {}, unresolved: {}, unresolvedRefs: [], builtinRefs: {}, removedComponents: 0, rules: {} });
+const emptyReport = () => ({ preloadAdded: {}, textures: {}, addedObjects: {}, droppedObjects: {}, stubbed: {}, dropped: {}, defaulted: {}, retyped: {}, nulledRefs: {}, borrowed: {}, unresolved: {}, unresolvedRefs: [], builtinRefs: {}, removedComponents: 0, rules: {} });
 
 class Converter {
   // layouts: converter/data/ps4-layouts.json; pc: PcGame; rules: { name: fn(ctx) } (lib/rules.js).
-  constructor({ layouts, pc, rules = {} }) {
-    this.L = layouts; this.pc = pc; this.rules = rules;
+  // editAssetBundle(value, cab): optional, changes an AssetBundle object before it is written.
+  constructor({ layouts, pc, rules = {}, editAssetBundle = null }) {
+    this.L = layouts; this.pc = pc; this.rules = rules; this.editAssetBundle = editAssetBundle;
     this.common = layouts.commonStrings.join('\0') + '\0';
     this.report = emptyReport();
   }
@@ -121,6 +129,8 @@ class Converter {
   }
   layoutOf(sf, cab, o) {
     if (o.classID === 114) { const s = this.L.scripts[this.className(sf, cab, o)]; return s && s.tree ? s : null; }
+    // ComputeShaders (Grid's, for TextureProcessor3D, a class the PS4 lacks) hold DirectX bytecode: useless on the PS4.
+    if (o.classID === 72) return null;
     return this.L.classes[o.classID] || null;
   }
 
@@ -221,6 +231,7 @@ class Converter {
       owner.second.preloadSize++;
       count(this.report.preloadAdded, a.scriptName);
     }
+    if (this.editAssetBundle) this.editAssetBundle(value, f.cab);
     f.sf.objects[index].data = writeObject(value, tree, true);
     delete f.sf._added;
   }
@@ -236,6 +247,36 @@ class Converter {
     const pad = (16 - (r.size % 16)) % 16; if (pad) { r.parts.push(Buffer.alloc(pad)); r.size += pad; }
     const offset = r.size; r.parts.push(data); r.size += data.length;
     return { offset: BigInt(offset), size: data.length };
+  }
+
+  // A texture of the PS4 game's shared bundles that the PS4's copy lacks (Coldplay: LutAzure, LaserGlowSprite2Wider
+  // in sharedassets) is copied from the user's PC file into the file that uses it, with its pixels stored in the
+  // object (no resource file). Returns the copy's path id, or null when the reference needs no copy.
+  borrow(target, pathID, out, borrowed) {
+    const key = target + ':' + pathID;
+    if (borrowed.has(key)) return borrowed.get(key).pathID;
+    if (this.cabs.has(target) || !this.L.objects[target] || !this.pc.cabIndex.has(target)) return null;
+    if (Object.values(this.L.objects[target]).some(ids => ids.includes(String(pathID)))) return null;
+    const { sf } = this.pc.file(target);
+    sf.byPath ||= new Map(sf.objects.map(x => [x.pathID, x])); const o = sf.byPath.get(BigInt(pathID));
+    if (!o || o.classID !== 28) return null;
+    const entry = this.L.classes[28]; const st = layoutTree(entry);
+    const pcValue = readObject(o, sf.le, sf.refTypes).value;
+    const value = convertValue(o.type.tree, 0, pcValue, st, 0, 'Texture2D', this.report);
+    this.rules.Texture2D?.({ pc: pcValue, value });
+    let data = value['image data'];
+    if (value.m_StreamData && value.m_StreamData.size > 0) {
+      const sd = value.m_StreamData; const res = this.pc.resource(sd.path.split('/').pop());
+      data = res.subarray(Number(sd.offset), Number(sd.offset) + sd.size);
+      value.m_StreamData = { offset: 0n, size: 0, path: '' };
+    }
+    value['image data'] = convertTexture(28, value, data);
+    value.m_CompleteImageSize = value['image data'].length;
+    const copyID = newPathID('borrowed/' + key);
+    borrowed.set(key, { pathID: copyID, object: null });
+    count(this.report.textures, `Texture2D ${value.m_IsPreProcessed ? 'tiled' : 'in PC layout'} (borrowed: ${value.m_Name})`);
+    borrowed.get(key).object = { pathID: copyID, typeIndex: out._typeFor(28, 'Texture2D', entry), data: writeObject(value, st, true) };
+    return copyID;
   }
 
   convertFile(cab, pcSf) {
@@ -263,7 +304,8 @@ class Converter {
       }
       return typeIndex.get(key);
     };
-    // References: dropped objects -> null, PC MonoScripts -> PS4 MonoScripts.
+    out._typeFor = typeFor;
+    // References: dropped objects -> null, PC MonoScripts -> PS4 MonoScripts, missing PS4 textures -> copies (borrow).
     const mapPtr = (p, key) => {
       if (p.m_FileID === 0 && p.m_PathID === 0n) return p;
       const target = p.m_FileID === 0 ? cab : pcSf.externals[p.m_FileID - 1]?.cab;
@@ -274,9 +316,12 @@ class Converter {
         if (!L.scripts[ms]) { count(this.report.nulledRefs, key + ' (MonoScript ' + ms + ')'); return { m_FileID: 0, m_PathID: 0n }; }
         const m = L.scripts[ms].monoScript; return { m_FileID: externalIndex(m.cab), m_PathID: BigInt(m.pathID) };
       }
+      const copy = this.borrow(target, p.m_PathID, out, borrowed);
+      if (copy !== null) { count(this.report.borrowed, key); return { m_FileID: 0, m_PathID: copy }; }
       this.checkTarget(target, p.m_PathID, key);
       return p;
     };
+    const borrowed = new Map(); // 'cab:pathID' -> path id of the copy in this file
 
     const added = [];
     for (const o of pcSf.objects) {
@@ -321,6 +366,8 @@ class Converter {
       count(this.report.addedObjects, a.scriptName);
       out.objects.push({ pathID: a.pathID, typeIndex: typeFor(114, a.scriptName, entry), data: writeObject(a.v, layoutTree(entry), true) });
     }
+    out.objects.push(...[...borrowed.values()].map(b => b.object).filter(Boolean));
+    delete out._typeFor;
     out._added = added.map(a => ({ scriptName: a.scriptName, pathID: a.pathID, owner: a.owner }));
     return out;
   }

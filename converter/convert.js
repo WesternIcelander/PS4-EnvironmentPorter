@@ -7,7 +7,7 @@
 //
 //   node converter/convert.js [--pc <Beat Saber folder>] [--out <folder>] [environment ...]
 // Environments are bundle prefixes (e.g. hiphopmixtape2environment); default: HipHopMixtape2.
-const fs = require('fs'); const path = require('path');
+const fs = require('fs'); const path = require('path'); const crypto = require('crypto');
 const U = require('./lib/unityfs');
 const { PcGame, isResource } = require('./lib/pcgame');
 const { Converter } = require('./lib/convert');
@@ -33,30 +33,66 @@ function parseArgs(argv) {
 }
 
 // Converts one environment (all bundles with its prefix). Returns { name, files: [{ name, data }], manifest, report }.
+// Environments that live in another environment's bundles on PC. Only their own scene is taken from the scenes bundle;
+// the assets file (shared with the other environment, which the PS4 has) is converted whole under a new name.
+const SPLIT = {
+  halloween2environment: { bundles: 'halloweenenvironment', scene: 'Halloween2Environment' },
+};
+
+// A new name for a converted file or bundle, the same on every run.
+const newName = (env, old) => crypto.createHash('md5').update('EnvironmentPorter/' + env + '/' + old).digest('hex');
+
 function convertEnvironment(pc, env) {
-  const pcBundles = pc.bundlesOf(env);
+  const split = SPLIT[env];
+  const pcBundles = pc.bundlesOf(split ? split.bundles : env);
   if (!pcBundles.length) throw new Error(`${env}: no such bundle in the PC install`);
-  const cabs = pcBundles.flatMap(b => pc.bundle(b).files.map(x => x.path)).filter(p => !isResource(p));
-  const c = new Converter({ layouts: L, pc, rules: RULES });
+  let cabs = pcBundles.flatMap(b => pc.bundle(b).files.map(x => x.path)).filter(p => !isResource(p));
+  let sceneCab = null;
+  if (split) { // keep the scene's own files: <scene CAB> and <scene CAB>.sharedAssets
+    for (const cab of cabs) for (const o of pc.file(cab).sf.objects) if (o.classID === 142) {
+      const v = U.readObject(o, pc.file(cab).sf.le, pc.file(cab).sf.refTypes).value;
+      const h = (v.m_SceneHashes || []).find(x => path.basename(x.first, '.unity') === split.scene);
+      if (h) { sceneCab = h.second; if (!cab.startsWith(sceneCab)) throw new Error(`${env}: the scenes bundle's AssetBundle is in another scene's file`); }
+    }
+    if (!sceneCab) throw new Error(`${env}: scene ${split.scene} not found`);
+    const scenes = new Set(cabs.filter(c => /^CAB-[0-9a-f]+$/.test(c) && pc.file(c).sf.objects.some(o => o.classID === 104)));
+    cabs = cabs.filter(c => { const base = c.replace(/\.sharedAssets$/, ''); return !scenes.has(base) || base === sceneCab; });
+  }
+  // A file the PS4 game already has (by name) can't be loaded next to it: it gets a new name.
+  const renamed = new Map(cabs.filter(c => L.bundles[c]).map(c => [c, 'CAB-' + newName(env, c)]));
+  const bundleName = new Map(); // CAB -> the new AssetBundle name of its bundle (split environments)
+  const c = new Converter({ layouts: L, pc, rules: RULES, editAssetBundle: split ? (v, cab) => {
+    v.m_AssetBundleName = bundleName.get(cab);
+    if (v.m_IsStreamedSceneAssetBundle) {
+      v.m_SceneHashes = v.m_SceneHashes.filter(x => x.second === sceneCab);
+      const keep = new Set(v.m_SceneHashes.map(x => x.first));
+      v.m_Container = v.m_Container.filter(x => keep.has(x.first));
+    }
+  } : null });
+  if (split) for (const b of pcBundles) for (const x of pc.bundle(b).files) bundleName.set(x.path, newName(env, b) + '.bundle');
   const out = c.convert(cabs);
+  for (const f of out) for (const e of f.sf.externals) if (renamed.has(e.cab)) throw new Error(`${env}: ${f.cab} references renamed ${e.cab}: not handled`);
+  const keepFile = new Set(cabs.flatMap(c => [c, c + '.resS', c + '.resource']));
   const byCab = new Map(out.map(f => [f.cab, f])); const res = new Map(out.resources.map(r => [r.name, r.data]));
 
   // The bundles, same files in the same order as PC's.
   const files = [];
   for (const b of pcBundles) {
     const pcb = pc.bundle(b);
-    const inner = pcb.files.map(x => {
+    const inner = pcb.files.filter(x => keepFile.has(x.path)).map(x => {
       if (isResource(x.path)) { if (!res.has(x.path)) return null; return { path: x.path, flags: x.flags, data: res.get(x.path) }; }
-      return { path: x.path, flags: x.flags, data: writeSerialized(byCab.get(x.path).sf, COMMON) };
+      return { path: renamed.get(x.path) || x.path, flags: x.flags, data: writeSerialized(byCab.get(x.path).sf, COMMON) };
     }).filter(Boolean);
-    files.push({ name: b.replace(/_[0-9a-f]{32}\.bundle$/, '.bundle'), pcName: b, data: writeBundle({ player: '5.x.x', engine: L.unity, files: inner }) });
+    if (!inner.length) continue;
+    files.push({ name: (split ? b.replace(split.bundles, env) : b).replace(/_[0-9a-f]{32}\.bundle$/, '.bundle'), pcName: b, data: writeBundle({ player: '5.x.x', engine: L.unity, files: inner }) });
   }
-  const manifest = check(env, files);
+  const manifest = check(env, files, split && split.scene);
   return { name: manifest.serializedName, files, manifest, report: c.report };
 }
 
 // Offline checks of the written bundles (PLAN.md step 5); returns the manifest. Throws on a problem.
-function check(env, files) {
+// serializedName: which EnvironmentInfoSO, when the bundles have more than one (split environments).
+function check(env, files, serializedName) {
   const fail = m => { throw new Error(`${env}: ${m}`); };
   const ours = new Set(); const read = [];
   for (const f of files) {
@@ -96,7 +132,7 @@ function check(env, files) {
             scene = { path: v.m_SceneHashes[0].first, file: v.m_SceneHashes[0].second, bundle: f.name };
           }
         }
-        if ('_serializedName' in (v || {}) && '_sceneInfo' in v) {
+        if ('_serializedName' in (v || {}) && '_sceneInfo' in v && (!serializedName || v._serializedName === serializedName)) {
           if (env_) fail('more than one EnvironmentInfoSO');
           env_ = { serializedName: v._serializedName, name: v._environmentName, type: v._environmentType, bundle: f.name, pathID: o.pathID.toString() };
         }

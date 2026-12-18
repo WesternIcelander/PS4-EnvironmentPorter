@@ -37,7 +37,7 @@ release; each user converts their own PC install. The plugin works without Custo
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md, PS4 lock hook |
 | Feasibility | ✅ `docs/recon/environments.md` |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
-| Work | Steps 1–9 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. 5580e plays in it (step 9, the proof of concept). Halloween2026 loads and plays too (step 10). Next: step 11 (the environments with missing classes) |
+| Work | Steps 1–9 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. 5580e plays in it (step 9, the proof of concept). Halloween2026 loads and plays too (step 10); the other 6 (step 11), so all 8. Next: step 12 (the PC tool) |
 | Plugin | Skeleton, registration, scene loading and the proof of concept done (steps 6–9); light id limit raised and crash log added (step 10) |
 
 ## Approach
@@ -218,11 +218,29 @@ on, the tool version, and the components dropped.
      A custom map that names it: BeatSaver 56368 (Bustin, v4, all difficulties on Halloween2026Environment), no
      override, with Chroma loaded: the game picks Ghastly by itself, the map's colors apply (notes, green walls), its
      lightshow lights the building windows one by one; left via the pause menu, no crash, log clean (2026-12-18).
-11. **The environments with missing classes, components dropped:** Prism, Prodigy, RockMixtape2, Grid, Coldplay
+11. ✅ **The environments with missing classes, components dropped:** Prism, Prodigy, RockMixtape2, Grid, Coldplay
     (Texture3D; LutAzure and LaserGlowSprite2Wider converted from the user's PC `sharedassets` into its own bundle)
     and Halloween2 (an extra scene in `halloweenenvironment`, which the PS4 has without that scene: convert only the
     scene into its own bundle). Grid's `ComputeShader` is dropped with `TextureProcessor3D`. Each one checked on the
     console with a map that uses it (from the library, or a test copy of one with the environment name changed).
+    - **Done (2026-12-18).** All convert with no unresolved references. Dropped (classes the PS4 lacks):
+      Prism 38 FloatLocalScaleEffect; Prodigy 33 TubeBloomPrePassLightCollisionEffectUpdater; RockMixtape2 39
+      MaterialPropertyBlockPanStutter; Grid 216 GridElementController, TextureProcessor3D and its 2 ComputeShaders
+      (the converter now drops every ComputeShader: DirectX bytecode); Coldplay SDFArrayManager and 3 SDFPoint.
+      FloatFxGroup targets among them become no-op stubs as planned (Prism 161, Grid 163, Coldplay 137, RockMixtape2 3).
+    - **Coldplay's 2 missing textures:** a reference to a texture of a PS4 shared bundle that the PS4's copy lacks gets
+      a copy of the user's PC texture in the file that uses it, pixels stored in the object (`borrow` in
+      `converter/lib/convert.js`).
+    - **Halloween2** (`SPLIT` in `converter/convert.js`): only its scene's files are taken from
+      `halloweenenvironment`'s scenes bundle (the scenes AssetBundle lists only that scene); the assets file, which
+      the PS4's Halloween also has under the same name, is written under a new file and bundle name, whole (the
+      Halloween SOs in it are unused). Output bundles `halloween2environment_*`.
+    - Highest light ids: Grid 541, Coldplay 473, RockMixtape2 408, Prism 365, Prodigy 304: Grid needs step 10's raise.
+    - **Console (2026-12-18)**, all 8 installed, No Fail on, no crash, log clean: Paradise (library map, Coldplay) and
+      Gdzie mój dom (library map, Grid) pick their environment themselves; Prism, Prodigy, RockMixtape2 and Halloween2
+      (Spoooky) through the override with $100 Bills. Prism, Prodigy, RockMixtape2, Halloween2 and Coldplay look
+      complete; Grid (Cube) is mostly empty, as its cube grid is the dropped GridElementController: a candidate for
+      step 13 (implementing missing classes).
 12. **The PC tool for users.** `envporter` CLI:
     - finds the Steam install (registry / `libraryfolders.vdf`) or takes a path;
     - checks the PC version (Unity version and bundles it knows) and stops with a clear message for unknown ones;
