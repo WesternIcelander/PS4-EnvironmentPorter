@@ -37,7 +37,7 @@ release; each user converts their own PC install. The plugin works without Custo
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md, PS4 lock hook |
 | Feasibility | ✅ `docs/recon/environments.md` |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
-| Work | Steps 1–9 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. 5580e plays in it (step 9, the proof of concept). Halloween2026 loads and plays too (step 10); the other 6 (step 11), so all 8. Next: step 12 (the PC tool) |
+| Work | Steps 1–9 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. 5580e plays in it (step 9, the proof of concept). Halloween2026 loads and plays too (step 10); the other 6 (step 11), so all 8. The desktop app for users (step 12). Next: step 13 (the missing classes) |
 | Plugin | Skeleton, registration, scene loading and the proof of concept done (steps 6–9); light id limit raised and crash log added (step 10) |
 
 ## Approach
@@ -77,7 +77,7 @@ on, the tool version, and the components dropped.
      hash is unknown (`null`): check on the console that Unity reads them anyway (step 11).
    - `converter/test/layouts.test.js` checks the file has structure only. The Unity 6 strings are read from the
      user's own PC player at run time, not shipped.
-   - `tools/layouts/coverage.js` against PC 1.44.2: every Unity class the 8 environments use is covered; the only
+   - `tools/layouts/coverage.js` against PC 1.47.0: every Unity class the 8 environments use is covered; the only
      scripts without a layout are the 14 classes the PS4 lacks. HipHopMixtape2, Halloween2026, Halloween2 complete.
 2. ✅ **Reader and writer.** Done 2026-12-17. `converter/lib/unityfs.js` (reading) and `converter/lib/writer.js`
    (objects, SerializedFile v22, UnityFS with LZ4), Node, no packages.
@@ -243,13 +243,27 @@ on, the tool version, and the components dropped.
       map found for Prism or RockMixtape2 (none in the library; BeatSaver's 3,000 newest maps have none). Prism, Prodigy, RockMixtape2, Halloween2 and Coldplay look
       complete; Grid (Cube) is mostly empty, as its cube grid is the dropped GridElementController: a candidate for
       step 13 (implementing missing classes).
-12. **The PC tool for users.** `envporter` CLI:
-    - finds the Steam install (registry / `libraryfolders.vdf`) or takes a path;
-    - checks the PC version (Unity version and bundles it knows) and stops with a clear message for unknown ones;
-    - converts all 8, or a chosen list, with a summary (what was dropped per environment);
-    - uploads over FTP (console IP as argument, port 2121 default) or writes a folder;
-    - packaging so users don't need Node installed (Node single executable application, or a zip with Node:
-      decide then).
+12. ✅ **The PC tool for users: a desktop app** (Siggi, 2026-12-18: a GUI for people who aren't at home with computers,
+    as a small desktop app rather than a web page). Electron, one window, four numbered steps:
+    - **1. Beat Saber on this PC:** found by itself (Steam registry, `libraryfolders.vdf`, Oculus/Meta folders), or
+      chosen with a folder dialog. `app/lib/pcinstall.js` reads the real version from `globalgamemanagers`
+      (PlayerSettings.bundleVersion; `BeatSaberVersion.txt` can be stale) and checks it against
+      `converter/data/pc-versions.json` (supported: 1.47.0_38915, Unity 6000.3.19f1, and the 21 bundles a conversion
+      reads). Unknown, older or damaged installs get a message saying what to do.
+    - **2. Environments:** all 8 checked, with a note that Cube is mostly empty for now.
+    - **3. Your PS4:** its address with a Test button (`app/lib/ftp.js`, a small FTP client for GoldHEN's server on
+      port 2121), or a folder to save to. "Also install the plugin" uploads `environmentporter.prx` and adds it to the
+      game's section of `/data/GoldHEN/plugins.ini`, keeping the rest.
+    - **4. Go:** `app/lib/port.js` converts and uploads one environment at a time in a worker thread, with a progress
+      bar, plain next steps when done, and the log under Details.
+    - Packaging: `npm run dist` (electron-builder) makes one portable `EnvironmentPorter-<version>.exe` (111 MB) with the
+      plugin inside. The converter ships as code only: no game content in it.
+    - Checked 2026-12-18: the packaged exe converted all 8, sent them to an emptied `environments` folder on the console
+      and installed the plugin, in 14 s. Bustin (56368) then played in Ghastly from those files. A wrong address gets
+      "Can't reach the PS4 … Is the PS4 on, GoldHEN running and its FTP server enabled?". Tests: `npm test`.
+    - `EP_SHOT=<png>` (with optional `EP_SHOT_JS`) makes the app screenshot its window and quit, for checks
+      without clicking.
+
 13. **Implement the missing classes,** most used first. How to be worked out in a recon step: the game can't create
     components of classes it doesn't have, so the options are substituting an existing PS4 class with the same
     effect in the converter, or a component the plugin drives itself from data the converter keeps. Classes:

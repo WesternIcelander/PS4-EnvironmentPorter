@@ -9,3 +9,6 @@ bin/
 # converter output and game data: never in git
 out/
 *.bundle
+# the desktop app: dependencies and packaged builds
+node_modules/
+dist/

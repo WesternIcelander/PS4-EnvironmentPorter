@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <title>EnvironmentPorter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>EnvironmentPorter</h1>
+    <p class="lead">Brings the Beat Saber environments the PS4 version doesn't have to your PS4, made from your own PC copy of the game.</p>
+  </header>
+
+  <main>
+    <section class="step" id="step-game">
+      <h2><span class="num">1</span> Beat Saber on this PC</h2>
+      <div class="status" id="game-status">Looking for Beat Saber…</div>
+      <div class="row">
+        <button class="secondary" id="choose-game">Choose the Beat Saber folder…</button>
+      </div>
+    </section>
+
+    <section class="step" id="step-envs">
+      <h2><span class="num">2</span> Environments</h2>
+      <div id="env-list" class="envs"></div>
+      <div class="row small"><button class="link" id="all-envs">Select all</button> · <button class="link" id="no-envs">Select none</button></div>
+    </section>
+
+    <section class="step" id="step-target">
+      <h2><span class="num">3</span> Your PS4</h2>
+      <label class="choice"><input type="radio" name="target" value="ps4" checked> Send them to my PS4 over the network</label>
+      <div class="indent" id="ps4-box">
+        <div class="row">
+          <label for="host">PS4 address</label>
+          <input id="host" type="text" placeholder="for example 192.168.1.20" spellcheck="false">
+          <button class="secondary" id="test-ps4">Test</button>
+        </div>
+        <div class="status" id="ps4-status"></div>
+        <p class="hint">Find it on the PS4 under <b>Settings → Network → View Connection Status</b> (IP Address).
+          GoldHEN must be running on the PS4, with its FTP server turned on.</p>
+      </div>
+      <label class="choice"><input type="radio" name="target" value="folder"> Save them to a folder on this PC (copy them to the PS4 yourself)</label>
+      <div class="indent hidden" id="folder-box">
+        <div class="row">
+          <button class="secondary" id="choose-output">Choose a folder…</button>
+          <span id="output-path" class="path"></span>
+        </div>
+      </div>
+      <label class="choice"><input type="checkbox" id="install-plugin" checked> Also install the EnvironmentPorter plugin (needed once, and after updates)</label>
+    </section>
+
+    <section class="step" id="step-go">
+      <h2><span class="num">4</span> Go</h2>
+      <button class="primary" id="go" disabled>Port environments</button>
+      <div class="why" id="why"></div>
+      <div class="progress hidden" id="progress"><div class="bar" id="bar"></div></div>
+      <div class="progress-label" id="progress-label"></div>
+      <div class="result hidden" id="result"></div>
+      <details id="details" class="hidden"><summary>Details</summary><pre id="log"></pre></details>
+    </section>
+  </main>
+
+  <footer>
+    <p>Needs Beat Saber on the PS4 (CUSA12878, update 2.04) and GoldHEN. Custom maps that use these environments also need
+      the CustomMaps plugin. Nothing from the game is shared: everything is made from the copy on this PC.</p>
+    <p class="small" id="app-version"></p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

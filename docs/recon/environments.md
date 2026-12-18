@@ -1,11 +1,11 @@
 # Environments the PS4 lacks: feasibility check (step 14, 2026-12-17)
 
-Compared: PS4 2.04 (`../GameDump/CUSA12878-patch0/Media/StreamingAssets/aa/PS4`) and PC 1.44.2 from Steam
+Compared: PS4 2.04 (`../GameDump/CUSA12878-patch0/Media/StreamingAssets/aa/PS4`) and PC 1.47.0 (build 38915) from Steam (first written down as 1.44.2, from a stale `BeatSaberVersion.txt`)
 (`D:\Software\SteamLibrary\steamapps\common\Beat Saber`). Scripts: `tools/analysis/`.
 
 ## Which environments
 
-PC 1.44.2 has 52 `EnvironmentInfoSO`s, the PS4 has 44. Missing on the PS4 (scene and info both):
+PC 1.47.0 has 52 `EnvironmentInfoSO`s, the PS4 has 44. Missing on the PS4 (scene and info both):
 
 | Environment | Bundles (PC) | Size | Maps in Siggi's library |
 |---|---|---|---|
@@ -30,7 +30,7 @@ The PS4 has two environments PC lacks: LadyGaga and RocketLeague (bundle names o
 | PS4 2.04 | 2022.3.33f1 | none |
 | PC 1.40.5–1.40.8 (BSManager) | 2022.3.33f1 | none |
 | PC 1.44.1 (BSManager) | 6000.0.40f1 | Coldplay, Grid, Prodigy |
-| PC 1.44.2 (Steam) | 6000.3.19f1 | all 8 |
+| PC 1.47.0 (Steam) | 6000.3.19f1 | all 8 |
 
 The missing environments exist only in Unity 6 builds, so converting them means converting Unity 6 serialized data to
 Unity 2022.3's.

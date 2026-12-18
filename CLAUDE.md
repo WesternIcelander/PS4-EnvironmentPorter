@@ -33,7 +33,9 @@ This was step 14 of CustomMaps (`../CustomMaps/PLAN.md`); Siggi gave it its own 
 
 ## Where things are
 
-- PC game (latest, 1.44.2, Unity 6000.3.19f1): `D:\Software\SteamLibrary\steamapps\common\Beat Saber`.
+- PC game (latest, 1.47.0 build 38915, Unity 6000.3.19f1): `D:\Software\SteamLibrary\steamapps\common\Beat Saber`.
+  Its `BeatSaberVersion.txt` says 1.44.2: a mod manager wrote it in July and it is stale. The real version is
+  PlayerSettings.bundleVersion in `Beat Saber_Data/globalgamemanagers` (what `app/lib/pcinstall.js` reads).
   - Bundles: `Beat Saber_Data/StreamingAssets/aa/StandaloneWindows64/`.
   - Catalog: `aa/catalog.json`.
 - Older PC versions (BSManager): `D:\Software\BSManager\BSInstances\`.

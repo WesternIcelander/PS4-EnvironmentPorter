@@ -1,0 +1,45 @@
+{
+  "name": "environmentporter",
+  "productName": "EnvironmentPorter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Brings the Beat Saber environments the PS4 version lacks to the PS4, from your own PC copy of the game",
+  "author": "Siggi",
+  "main": "app/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"app/test/*.test.js\" && npm --prefix converter test",
+    "dist": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "io.github.environmentporter",
+    "productName": "EnvironmentPorter",
+    "files": [
+      "app/**/*",
+      "!app/test/**",
+      "converter/convert.js",
+      "converter/lib/**/*",
+      "converter/data/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "bin/environmentporter.prx",
+        "to": "environmentporter.prx"
+      }
+    ],
+    "win": {
+      "target": "portable"
+    },
+    "portable": {
+      "artifactName": "EnvironmentPorter-${version}.exe"
+    },
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0"
+  }
+}

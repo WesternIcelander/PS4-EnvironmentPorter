@@ -1,0 +1,33 @@
+{
+  "about": "PC versions the converter was checked with: the game version (Beat Saber_Data/globalgamemanagers), its Unity version and the bundles a conversion of all environments reads (file names only; Addressables put a content hash in each). An install is supported when it has all of a version's bundles.",
+  "versions": [
+    {
+      "version": "1.47.0_38915",
+      "unity": "6000.3.19f1",
+      "checked": "2026-12-18",
+      "bundles": [
+        "coldplayenvironment_assets_all_b6629d5486dfb63b7fc770825a2af76b.bundle",
+        "coldplayenvironment_scenes_all_7ac70e6e38f9d153e53c6944f0826b10.bundle",
+        "coretrackdefinitions_assets_all_754f516355d2573deaf69655b3922dfc.bundle",
+        "gridenvironment_assets_all_fdf47ac1feba1282fdacd761cb41ec50.bundle",
+        "gridenvironment_scenes_all_b5fd984303e4f06002c4d97fe8bfacfa.bundle",
+        "halloween2026environment_assets_all_016a7da0c16e27ad62d6d196a3664843.bundle",
+        "halloween2026environment_scenes_all_557581590f378afb5416b22d57fc60b1.bundle",
+        "halloweenenvironment_assets_all_01b8be1b750db2ce55a439e0d5d86a5f.bundle",
+        "halloweenenvironment_scenes_all_b6803ad0b3a63416cdfbaaec7addc746.bundle",
+        "hiphopmixtape2environment_assets_all_991bc28a869aa7f9a4546959d46021b9.bundle",
+        "hiphopmixtape2environment_scenes_all_4ca2357c9180d352cb2be1bb37af286d.bundle",
+        "maincore_assets_all_9c2e21e8fe89f606ab5b126016e76d0f.bundle",
+        "prismenvironment_assets_all_36f3a030cb51e91c06ec3c4a9f2af2ba.bundle",
+        "prismenvironment_scenes_all_60051f35c76206e16c49f2f34ecad2d6.bundle",
+        "prodigyenvironment_assets_all_93f71af9f33b8264b114810506a6ab30.bundle",
+        "prodigyenvironment_scenes_all_2905c652cbb15c93028f8312dd7f05de.bundle",
+        "rockmixtape2environment_assets_all_24eaa7abee4903bdc3a18e15e13f7539.bundle",
+        "rockmixtape2environment_scenes_all_ccc55fb6bb9ed0d0fe8f51ada56287fc.bundle",
+        "sharedassets_assets_all_226ab5472cdd2e78f60d46cc2b2ca76a.bundle",
+        "textmeshprofonts_assets_all_07ff8b88fae36acbca002678f1738767.bundle",
+        "theweekndenvironment_assets_all_8e6b75a29bafcc34e7a08d3e3dc2f00b.bundle"
+      ]
+    }
+  ]
+}
