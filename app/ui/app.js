@@ -8,12 +8,30 @@ const target = () => document.querySelector('input[name=target]:checked').value;
 const chosenEnvs = () => [...document.querySelectorAll('#env-list input:checked')].map(i => i.value);
 const validHost = h => /^(\d{1,3}\.){3}\d{1,3}$/.test(h) && h.split('.').every(n => +n <= 255);
 
+// Step 1's message (green: a tested version; yellow: untested, allowed with a warning; red: can't be used), and
+// which environments step 2 offers: the ones this install has.
 function showGame(c) {
   state.game = c;
   const s = $('game-status');
   if (!c) { s.className = 'status bad'; s.innerHTML = 'Beat Saber wasn\'t found on this PC. Choose its folder (the one with <b>Beat Saber.exe</b>).'; }
-  else { s.className = 'status ' + (c.ok ? 'ok' : 'bad'); s.innerHTML = `${c.ok ? '✔' : '✖'} ${esc(c.message)}<br><span class="path">${esc(c.folder)}</span>`; }
+  else {
+    const look = { tested: ['ok', '✔'], untested: ['warn', '⚠'], invalid: ['bad', '✖'] }[c.status] || ['bad', '✖'];
+    s.className = 'status ' + look[0];
+    s.innerHTML = `${look[1]} ${esc(c.message)}${c.advice ? `<span class="advice">${esc(c.advice)}</span>` : ''}<span class="path">${esc(c.folder)}</span>`;
+  }
+  showEnvironments();
   update();
+}
+
+function showEnvironments() {
+  const have = state.game && state.game.ok ? state.game.available : null;
+  for (const box of document.querySelectorAll('#env-list input')) {
+    const missing = have && !have.includes(box.value);
+    box.disabled = state.running || !!missing;
+    if (missing) box.checked = false; else if (box.dataset.missing) box.checked = true;
+    box.dataset.missing = missing ? '1' : '';
+    box.closest('label').classList.toggle('missing', !!missing);
+  }
 }
 
 // The Go button, and one line saying what's still missing.
@@ -24,6 +42,7 @@ function update() {
   else if (target() === 'ps4' && !validHost($('host').value.trim())) why = 'Step 3: enter your PS4\'s address.';
   else if (target() === 'folder' && !state.output) why = 'Step 3: choose a folder.';
   $('why').textContent = state.running ? '' : why;
+  $('untested').classList.toggle('hidden', !(state.game && state.game.status === 'untested'));
   $('go').disabled = state.running || !!why;
   $('ps4-box').classList.toggle('hidden', target() !== 'ps4');
   $('folder-box').classList.toggle('hidden', target() !== 'folder');
@@ -37,13 +56,14 @@ function finish(ok, html) {
   const r = $('result'); r.className = 'result ' + (ok ? 'ok' : 'bad'); r.innerHTML = html;
   for (const el of document.querySelectorAll('input, button.secondary, button.link')) el.disabled = false;
   if (!state.plugin) $('install-plugin').disabled = true;
+  showEnvironments();
   update();
 }
 
 async function main() {
   const init = await window.porter.init();
   $('app-version').textContent = 'EnvironmentPorter ' + init.version;
-  $('env-list').innerHTML = init.environments.map(e => `<label><input type="checkbox" value="${e.id}" checked><span>${esc(e.name)}${e.note ? `<span class="note">${esc(e.note)}</span>` : ''}</span></label>`).join('');
+  $('env-list').innerHTML = init.environments.map(e => `<label><input type="checkbox" value="${e.id}" checked><span>${esc(e.name)}${e.note ? `<span class="note">${esc(e.note)}</span>` : ''}<span class="absent">not in this version of Beat Saber</span></span></label>`).join('');
   if (init.settings.host) $('host').value = init.settings.host;
   if (init.settings.output) { state.output = init.settings.output; $('output-path').textContent = state.output; }
   state.plugin = init.plugin;
@@ -52,7 +72,7 @@ async function main() {
 
   $('choose-game').onclick = async () => { const c = await window.porter.chooseGameFolder(); if (c) showGame(c); };
   $('choose-output').onclick = async () => { const d = await window.porter.chooseOutputFolder(); if (d) { state.output = d; $('output-path').textContent = d; update(); } };
-  $('all-envs').onclick = () => { for (const i of document.querySelectorAll('#env-list input')) i.checked = true; update(); };
+  $('all-envs').onclick = () => { for (const i of document.querySelectorAll('#env-list input:not(:disabled)')) i.checked = true; update(); };
   $('no-envs').onclick = () => { for (const i of document.querySelectorAll('#env-list input')) i.checked = false; update(); };
   document.addEventListener('change', update);
   $('host').addEventListener('input', () => { $('ps4-status').textContent = ''; update(); });

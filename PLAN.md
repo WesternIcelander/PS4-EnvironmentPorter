@@ -247,10 +247,15 @@ on, the tool version, and the components dropped.
     as a small desktop app rather than a web page). Electron, one window, four numbered steps:
     - **1. Beat Saber on this PC:** found by itself (Steam registry, `libraryfolders.vdf`, Oculus/Meta folders), or
       chosen with a folder dialog. `app/lib/pcinstall.js` reads the real version from `globalgamemanagers`
-      (PlayerSettings.bundleVersion; `BeatSaberVersion.txt` can be stale) and checks it against
-      `converter/data/pc-versions.json` (supported: 1.47.0_38915, Unity 6000.3.19f1, and the 21 bundles a conversion
-      reads). Unknown, older or damaged installs get a message saying what to do.
-    - **2. Environments:** all 8 checked, with a note that Cube is mostly empty for now.
+      (PlayerSettings.bundleVersion; `BeatSaberVersion.txt` can be stale) and which environments the install has (the
+      scenes its Addressables catalog lists). Tested versions are in `converter/data/pc-versions.json`: 1.47.0_38915
+      (all 8) and 1.44.1_20239 (Spoooky, Coldplay, Prodigy, Cube: converted and played on the console 2026-12-18).
+      Other versions aren't blocked (Siggi, 2026-12-18): a yellow warning says the version is untested and the game may
+      be unstable or crash, and suggests a tested version (update, a newer EnvironmentPorter, or BSManager); the
+      warning is repeated by the Go button. Only a folder that isn't the game, or an install with none of the 8, is
+      refused.
+    - **2. Environments:** the ones the install has, all checked; the others greyed out ("not in this version of Beat
+      Saber"). Cube has a note that it is mostly empty for now.
     - **3. Your PS4:** its address with a Test button (`app/lib/ftp.js`, a small FTP client for GoldHEN's server on
       port 2121), or a folder to save to. "Also install the plugin" uploads `environmentporter.prx` and adds it to the
       game's section of `/data/GoldHEN/plugins.ini`, keeping the rest.
@@ -261,8 +266,9 @@ on, the tool version, and the components dropped.
     - Checked 2026-12-18: the packaged exe converted all 8, sent them to an emptied `environments` folder on the console
       and installed the plugin, in 14 s. Bustin (56368) then played in Ghastly from those files. A wrong address gets
       "Can't reach the PS4 … Is the PS4 on, GoldHEN running and its FTP server enabled?". Tests: `npm test`.
-    - `EP_SHOT=<png>` (with optional `EP_SHOT_JS`) makes the app screenshot its window and quit, for checks
-      without clicking.
+    - Testing aids: `EP_SHOT=<png>` (with optional `EP_SHOT_JS`) makes the app screenshot its window and quit;
+      `EP_GAME=<folder>` makes it use that game folder.
+    - The conversion is deterministic: the same PC build gives byte-identical output on any PC (checked 2026-12-18).
 
 13. **Implement the missing classes,** most used first. How to be worked out in a recon step: the game can't create
     components of classes it doesn't have, so the options are substituting an existing PS4 class with the same

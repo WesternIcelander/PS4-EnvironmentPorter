@@ -39,7 +39,8 @@ function createWindow() {
 ipcMain.handle('init', () => {
   const s = loadSettings();
   const found = pcinstall.findInstalls();
-  const folder = s.folder && fs.existsSync(s.folder) ? s.folder : found[0] || null;
+  // EP_GAME (testing aid, like EP_SHOT): use this game folder.
+  const folder = process.env.EP_GAME || (s.folder && fs.existsSync(s.folder) ? s.folder : found[0] || null);
   return { environments: ENVIRONMENTS, settings: s, game: folder ? pcinstall.check(folder) : null, found, plugin: !!pluginPath(), version: app.getVersion() };
 });
 

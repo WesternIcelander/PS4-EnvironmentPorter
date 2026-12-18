@@ -2,6 +2,7 @@
 // Finding the user's Beat Saber PC install and telling whether the converter supports it.
 const fs = require('fs'); const path = require('path'); const { execFileSync } = require('child_process');
 const VERSIONS = require('../../converter/data/pc-versions.json').versions;
+const ENVIRONMENTS = require('./environments');
 
 const BUNDLE_DIR = 'Beat Saber_Data/StreamingAssets/aa/StandaloneWindows64';
 // Paths without duplicates (Windows paths compare without case).
@@ -50,22 +51,46 @@ function gameVersion(dir) {
   return { version, unity };
 }
 
-// { ok, folder, version, unity, known, missing: [bundle file names], message }.
+// Which of the environments this install has: its Addressables catalog lists each scene by path.
+function availableEnvironments(dir) {
+  let catalog = '';
+  try { catalog = fs.readFileSync(path.join(dir, 'Beat Saber_Data', 'StreamingAssets', 'aa', 'catalog.json'), 'utf8'); } catch { return []; }
+  return ENVIRONMENTS.filter(e => catalog.includes('/Scenes/' + e.scene + '.unity')).map(e => e.id);
+}
+
+const names = ids => ENVIRONMENTS.filter(e => ids.includes(e.id)).map(e => e.name).join(', ');
+// The tested versions, newest first, for messages: "1.47.0 (all 8 environments), 1.44.1 (Spoooky, Coldplay, …)".
+function testedList() {
+  return [...VERSIONS].sort((a, b) => compare(b.version, a.version)).map(v =>
+    `${v.version.split('_')[0]} (${v.environments.length === ENVIRONMENTS.length ? 'all ' + v.environments.length + ' environments' : names(v.environments)})`).join(', ');
+}
+
+// { ok, status, folder, version, unity, known, available: [ids], message, advice }.
+// status: 'tested' (a version EnvironmentPorter was tested with, its files as expected), 'untested' (any other: allowed,
+// with a warning) or 'invalid' (not a Beat Saber install, or none of the environments in it). ok: it can be used.
 function check(dir) {
-  if (!isGameFolder(dir)) return { ok: false, folder: dir, message: 'This folder is not a Beat Saber PC install (Beat Saber_Data is missing).' };
+  if (!isGameFolder(dir)) return { ok: false, status: 'invalid', folder: dir, available: [], message: 'This folder is not a Beat Saber PC install (Beat Saber_Data is missing).' };
   const { version, unity } = gameVersion(dir);
+  const available = availableEnvironments(dir);
+  const base = { folder: dir, version, unity, available };
+  if (!available.length) return { ...base, ok: false, status: 'invalid',
+    message: `Beat Saber ${pretty(version)} found, but it has none of the environments EnvironmentPorter brings to the PS4.`,
+    advice: `Update the game. Tested versions: ${testedList()}.` };
   const have = new Set(fs.readdirSync(path.join(dir, BUNDLE_DIR)));
-  for (const v of VERSIONS) {
-    const missing = v.bundles.filter(b => !have.has(b));
-    if (!missing.length) return { ok: true, folder: dir, version, unity, known: v.version, message: `Beat Saber ${pretty(version)} found: supported.` };
+  const latest = [...VERSIONS].sort((a, b) => compare(b.version, a.version))[0];
+  for (const v of VERSIONS) if (v.bundles.every(b => have.has(b))) {
+    const fewer = available.length < latest.environments.length && v !== latest;
+    return { ...base, ok: true, status: 'tested', known: v.version, message: `Beat Saber ${pretty(version)} found: a tested version.`,
+      advice: fewer ? `It has ${available.length} of the ${ENVIRONMENTS.length} environments. Updating the game to ${latest.version.split('_')[0]} gets you all of them.` : undefined };
   }
+
   const exact = VERSIONS.find(v => v.version === version);
-  const supported = VERSIONS.map(v => pretty(v.version)).join(', ');
-  const older = version && VERSIONS.every(v => compare(version, v.version) < 0);
-  return { ok: false, folder: dir, version, unity,
-    message: exact ? `Beat Saber ${pretty(version)} found, but some of its files are missing or changed. Let Steam verify the game's files (Library → Beat Saber → Properties → Installed Files), then try again.`
-      : older ? `Beat Saber ${pretty(version)} found. It is older than the versions EnvironmentPorter supports (${supported}): update the game, then try again.`
-        : `Beat Saber ${pretty(version)} found. This version isn't supported yet (supported: ${supported}). Look for a newer EnvironmentPorter.` };
+  const newer = version && VERSIONS.every(v => compare(version, v.version) > 0);
+  const advice = exact ? 'Its files differ from the tested copy of this version. Let Steam check them (Library → Beat Saber → Properties → Installed Files → Verify integrity of game files), then choose the folder again.'
+    : newer ? `This version is newer than the ones EnvironmentPorter was tested with. Look for a newer EnvironmentPorter, or use a tested version: ${testedList()}. A version manager such as BSManager can install one next to your game.`
+      : `Updating the game to ${latest.version.split('_')[0]} is recommended. Tested versions: ${testedList()}.`;
+  return { ...base, ok: true, status: 'untested',
+    message: `Beat Saber ${pretty(version)} found. EnvironmentPorter hasn't been tested with it: the environments may look wrong, and the game on the PS4 may be unstable or crash.`, advice };
 }
 // Compares "1.47.0_38915"-style versions.
 function compare(a, b) {
@@ -75,4 +100,4 @@ function compare(a, b) {
 }
 const pretty = v => (v || 'of an unknown version').replace(/_(\d+)$/, ' (build $1)');
 
-module.exports = { findInstalls, check, gameVersion, steamLibraries };
+module.exports = { findInstalls, check, gameVersion, steamLibraries, availableEnvironments };

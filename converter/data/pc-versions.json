@@ -1,10 +1,20 @@
 {
-  "about": "PC versions the converter was checked with: the game version (Beat Saber_Data/globalgamemanagers), its Unity version and the bundles a conversion of all environments reads (file names only; Addressables put a content hash in each). An install is supported when it has all of a version's bundles.",
+  "about": "PC versions EnvironmentPorter was tested with, converting and playing on the console: the game version (Beat Saber_Data/globalgamemanagers), its Unity version, the environments it has, and the bundles a conversion of them reads (file names only; Addressables put a content hash in each). An install is a tested version when it has all of that version's bundles. Other versions are allowed, with a warning.",
   "versions": [
     {
       "version": "1.47.0_38915",
       "unity": "6000.3.19f1",
       "checked": "2026-12-18",
+      "environments": [
+        "hiphopmixtape2environment",
+        "halloween2026environment",
+        "halloween2environment",
+        "coldplayenvironment",
+        "prodigyenvironment",
+        "prismenvironment",
+        "rockmixtape2environment",
+        "gridenvironment"
+      ],
       "bundles": [
         "coldplayenvironment_assets_all_b6629d5486dfb63b7fc770825a2af76b.bundle",
         "coldplayenvironment_scenes_all_7ac70e6e38f9d153e53c6944f0826b10.bundle",
@@ -27,6 +37,32 @@
         "sharedassets_assets_all_226ab5472cdd2e78f60d46cc2b2ca76a.bundle",
         "textmeshprofonts_assets_all_07ff8b88fae36acbca002678f1738767.bundle",
         "theweekndenvironment_assets_all_8e6b75a29bafcc34e7a08d3e3dc2f00b.bundle"
+      ]
+    },
+    {
+      "version": "1.44.1_20239",
+      "unity": "6000.0.40f1",
+      "checked": "2026-12-18",
+      "environments": [
+        "halloween2environment",
+        "coldplayenvironment",
+        "prodigyenvironment",
+        "gridenvironment"
+      ],
+      "bundles": [
+        "coldplayenvironment_assets_all_70bc6fa0bb599b8744c4641b59cc67e0.bundle",
+        "coldplayenvironment_scenes_all_27e41078b030d54042c2bf3813407155.bundle",
+        "coretrackdefinitions_assets_all_754f516355d2573deaf69655b3922dfc.bundle",
+        "gridenvironment_assets_all_7260e0d477b75cee65f0a5ecf27255f0.bundle",
+        "gridenvironment_scenes_all_10589a47e6c276b6f24c74d1c6950f92.bundle",
+        "halloweenenvironment_assets_all_61cd6259d6d9e1c943628593186ecb49.bundle",
+        "halloweenenvironment_scenes_all_cb6c9b32c8f2592ae50957ca7cade9da.bundle",
+        "hiphopenvironment_assets_all_6437254ea43c64a430c9665383a51709.bundle",
+        "maincore_assets_all_2ca13d82612f577859f0c41ca40c4148.bundle",
+        "prodigyenvironment_assets_all_2863183da50a0570ac9977beabd18e4b.bundle",
+        "prodigyenvironment_scenes_all_20ff4b2d46f7a9aa829462ac73574ef1.bundle",
+        "sharedassets_assets_all_703c331cde624d6a062df6d32e6edb66.bundle",
+        "textmeshprofonts_assets_all_eb2c07cda900b4aa214c60618d3a1897.bundle"
       ]
     }
   ]

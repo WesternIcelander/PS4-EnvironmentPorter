@@ -6,17 +6,7 @@ const { PcGame } = require('../../converter/lib/pcgame');
 const { convertEnvironment } = require('../../converter/convert.js');
 const { Ftp } = require('./ftp');
 
-// Bundle prefix -> name in the game. `note`: shown next to it.
-const ENVIRONMENTS = [
-  { id: 'hiphopmixtape2environment', name: 'Hip Hop Mixtape 2' },
-  { id: 'halloween2026environment', name: 'Ghastly' },
-  { id: 'halloween2environment', name: 'Spoooky' },
-  { id: 'coldplayenvironment', name: 'Coldplay' },
-  { id: 'prodigyenvironment', name: 'Prodigy' },
-  { id: 'prismenvironment', name: 'Prism' },
-  { id: 'rockmixtape2environment', name: 'Rock Mixtape 2' },
-  { id: 'gridenvironment', name: 'Cube', note: 'mostly empty for now: its moving cube grid needs code the PS4 game lacks' },
-];
+const ENVIRONMENTS = require('./environments');
 
 const PS4_ENV_DIR = '/data/beatsaber/environments';
 const PS4_PLUGIN = '/data/GoldHEN/plugins/environmentporter.prx';

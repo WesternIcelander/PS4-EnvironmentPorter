@@ -18,6 +18,14 @@ h2 { margin: 0 0 10px; font-size: 17px; display: flex; align-items: center; gap:
 .status:empty { display: none; }
 .status.ok { border-left: 4px solid var(--ok); }
 .status.bad { border-left: 4px solid var(--bad); }
+.status.warn { border-left: 4px solid var(--warn); }
+.status .advice { display: block; color: var(--dim); font-size: 13px; margin-top: 4px; }
+.status .path { display: block; margin-top: 2px; }
+.untested { color: var(--warn); font-size: 13px; margin-top: 8px; }
+.envs .absent { display: none; color: var(--dim); font-size: 12px; }
+.envs label.missing { color: var(--dim); cursor: default; }
+.envs label.missing .absent { display: block; }
+.envs label.missing .note { display: none; }
 .status .path, .path { color: var(--dim); font-size: 13px; word-break: break-all; }
 .envs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
 .envs label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
