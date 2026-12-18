@@ -11,6 +11,7 @@
 #include "bridge/il2cpp_bridge.h"
 #include "crashlog.h"
 #include "custommaps.h"
+#include "effects.h"
 #include "envs.h"
 #include "game.h"
 #include "lights.h"
@@ -41,6 +42,8 @@ static void on_runtime_ready(void)
         LOG("Unity log hook failed (Unity's messages won't be in this log)");
     if (g_lookups_failed == 0)
         lights_install(); // without it, environments with light ids above 500 crash the game
+    if (g_lookups_failed == 0 && effects_install() != 0)
+        LOG("effects: hooks failed (the environments run without their effects)");
     if (g_lookups_failed == 0 && loader_install() != 0) {
         LOG("hooking EnvironmentsListModel failed");
         g_lookups_failed = 1;

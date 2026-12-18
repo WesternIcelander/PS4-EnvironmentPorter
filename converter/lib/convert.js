@@ -25,6 +25,16 @@ const BIG = new Set(['SInt64', 'long long', 'UInt64', 'unsigned long long', 'Fil
 const ZERO_GUID = '0'.repeat(32);
 const STUB_CLASS = 'FloatFxGroupEffectCollectionTarget';
 
+// The stubbed effect targets the plugin runs (src/effects.c), as written into environment.json: (PC value, place of a
+// Transform reference, place of a GameObject reference) -> the effect's data. A place is null for a null reference.
+const f32 = x => Math.fround(x);
+const EFFECTS = {
+  FloatLocalScaleEffect: (v, t) => ({ scale: { transforms: v._transforms.map(t), min: f32(v._valueBounds.x), max: f32(v._valueBounds.y) } }),
+  SwitchGameObjectEffectTarget: (v, t, g) => ({ switch: [g(v._gameObject01), g(v._gameObject02)] }),
+  SwitchGameObjectArrayEffectTarget: (v, t, g) => ({ switchArray: v.gameObjects.map(x => ({ threshold: f32(x.threshold), gameObject: g(x.gameObject) })) }),
+  RotateToTargetEffect: (v, t) => ({ rotate: { transform: t(v._transform), euler: [v._targetLocalEulerAngles.x, v._targetLocalEulerAngles.y, v._targetLocalEulerAngles.z].map(f32) } }),
+};
+
 // Layout entry (classes/scripts of the layouts file) -> type tree nodes as the reader makes them.
 function layoutTree(entry) {
   if (!entry._nodes) Object.defineProperty(entry, '_nodes', {
@@ -110,7 +120,7 @@ function mapPtrs(t, i, v, fn, key) {
   return v;
 }
 
-const emptyReport = () => ({ preloadAdded: {}, textures: {}, addedObjects: {}, droppedObjects: {}, stubbed: {}, dropped: {}, defaulted: {}, retyped: {}, nulledRefs: {}, borrowed: {}, unresolved: {}, unresolvedRefs: [], builtinRefs: {}, removedComponents: 0, rules: {} });
+const emptyReport = () => ({ preloadAdded: {}, textures: {}, addedObjects: {}, droppedObjects: {}, stubbed: {}, dropped: {}, defaulted: {}, retyped: {}, nulledRefs: {}, borrowed: {}, unresolved: {}, unresolvedRefs: [], builtinRefs: {}, removedComponents: 0, rules: {}, effects: {}, effectsSkipped: {} });
 
 class Converter {
   // layouts: converter/data/ps4-layouts.json; pc: PcGame; rules: { name: fn(ctx) } (lib/rules.js).
@@ -153,6 +163,48 @@ class Converter {
     if (what) { count(this.report.unresolved, `${key} -> ${target} (${what})`); this.report.unresolvedRefs.push({ key, target, pathID: String(pathID), what }); }
   }
 
+  // A scene file's places: Transform path id -> its path of sibling indices from the scene root ("28.0.12"), and
+  // GameObject path id -> the same for its Transform. Null when the file has no Transforms or more than one root.
+  places(cab, sf) {
+    this._places ||= new Map();
+    if (this._places.has(cab)) return this._places.get(cab);
+    const tr = new Map(); const goTr = new Map();
+    for (const o of sf.objects) if (o.classID === 4 || o.classID === 224) {
+      const v = readObject(o, sf.le, sf.refTypes).value; tr.set(o.pathID, v); goTr.set(v.m_GameObject.m_PathID, o.pathID);
+    }
+    const roots = [...tr.values()].filter(v => v.m_Father.m_PathID === 0n);
+    let r = null;
+    if (roots.length === 1) {
+      const byTr = new Map();
+      const walk = (id, place) => { byTr.set(id, place); tr.get(id).m_Children.forEach((c, i) => walk(c.m_PathID, place === '' ? String(i) : place + '.' + i)); };
+      walk(goTr.get(roots[0].m_GameObject.m_PathID), '');
+      r = { transform: byTr, gameObject: new Map([...goTr].map(([go, t]) => [go, byTr.get(t)])) };
+    }
+    this._places.set(cab, r);
+    return r;
+  }
+
+  // A stubbed effect target the plugin can run (docs/recon/missing-classes.md): its class's data, with the stub's
+  // and its references' places in the scene, goes into this.effects (environment.json "effects").
+  effectOf(cab, sf, o, name) {
+    const make = EFFECTS[name]; if (!make) return;
+    const places = this.places(cab, sf);
+    if (!places) { count(this.report.effectsSkipped, name + ' (not in a scene with one root)'); return; }
+    const v = readObject(o, sf.le, sf.refTypes).value;
+    let missing = 0;
+    const ref = kind => p => {
+      if (p.m_PathID === 0n) return null;
+      const at = p.m_FileID === 0 ? places[kind].get(p.m_PathID) : undefined;
+      if (at === undefined) { missing++; return null; }
+      return at;
+    };
+    const effect = { at: places.gameObject.get(v.m_GameObject.m_PathID), ...make(v, ref('transform'), ref('gameObject')) };
+    if (effect.at === undefined) { count(this.report.effectsSkipped, name + ' (GameObject not found)'); return; }
+    if (missing) count(this.report.effectsSkipped, name + ' (references outside its scene: left out)', missing);
+    count(this.report.effects, name);
+    this.effects.push(effect);
+  }
+
   // Convert the PC files (CAB names) of one environment. Returns [{ cab, sf }] with PS4 serialized files.
   convert(cabs) {
     this.cabs = new Set(cabs); this.psObjects ||= new Map();
@@ -165,10 +217,10 @@ class Converter {
       for (const t of readObject(o, sf.le, sf.refTypes).value._targets)
         if (t.m_PathID !== 0n) groupTargets.add((t.m_FileID === 0 ? cab : sf.externals[t.m_FileID - 1].cab) + ':' + t.m_PathID);
     }
-    this.droppedSet = new Set(); this.stubSet = new Set();
+    this.droppedSet = new Set(); this.stubSet = new Set(); this.effects = [];
     for (const { cab, sf } of files) for (const o of sf.objects) if (!this.layoutOf(sf, cab, o)) {
       const key = cab + ':' + o.pathID; const name = this.className(sf, cab, o);
-      if (groupTargets.has(key)) { this.stubSet.add(key); count(this.report.stubbed, name + ' -> ' + STUB_CLASS); }
+      if (groupTargets.has(key)) { this.stubSet.add(key); count(this.report.stubbed, name + ' -> ' + STUB_CLASS); this.effectOf(cab, sf, o, name); }
       else { this.droppedSet.add(key); count(this.report.droppedObjects, name); }
     }
     this.resources = new Map(); // resource file name -> { parts, size }

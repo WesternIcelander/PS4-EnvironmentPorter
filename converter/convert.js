@@ -87,6 +87,8 @@ function convertEnvironment(pc, env) {
     files.push({ name: (split ? b.replace(split.bundles, env) : b).replace(/_[0-9a-f]{32}\.bundle$/, '.bundle'), pcName: b, data: writeBundle({ player: '5.x.x', engine: L.unity, files: inner }) });
   }
   const manifest = check(env, files, split && split.scene);
+  // The effect targets the plugin runs in place of the PC classes (src/effects.c).
+  if (c.effects.length) manifest.effects = c.effects;
   return { name: manifest.serializedName, files, manifest, report: c.report };
 }
 
@@ -169,7 +171,7 @@ function main() {
     fs.writeFileSync(path.join(dir, 'environment.json'), JSON.stringify(r.manifest, null, 2) + '\n');
     const rp = r.report; const n = x => Object.values(x).reduce((a, b) => a + b, 0);
     console.log(`${r.name}: ${r.files.map(f => `${f.name} (${(f.data.length / 1048576).toFixed(1)} MB)`).join(', ')}; ${r.manifest.objects} objects;` +
-      ` dropped ${n(rp.droppedObjects) - (rp.droppedObjects['MonoScript (copy; the PS4 has its own)'] || 0)} objects, stubbed ${n(rp.stubbed)}, ${n(rp.unresolved)} unresolved references; ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+      ` dropped ${n(rp.droppedObjects) - (rp.droppedObjects['MonoScript (copy; the PS4 has its own)'] || 0)} objects, stubbed ${n(rp.stubbed)} (${n(rp.effects)} run by the plugin), ${n(rp.unresolved)} unresolved references; ${((Date.now() - t0) / 1000).toFixed(1)} s`);
     console.log(`  scene ${r.manifest.scene.name}; uses PS4 bundles: ${r.manifest.ps4Bundles.join(', ')}`);
   }
 }

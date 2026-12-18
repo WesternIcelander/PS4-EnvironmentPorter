@@ -37,7 +37,7 @@ release; each user converts their own PC install. The plugin works without Custo
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md, PS4 lock hook |
 | Feasibility | ✅ `docs/recon/environments.md` |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
-| Work | Steps 1–9 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. 5580e plays in it (step 9, the proof of concept). Halloween2026 loads and plays too (step 10); the other 6 (step 11), so all 8. The desktop app for users (step 12). Next: step 13 (the missing classes) |
+| Work | Steps 1–9 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. 5580e plays in it (step 9, the proof of concept). Halloween2026 loads and plays too (step 10); the other 6 (step 11), so all 8. The desktop app for users (step 12). The effects of the missing classes the PS4 can run (step 13). Next: step 14 (release) |
 | Plugin | Skeleton, registration, scene loading and the proof of concept done (steps 6–9); light id limit raised and crash log added (step 10) |
 
 ## Approach
@@ -270,10 +270,13 @@ on, the tool version, and the components dropped.
       `EP_GAME=<folder>` makes it use that game folder.
     - The conversion is deterministic: the same PC build gives byte-identical output on any PC (checked 2026-12-18).
 
-13. **Implement the missing classes.** Recon done (2026-12-18): `docs/recon/missing-classes.md`.
-    - **Possible, next:** FloatLocalScaleEffect (Coldplay 96, Prism 161, Cube 149), SwitchGameObjectArrayEffectTarget
+13. ✅ **Implement the missing classes.** Recon: `docs/recon/missing-classes.md`.
+    - **Done (2026-12-18):** FloatLocalScaleEffect (Coldplay 96, Prism 161, Cube 149), SwitchGameObjectArrayEffectTarget
       (Coldplay 37), SwitchGameObjectEffectTarget (Coldplay 1, Cube 3), RotateToTargetEffect (Rock Mixtape 2: 3).
       - They only scale, rotate or switch objects.
+      - On the console: Coldplay (Paradise, 4e1c1) found all 134 and its stage visibly switches; Cube (Gdzie mój dom,
+        4f8b2) all 152; Prism all 161 at level start. Rock Mixtape 2's 3 rotations aren't seen on the console: no map
+        in the library uses it with fx events (the override with a built-in level sends none).
       - The converter writes each stub's data into `environment.json`, keyed by its GameObject's place in the scene.
       - The plugin hooks `FloatFxGroupEffectCollectionTarget.SetValue` / `TriggerValue` and applies the effect for
         stubs it has data for.

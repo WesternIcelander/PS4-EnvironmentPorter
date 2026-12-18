@@ -6,6 +6,7 @@
 
 #include <orbis/libkernel.h>
 
+#include "effects.h"
 #include "json.h"
 #include "log.h"
 
@@ -134,6 +135,13 @@ static int read_manifest(const char *folder, EnvEntry *e)
         if (json_get_str(info, "bundle") && strcmp(e->bundles[i], json_get_str(info, "bundle")) == 0)
             e->info_bundle = i;
     ok = e->bundle_count > 0 && e->info_bundle >= 0;
+    if (ok) {
+        int n = effects_read((int)(e - g_envs), json_get(root, "effects"));
+        if (n < 0)
+            LOG("%s: bad effects in environment.json, the environment runs without them", folder);
+        else if (n > 0)
+            LOG("%s: %d effects", folder, n);
+    }
 done:
     json_free(&j);
     if (!ok)

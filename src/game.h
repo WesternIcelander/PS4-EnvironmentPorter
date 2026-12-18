@@ -27,6 +27,23 @@ typedef struct {
     const MethodInfo *Application_CallLogCallback;        // (string, string stackTrace, LogType, bool onMainThread)
     const MethodInfo *Application_add_logMessageReceived; // (LogCallback)
     const MethodInfo *AddressablesImpl_GetResourceLocations; // (object key, Type type, out IList<IResourceLocation>)
+    // Effects (effects.c): the stub class and the Unity calls the effects use, called through their code pointers.
+    const MethodInfo *FloatFxGroupEffectCollectionTarget_SetValue;     // (int groupId, int elementId, float value)
+    const MethodInfo *FloatFxGroupEffectCollectionTarget_TriggerValue; // (int groupId, int elementId, float value)
+    const MethodInfo *Object_GetInstanceID;                 // () -> int
+    const MethodInfo *Component_get_transform;              // () -> Transform
+    const MethodInfo *Component_get_gameObject;             // () -> GameObject
+    const MethodInfo *GameObject_get_scene;                 // () -> Scene (struct { int handle })
+    const MethodInfo *GameObject_SetActive;                 // (bool)
+    const MethodInfo *Scene_GetNameInternal;                // static (int handle) -> string
+    const MethodInfo *Transform_get_parent;                 // () -> Transform
+    const MethodInfo *Transform_GetSiblingIndex;            // () -> int
+    const MethodInfo *Transform_get_childCount;             // () -> int
+    const MethodInfo *Transform_GetChild;                   // (int) -> Transform; throws when out of range
+    const MethodInfo *Transform_get_localScale_Injected;    // (out Vector3)
+    const MethodInfo *Transform_set_localScale_Injected;    // (ref Vector3)
+    const MethodInfo *Transform_get_localRotation_Injected; // (out Quaternion)
+    const MethodInfo *Transform_set_localRotation_Injected; // (ref Quaternion)
 } Game;
 
 extern Game g_game;
@@ -39,6 +56,8 @@ extern Game g_game;
 #define LOCATOR_INFO_LOCATOR 0x10       // ResourceLocatorInfo.Locator: IResourceLocator
 #define LIST_ITEMS 0x10 // List<T>._items: T[]
 #define LIST_SIZE  0x18 // List<T>._size: int
+#define OBJECT_CACHED_PTR 0x10 // UnityEngine.Object.m_CachedPtr: the native object, 0 once destroyed
+#define FFX_COLLECTION_TARGETS 0x20 // FloatFxGroupEffectCollectionTarget._floatFxGroupEffectTargets
 
 // Looks everything up. Returns the number of lookups that failed or didn't match the dump (0 = all good).
 int game_lookup(void);

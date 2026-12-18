@@ -89,3 +89,18 @@ test('convert.js: HipHopMixtape2 bundles pass the offline checks, manifest as th
   assert.ok(sab.m_Dependencies.includes(files[0][0].path.toLowerCase()), 'scenes depend on assets');
   assert.ok(!sab.m_Dependencies.some(d => files[1].some(x => x.path.toLowerCase() === d)), 'not on its own files');
 });
+
+test('effects: stubbed effect targets get their data and places in environment.json', { skip: !havePc && 'no PC install (BS_PC)' }, () => {
+  const { convertEnvironment } = require('../convert'); const { PcGame } = require('../lib/pcgame');
+  const r = convertEnvironment(new PcGame(PC), 'rockmixtape2environment');
+  const fx = r.manifest.effects;
+  assert.strictEqual(fx.length, 3); assert.deepStrictEqual(r.report.effects, { RotateToTargetEffect: 3 }); assert.deepStrictEqual(r.report.effectsSkipped, {});
+  const place = /^(0|[1-9]\d*)(\.(0|[1-9]\d*))*$/;
+  for (const e of fx) {
+    assert.match(e.at, place); assert.match(e.rotate.transform, place);
+    assert.strictEqual(e.rotate.euler.length, 3); assert.ok(e.rotate.euler.every(Number.isFinite));
+  }
+  assert.ok(fx.some(e => e.rotate.euler[0] === -45));
+  // Environments without effect stubs have no "effects" key.
+  assert.ok(!('effects' in convertEnvironment(new PcGame(PC), 'hiphopmixtape2environment').manifest));
+});

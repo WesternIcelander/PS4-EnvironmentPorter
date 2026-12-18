@@ -30,6 +30,11 @@ prefixes, default `hiphopmixtape2environment`; `--out` defaults to `out/`, which
 - **`environment.json`**: `serializedName`, `environmentInfo` (the EnvironmentInfoSO: bundle, container path to load it by, path id),
   `scene` (name, path, bundle), `bundles` (ours, in load order) and `ps4Bundles`: the PS4 game's bundles ours
   reference, which have to be loaded before ours are used (Unity resolves them by CAB name among loaded bundles).
+  - `effects` (only when there are some): the stubbed effect targets the plugin runs (`src/effects.c`, step 13), each
+    `{ at, <kind> }`. `at` and every reference are places: sibling indices from the scene's single root, e.g.
+    `"28.0.12"` (null for a null reference). Kinds: `scale` `{ transforms, min, max }`, `switch` `[object 1, object 2]`,
+    `switchArray` `[{ threshold, gameObject }]`, `rotate` `{ transform, euler }`. A plugin that doesn't know a kind
+    skips it; older plugins ignore the key.
 
 The `AssetBundle` objects are written after everything else, since conversion adds externals:
 - `m_Dependencies`: like the PS4's, the union of the archive externals of the bundle's files minus its own files,

@@ -63,7 +63,7 @@ materials use the shared `Custom/SimpleLit`, and the PS4's build of it is older:
   raycast. On the PS4, `TubeBloomPrePassLightCollisionEffect` raycasts in its own `Update`, and Prodigy's effects
   convert to it. Only `_useScale` / `_scaleTransform` are lost, the same as from 1.44.1, which had no updater.
 
-## Approach for the possible four: plugin-driven stubs
+## Approach for the possible four: plugin-driven stubs (implemented: `src/effects.c`)
 
 The converter already turns the effects into `FloatFxGroupEffectCollectionTarget` stubs with empty arrays. These are
 PS4 classes that receive the events and do nothing with them. Building on that:
