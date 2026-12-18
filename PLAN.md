@@ -37,8 +37,8 @@ release; each user converts their own PC install. The plugin works without Custo
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md, PS4 lock hook |
 | Feasibility | ✅ `docs/recon/environments.md` |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
-| Work | Steps 1–9 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. 5580e plays in it (step 9, the proof of concept). Next: step 10 (Halloween2026) |
-| Plugin | Skeleton, registration, scene loading and the proof of concept done (steps 6–9) |
+| Work | Steps 1–9 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. 5580e plays in it (step 9, the proof of concept). Halloween2026 loads and plays too (step 10). Next: step 11 (the environments with missing classes) |
+| Plugin | Skeleton, registration, scene loading and the proof of concept done (steps 6–9); light id limit raised and crash log added (step 10) |
 
 ## Approach
 
@@ -190,7 +190,7 @@ on, the tool version, and the components dropped.
      lights `F29429` orange, white walls). Left at 45 s through the pause menu, back on the level's details, no crash;
      the plugin's log has no Unity errors from the scene. Screenshot kept locally (`out/screenshots/`, not in git).
      **The proof of concept works.**
-10. **Halloween2026.** No missing classes; depends on `theweekndenvironment` too.
+10. ✅ **Halloween2026.** No missing classes; depends on `theweekndenvironment` too.
    - Converts cleanly (12,371 objects, nothing dropped, no unresolved references); shows in the game's environment
      menu as **Ghastly**. **The game crashes as a level starts in it** (2026-12-17, environment override, $100 Bills):
      right after Addressables gets our scene location, with no Unity message and nothing useful in the klog.
@@ -203,6 +203,19 @@ on, the tool version, and the components dropped.
      still crashes**, so it happens while loading the data, not when objects wake up; the TheWeeknd bundle dropped
      from the dependencies: still crashes; the lightning and mirror materials moved to `Custom/SimpleLit`: still
      crashes. Next: bisect the sharedAssets assets (textures, meshes, materials, sprites) or catch the crash itself.
+   - **Cause (2026-12-18): light ids.** The PS4 game's `LightWithIdManager` holds light ids up to 500
+     (`kMaxLightId`) and doesn't check them; Halloween2026 uses ids up to 538 (HipHopMixtape2: 433). A light
+     registering with a higher id made the game use memory past its arrays (`RegisterLight`, called from
+     `LightWithIds.RegisterForColorChanges`). The earlier bisection results above were misleading; the crash
+     was in managed code, not in loading the scene's data.
+   - **Fix: `src/lights.c`.** Only the manager's constructor holds the size (501, twice); the plugin rewrites
+     both to 2001 at start. Every other method goes by the arrays' lengths.
+   - **Found with `src/crashlog.c`** (new): on a fault the plugin logs the signal, the saved registers and
+     the code addresses on the stack as module+offset, then hands the fault back to the system. Offsets into
+     `Il2CppUserAssemblies.prx` are the dump's RVAs (`addr-index.tsv` names them).
+   - **Console (2026-12-18):** $100 Bills with the environment override set to Ghastly: the scene renders (ghosts,
+     buildings, lamp rings, lightning), the level runs to Level Failed and returns to the menu, log clean.
+     Not checked yet: a custom map that names Halloween2026 (none in the library).
 11. **The environments with missing classes, components dropped:** Prism, Prodigy, RockMixtape2, Grid, Coldplay
     (Texture3D; LutAzure and LaserGlowSprite2Wider converted from the user's PC `sharedassets` into its own bundle)
     and Halloween2 (an extra scene in `halloweenenvironment`, which the PS4 has without that scene: convert only the

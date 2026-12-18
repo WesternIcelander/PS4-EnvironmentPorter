@@ -44,6 +44,7 @@ static const MethodLookup METHODS[] = {
     {&g_game.AssetBundle_GetAllLoadedAssetBundles_Native, "UnityEngine", "AssetBundle", "GetAllLoadedAssetBundles_Native",
      0, 0x02DE17C0},
     {&g_game.Object_get_name, "UnityEngine", "Object", "get_name", 0, 0},
+    {&g_game.LightWithIdManager_ctor, "", "LightWithIdManager", ".ctor", 0, 0x019A7430},
     {&g_game.AssetBundle_Unload, "UnityEngine", "AssetBundle", "Unload", 1, 0x02DE1EA0},
     {&g_game.AssetBundleCreateRequest_get_assetBundle, "UnityEngine", "AssetBundleCreateRequest", "get_assetBundle", 0,
      0x02DE1F60},

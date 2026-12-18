@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "bridge/hook.h"
+#include "crashlog.h"
 #include "envs.h"
 #include "game.h"
 #include "log.h"
@@ -260,6 +261,7 @@ static bool hook_get_locations(void *self, void *key, void *type, void **locatio
             if (!err[0] && ok && *(uint8_t *)il2cpp.object_unbox(ok) && found) {
                 LOG("%s: scene location given to Addressables", g_envs[i].serialized_name);
                 log_loaded_bundles();
+                crashlog_install(); // again: modules loaded since, and the game may have put its own handlers back
                 *locations = found;
                 return true;
             }
