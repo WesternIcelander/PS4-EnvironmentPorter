@@ -270,16 +270,25 @@ on, the tool version, and the components dropped.
       `EP_GAME=<folder>` makes it use that game folder.
     - The conversion is deterministic: the same PC build gives byte-identical output on any PC (checked 2026-12-18).
 
-13. **Implement the missing classes,** most used first. How to be worked out in a recon step: the game can't create
-    components of classes it doesn't have, so the options are substituting an existing PS4 class with the same
-    effect in the converter, or a component the plugin drives itself from data the converter keeps. Classes:
-    FloatLocalScaleEffect (Coldplay, Grid, Prism), SwitchGameObjectArrayEffectTarget / SwitchGameObjectEffectTarget,
-    GridElementController, MaterialPropertyBlockPanStutter, RotateToTargetEffect,
-    TubeBloomPrePassLightCollisionEffectUpdater, SDFArrayManager / SDFPoint / FloatSDFPointScaleEffect.
-    TextureProcessor3D needs a compute shader for PS4 and is probably out of reach.
+13. **Implement the missing classes.** Recon done (2026-12-18): `docs/recon/missing-classes.md`.
+    - **Possible, next:** FloatLocalScaleEffect (Coldplay 96, Prism 161, Cube 149), SwitchGameObjectArrayEffectTarget
+      (Coldplay 37), SwitchGameObjectEffectTarget (Coldplay 1, Cube 3), RotateToTargetEffect (Rock Mixtape 2: 3).
+      - They only scale, rotate or switch objects.
+      - The converter writes each stub's data into `environment.json`, keyed by its GameObject's place in the scene.
+      - The plugin hooks `FloatFxGroupEffectCollectionTarget.SetValue` / `TriggerValue` and applies the effect for
+        stubs it has data for.
+    - **Not possible:** Cube's moving grid (GridElementController, TextureProcessor3D and its effect targets) and
+      Coldplay's SDF glow (SDFArrayManager, SDFPoint, FloatSDFPointScaleEffect). The PS4's build of `Custom/SimpleLit`
+      lacks the shader features they feed (`TEXTURE3D_LOOKUP`, `_EMISSION_TEXTURE_SOURCE_SDF`), and PS4 shaders
+      can't be rebuilt.
+    - **Later, maybe:** MaterialPropertyBlockPanStutter (Rock Mixtape 2: random stutter of scrolling textures; needs
+      per-frame work).
+    - **Nothing to do:** TubeBloomPrePassLightCollisionEffectUpdater (a PC batching optimisation; the PS4's own
+      collision effect raycasts by itself).
 14. **Release.** README (what it does, requirements: PC copy of Beat Saber, GoldHEN, CustomMaps), the supported
     PC versions, packaging (prx + tool), licence, a check that no game content is in the release. What happens when
-    PC updates: the tool refuses unknown versions until checked.
+    PC updates: the app warns that a version is untested and suggests a tested one; add new versions to
+    `converter/data/pc-versions.json` once checked on the console.
 
 ## Rules for this plan
 
