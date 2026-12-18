@@ -215,7 +215,9 @@ on, the tool version, and the components dropped.
      `Il2CppUserAssemblies.prx` are the dump's RVAs (`addr-index.tsv` names them).
    - **Console (2026-12-18):** $100 Bills with the environment override set to Ghastly: the scene renders (ghosts,
      buildings, lamp rings, lightning), the level runs to Level Failed and returns to the menu, log clean.
-     Not checked yet: a custom map that names Halloween2026 (none in the library).
+     A custom map that names it: BeatSaver 56368 (Bustin, v4, all difficulties on Halloween2026Environment), no
+     override, with Chroma loaded: the game picks Ghastly by itself, the map's colors apply (notes, green walls), its
+     lightshow lights the building windows one by one; left via the pause menu, no crash, log clean (2026-12-18).
 11. **The environments with missing classes, components dropped:** Prism, Prodigy, RockMixtape2, Grid, Coldplay
     (Texture3D; LutAzure and LaserGlowSprite2Wider converted from the user's PC `sharedassets` into its own bundle)
     and Halloween2 (an extra scene in `halloweenenvironment`, which the PS4 has without that scene: convert only the
