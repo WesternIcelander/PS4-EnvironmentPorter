@@ -1,5 +1,6 @@
 {
   "name": "environmentporter-converter",
+  "license": "MIT",
   "private": true,
   "description": "Converts Beat Saber PC environment bundles into bundles the PS4 version loads",
   "scripts": {

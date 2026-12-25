@@ -2,6 +2,7 @@
   "name": "environmentporter",
   "productName": "EnvironmentPorter",
   "version": "0.1.0",
+  "license": "MIT",
   "private": true,
   "description": "Brings the Beat Saber environments the PS4 version lacks to the PS4, from your own PC copy of the game",
   "author": "Siggi",
