@@ -37,7 +37,7 @@ release; each user converts their own PC install. The plugin works without Custo
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md, PS4 lock hook |
 | Feasibility | ✅ `docs/recon/environments.md` |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
-| Work | Steps 1–9 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. 5580e plays in it (step 9, the proof of concept). Halloween2026 loads and plays too (step 10); the other 6 (step 11), so all 8. The desktop app for users (step 12). The effects of the missing classes the PS4 can run (step 13). Shared assets that differ under the same id, and materials the PS4's shader variants draw wrong (step 14). Next: step 15 (recon: custom PS4 shaders), then step 16 (release) |
+| Work | Steps 1–9 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. 5580e plays in it (step 9, the proof of concept). Halloween2026 loads and plays too (step 10); the other 6 (step 11), so all 8. The desktop app for users (step 12). The effects of the missing classes the PS4 can run (step 13). Shared assets that differ under the same id, and materials the PS4's shader variants draw wrong (step 14). Custom PS4 shaders are possible (step 15, recon). Next: step 16 (release) |
 | Plugin | Skeleton, registration, scene loading and the proof of concept done (steps 6–9); light id limit raised and crash log added (step 10) |
 
 ## Approach
@@ -317,6 +317,10 @@ on, the tool version, and the components dropped.
     - On the console: one trivial custom shader (a solid colour) on one material, in a converted environment.
     Write the findings to `docs/recon/custom-shaders.md` with a yes/no and an estimate for building it. Nothing of
     either game's shader code goes into the repo.
+    - Done 2026-12-26: **yes.** A pixel shader of our own (constant colours) drew Coldplay's spheres on the console in
+      the colours it wrote. LLVM 18 in the build image compiles GFX7 code for it. Unity's PS4 program format is worked
+      out (`tools/shaders/`). A release needs our own Shader object, vertex program and pixel programs: about 2–4
+      weeks, and 2–3 more for Cube's moving grid (compute shaders). Not scheduled.
 16. **Release.** README (what it does, requirements: PC copy of Beat Saber, GoldHEN, CustomMaps), the supported
     PC versions, packaging (prx + tool), licence, a check that no game content is in the release. What happens when
     PC updates: the app warns that a version is untested and suggests a tested one; add new versions to
