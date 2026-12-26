@@ -159,3 +159,74 @@ define internal float @ambientChannel(<4 x i32> %cb, i32 %colOff, i32 %ndOff, fl
   %r = call float @llvm.fma.f32(float %col, float %amb, float %em)
   ret float %r
 }
+
+; SimpleLit's SDF emission (sdfgradient.frag.ll, sdf.frag.ll; their constant buffer layout):
+; (_SDFNoiseTex(noise coordinates).x * _SDFNoiseIntensity + SDF points) * _EmissionBrightness
+define internal float @sdfEmission(<4 x i32> %cb, <8 x i32> %noT, <4 x i32> %noS, float %wx, float %wy, float %wz) alwaysinline {
+  %t = call float @cbf(<4 x i32> %cb, i32 60)
+  %pi = call float @cbf(<4 x i32> %cb, i32 76)
+  %ni = call float @cbf(<4 x i32> %cb, i32 92)
+  %acc1 = call <2 x float> @sdfPoint(<4 x i32> %cb, i32 160, float %wx, float %wy, float %wz, float %pi, float %ni, <2 x float> <float 0.0, float 1.0>)
+  %acc2 = call <2 x float> @sdfPoint(<4 x i32> %cb, i32 176, float %wx, float %wy, float %wz, float %pi, float %ni, <2 x float> %acc1)
+  %acc3 = call <2 x float> @sdfPoint(<4 x i32> %cb, i32 192, float %wx, float %wy, float %wz, float %pi, float %ni, <2 x float> %acc2)
+  %pos = extractelement <2 x float> %acc3, i32 0
+  %neg = extractelement <2 x float> %acc3, i32 1
+  %sc = call float @cbf(<4 x i32> %cb, i32 132)
+  %nu = call float @noiseCoord(<4 x i32> %cb, i32 0, float %t, float %sc, float %wx)
+  %nv = call float @noiseCoord(<4 x i32> %cb, i32 4, float %t, float %sc, float %wy)
+  %nw = call float @noiseCoord(<4 x i32> %cb, i32 8, float %t, float %sc, float %wz)
+  %ns = call <4 x float> @sample3d(<8 x i32> %noT, <4 x i32> %noS, float %nu, float %nv, float %nw)
+  %n0 = extractelement <4 x float> %ns, i32 0
+  %n = call float @toGamma(float %n0)
+  %nint = call float @cbf(<4 x i32> %cb, i32 128)
+  %pn = fmul float %pos, %neg
+  %s = call float @llvm.fma.f32(float %n, float %nint, float %pn)
+  %bri = call float @cbf(<4 x i32> %cb, i32 104)
+  %e = fmul float %s, %bri
+  ret float %e
+}
+; One SDF point (a float4 at off): acc (pos, neg) -> acc.
+define internal <2 x float> @sdfPoint(<4 x i32> %cb, i32 %off, float %wx, float %wy, float %wz, float %pi, float %ni, <2 x float> %acc) alwaysinline {
+  %ox = add i32 %off, 0
+  %oy = add i32 %off, 4
+  %oz = add i32 %off, 8
+  %ow = add i32 %off, 12
+  %px = call float @cbf(<4 x i32> %cb, i32 %ox)
+  %py = call float @cbf(<4 x i32> %cb, i32 %oy)
+  %pz = call float @cbf(<4 x i32> %cb, i32 %oz)
+  %pw = call float @cbf(<4 x i32> %cb, i32 %ow)
+  %dx = fsub float %wx, %px
+  %dy = fsub float %wy, %py
+  %dz = fsub float %wz, %pz
+  %d2a = fmul float %dx, %dx
+  %d2b = call float @llvm.fma.f32(float %dy, float %dy, float %d2a)
+  %d2 = call float @llvm.fma.f32(float %dz, float %dz, float %d2b)
+  %d = call float @llvm.pow.f32(float %d2, float 0.25)
+  %r = call float @llvm.fabs.f32(float %pw)
+  %v0 = fsub float %r, %d
+  %v = call float @llvm.maxnum.f32(float %v0, float 0.0)
+  %pos = extractelement <2 x float> %acc, i32 0
+  %neg = extractelement <2 x float> %acc, i32 1
+  %isNeg = fcmp olt float %pw, 0.0
+  %pos1 = call float @llvm.fma.f32(float %v, float %pi, float %pos)
+  %m0 = fmul float %v, %ni
+  %m1 = fsub float 1.0, %m0
+  %m = call float @saturate(float %m1)
+  %neg1 = fmul float %neg, %m
+  %posR = select i1 %isNeg, float %pos, float %pos1
+  %negR = select i1 %isNeg, float %neg1, float %neg
+  %a0 = insertelement <2 x float> undef, float %posR, i32 0
+  %a1 = insertelement <2 x float> %a0, float %negR, i32 1
+  ret <2 x float> %a1
+}
+; One noise coordinate: _SDFNoisePanning[c] * t + _SDFNoiseOffset[c] + scale * world[c]
+define internal float @noiseCoord(<4 x i32> %cb, i32 %c, float %t, float %sc, float %w) alwaysinline {
+  %po = add i32 %c, 80
+  %oo = add i32 %c, 64
+  %pan = call float @cbf(<4 x i32> %cb, i32 %po)
+  %off = call float @cbf(<4 x i32> %cb, i32 %oo)
+  %a = call float @llvm.fma.f32(float %pan, float %t, float %off)
+  %r = call float @llvm.fma.f32(float %sc, float %w, float %a)
+  ret float %r
+}
+declare float @llvm.fabs.f32(float)

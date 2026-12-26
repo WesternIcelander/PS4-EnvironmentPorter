@@ -148,10 +148,9 @@ test('gradient emission: SimpleLit material moved to CustomParticles', () => {
 test('Coldplay: the dome and the spheres get our shaders and keep their properties; other gradient materials move, their setters renamed', { skip: !havePc && 'no PC install (BS_PC)' }, () => {
   const { convertEnvironment } = require('../convert'); const { PcGame } = require('../lib/pcgame');
   const r = convertEnvironment(new PcGame(PC), 'coldplayenvironment');
-  const G = 'EnvironmentPorter/SimpleLit Gradient', SDF = 'EnvironmentPorter/SimpleLit SDF Gradient';
-  assert.deepStrictEqual(r.report.ownShaders, { Hemisphere: G, HemisphereRBW: G, SpheresWithNoise: SDF, SpheresWithNoiseRBW: SDF });
-  assert.strictEqual(r.report.addedObjects['Shader ' + G], 1);
-  assert.strictEqual(r.report.addedObjects['Shader ' + SDF], 1);
+  const G = 'EnvironmentPorter/SimpleLit Gradient', SDFG = 'EnvironmentPorter/SimpleLit SDF Gradient', SDF = 'EnvironmentPorter/SimpleLit SDF';
+  assert.deepStrictEqual(r.report.ownShaders, { Hemisphere: G, HemisphereRBW: G, SpheresWithNoise: SDFG, SpheresWithNoiseRBW: SDFG, SpheresFlat: SDF });
+  for (const n of [G, SDFG, SDF]) assert.strictEqual(r.report.addedObjects['Shader ' + n], 1);
   // 37 before step 16: the setters of the dome (1) and the spheres (32) keep _EmissionGradientPosition; the ribbons' (4) move.
   assert.strictEqual(r.report.rules['property _EmissionGradientPosition -> _GradientPosition'], 4);
   assert.strictEqual(r.report.rules['property _EmissionTexColor -> _Color'], undefined);

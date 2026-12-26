@@ -56,6 +56,13 @@ const SHADERS = {
     ],
   },
 };
+// Coldplay's SpheresFlat: the same without the gradient.
+{
+  const g = SHADERS['EnvironmentPorter/SimpleLit SDF Gradient'];
+  const GRADIENT = /^_EmissionGradient/;
+  SHADERS['EnvironmentPorter/SimpleLit SDF'] = { ...g, fragment: 'sdf', required: g.required.filter(k => k !== '_EMISSIONCOLORTYPE_GRADIENT'),
+    properties: g.properties.filter(p => !GRADIENT.test(p.name)) };
+}
 
 // The replacement for a PC material: its shader name, or null.
 function ownShaderFor(pc) {
