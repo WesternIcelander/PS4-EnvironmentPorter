@@ -145,15 +145,23 @@ test('gradient emission: SimpleLit material moved to CustomParticles', () => {
   assert.strictEqual(gradientToParticles(flat), false);
 });
 
-test('Coldplay: the dome and the spheres get our shaders and keep their properties; other gradient materials move, their setters renamed', { skip: !havePc && 'no PC install (BS_PC)' }, () => {
+test('Coldplay: the dome, the spheres and the ribbons get our shaders and keep their properties; other gradient materials move, their setters renamed', { skip: !havePc && 'no PC install (BS_PC)' }, () => {
   const { convertEnvironment } = require('../convert'); const { PcGame } = require('../lib/pcgame');
   const r = convertEnvironment(new PcGame(PC), 'coldplayenvironment');
   const G = 'EnvironmentPorter/SimpleLit Gradient', SDFG = 'EnvironmentPorter/SimpleLit SDF Gradient', SDF = 'EnvironmentPorter/SimpleLit SDF';
-  assert.deepStrictEqual(r.report.ownShaders, { Hemisphere: G, HemisphereRBW: G, SpheresWithNoise: SDFG, SpheresWithNoiseRBW: SDFG, SpheresFlat: SDF });
-  for (const n of [G, SDFG, SDF]) assert.strictEqual(r.report.addedObjects['Shader ' + n], 1);
-  // 37 before step 16: the setters of the dome (1) and the spheres (32) keep _EmissionGradientPosition; the ribbons' (4) move.
-  assert.strictEqual(r.report.rules['property _EmissionGradientPosition -> _GradientPosition'], 4);
+  const RG = 'EnvironmentPorter/SimpleLit SDF Gradient Masked', RF = 'EnvironmentPorter/SimpleLit SDF Masked';
+  assert.deepStrictEqual(r.report.ownShaders, { Hemisphere: G, HemisphereRBW: G, SpheresWithNoise: SDFG, SpheresWithNoiseRBW: SDFG, SpheresFlat: SDF,
+    RibbonsCircleWithNoise: RG, RibbonsCircleWithNoiseRBW: RG, RibbonsSpiralWithNoise: RG, RibbonsSpiralWithNoiseRBW: RG, RibbonsCircleFlat: RF, RibbonsSpiralFlat: RF,
+    LasersSpheresFlat: 'EnvironmentPorter/SimpleLit SDF Static', BGBakedBloom: 'EnvironmentPorter/SimpleLit Masked Distortion',
+    RunwayNoise: 'EnvironmentPorter/CustomParticles Masked Distortion' });
+  for (const n of [G, SDFG, SDF, RG, RF, 'EnvironmentPorter/SimpleLit SDF Static', 'EnvironmentPorter/SimpleLit Masked Distortion',
+    'EnvironmentPorter/CustomParticles Masked Distortion']) assert.strictEqual(r.report.addedObjects['Shader ' + n], 1);
+  // 37 before step 16: the setters of the dome (1), the spheres (32) and the ribbons (4) all keep _EmissionGradientPosition.
+  assert.strictEqual(r.report.rules['property _EmissionGradientPosition -> _GradientPosition'], undefined);
   assert.strictEqual(r.report.rules['property _EmissionTexColor -> _Color'], undefined);
+  // Every texture a replacement reads has the colour space it assumes; the gradients' (LutFire2D linear, LutRBW sRGB) go
+  // to the shader as _EmissionGradientTex_SRGB.
+  assert.strictEqual(r.report.colorSpaceMismatch, undefined);
 });
 
 test('Coldplay: SDF points, their scale effects and the granularity multipliers PS4 lacks become effect entries', { skip: !havePc && 'no PC install (BS_PC)' }, () => {

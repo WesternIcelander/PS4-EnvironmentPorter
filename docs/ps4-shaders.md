@@ -116,3 +116,39 @@ Not yet: stereo instancing variants for the headset (only FPFC tested), keywords
   converter writes `granularity` entries (place, property, multiplier) for targets whose multiplier isn't 1; the plugin
   hooks `SetValue`/`TriggerValue`, looks the target up once by instance id and multiplies the value.
 - Console (Paradise at 1:50): the spheres show PC's broad, smooth colour bands.
+
+## The rest of Coldplay (2026-12-26)
+
+Every SimpleLit and CustomParticles material of Coldplay now has a shader of ours (`converter/lib/ownshaders.js`):
+
+| Materials | Shader | Programs |
+|---|---|---|
+| Hemisphere, HemisphereRBW (dome) | SimpleLit Gradient | simplelit, gradient |
+| SpheresWithNoise(RBW) | SimpleLit SDF Gradient | simplelitdisp, sdfgradient |
+| SpheresFlat | SimpleLit SDF | simplelitdisp, sdf |
+| LasersSpheresFlat | SimpleLit SDF Static | simplelit, sdf |
+| Ribbons*WithNoise(RBW) | SimpleLit SDF Gradient Masked | ribbondisp, sdfmask |
+| Ribbons*Flat | SimpleLit SDF Masked | ribbondisp, sdfmaskflat |
+| BGBakedBloom (background) | SimpleLit Masked Distortion | simplelit, bgbloom |
+| RunwayNoise | CustomParticles Masked Distortion | particles, runway |
+
+- **Ribbons:** the SDF emission through two scrolling masks (the first added, the second `lerp(1, m, intensity)`, per
+  channel: x scales the colour, y is the gradient position), displaced along their vertex colours (`* 2 - 1`) by a 2D
+  mask. Their meshes have no second UV set, which PC's displacement reads: it gets 0 there, so a ribbon moves as one.
+- **LasersSpheresFlat** has `DIFFUSE`, which adds `_Color * (1 - _Metallic) * lights`; its `_Color` is black, so the flat
+  SDF shader draws it exactly (`accepts`: only with a black `_Color`). It has no `_VERTEXMODE_DISPLACEMENT`: the plain
+  vertex program.
+- **Background:** a distorted emission texture through a mask, animated by `_Time` (no `_CUSTOM_TIME_FREEZE`).
+- **Runway:** main texture and two masks read as red, all scrolling, the main texture distorted.
+- **Colour spaces:** our shaders compute in gamma space as PC does; the game decodes sRGB textures when sampling. Each
+  texture slot declares how it is read (`srgb`: true, false or `'flag'`); for `'flag'` the converter writes
+  `<slot>_SRGB` from the texture (the gradients: LutFire2D is linear, LutRBW sRGB, which made the RBW variants too
+  dark and saturated), and for the others it reports a mismatch (`colorSpaceMismatch`; none in Coldplay).
+- **Bloom fog:** with `ENABLE_BLOOM_FOG` (which the game sets; half the PS4's own SimpleLit variants have it) PC fades
+  each object toward `_BloomPrePassTexture` at its screen position by distance and height (`@fogAmount`,
+  `@bloomFog` in `common.ll`); the runway's alpha fades instead. Without it, the dome's underside and the lower ribbons
+  stayed dark where PC shows the haze. The vertex programs export the screen position as PC's do (`@fogParam`).
+  `_BloomPrePassTexture`, `_CustomFogAttenuation`, `_CustomFogOffset`, `_CustomFogTextureToScreenRatio` and
+  `_BaseColorBoost` are globals: in the programs' reflection but not properties (a material value would hide them).
+- Console (Paradise, 0:39 and 1:48 against PC): the blue and golden haze, the dome, spheres and ribbons match closely.
+  Left: the runway is a harder white than PC's soft gradient.

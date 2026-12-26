@@ -53,7 +53,7 @@ test('ps4-shaders.json is up to date with shaders/', () => {
 
 test('records are 4-byte aligned and pixel input semantics are packed two to a dword, as in the game', () => {
   const SB = require('../../tools/shaders/sbrecord');
-  const fp = S.program('gradient.frag32'); const cbs = fp.iface.cbs.map(c => ({ ...c, members: c.members.map(m => ({ ...m, rows: 1 })) }));
+  const fp = S.program('gradient.frag32'); const cbs = fp.iface.cbs.filter(c => typeof c === 'object').map(c => ({ ...c, members: c.members.map(m => ({ ...m, rows: 1 })) }));
   for (const inputs of [1, 2, 3]) {
     const recs = S.pixelProgram(fp, fp, { cbs, textures: fp.iface.textures, inputs }).records;
     assert.ok(recs.every(([, r]) => r.length % 4 === 0));

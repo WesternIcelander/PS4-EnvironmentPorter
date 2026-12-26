@@ -139,6 +139,24 @@ declare float @llvm.pow.f32(float, float)
 
 ; SimpleLit's gradient emission and ambient terms, per channel (gamma space).
 ; saturate(a * g[ch]) * intensity * colour[ch] * colour.a
+; A texture sample's rgb back to gamma when flag > 0.5 (an sRGB texture, which the game decodes when sampling; flag =
+; the converter's <texture>_SRGB float, lib/rules.js Material).
+define internal <4 x float> @gammaIf(<4 x float> %s, float %flag) alwaysinline {
+  %on = fcmp ogt float %flag, 0.5
+  %r0 = extractelement <4 x float> %s, i32 0
+  %g0 = extractelement <4 x float> %s, i32 1
+  %b0 = extractelement <4 x float> %s, i32 2
+  %r1 = call float @toGamma(float %r0)
+  %g1 = call float @toGamma(float %g0)
+  %b1 = call float @toGamma(float %b0)
+  %r = select i1 %on, float %r1, float %r0
+  %g = select i1 %on, float %g1, float %g0
+  %b = select i1 %on, float %b1, float %b0
+  %v0 = insertelement <4 x float> %s, float %r, i32 0
+  %v1 = insertelement <4 x float> %v0, float %g, i32 1
+  %v2 = insertelement <4 x float> %v1, float %b, i32 2
+  ret <4 x float> %v2
+}
 define internal float @emitChannel(<4 x float> %g, i32 %ch, float %a, float %gi, float %c, float %ca) alwaysinline {
   %x = extractelement <4 x float> %g, i32 %ch
   %m = fmul float %a, %x
@@ -163,6 +181,13 @@ define internal float @ambientChannel(<4 x i32> %cb, i32 %colOff, i32 %ndOff, fl
 ; SimpleLit's SDF emission (sdfgradient.frag.ll, sdf.frag.ll; their constant buffer layout):
 ; (_SDFNoiseTex(noise coordinates).x * _SDFNoiseIntensity + SDF points) * _EmissionBrightness
 define internal float @sdfEmission(<4 x i32> %cb, <8 x i32> %noT, <4 x i32> %noS, float %wx, float %wy, float %wz) alwaysinline {
+  %s = call float @sdfRaw(<4 x i32> %cb, <8 x i32> %noT, <4 x i32> %noS, float %wx, float %wy, float %wz)
+  %bri = call float @cbf(<4 x i32> %cb, i32 104)
+  %e = fmul float %s, %bri
+  ret float %e
+}
+; The same before _EmissionBrightness (the ribbons apply it after their masks).
+define internal float @sdfRaw(<4 x i32> %cb, <8 x i32> %noT, <4 x i32> %noS, float %wx, float %wy, float %wz) alwaysinline {
   %t = call float @cbf(<4 x i32> %cb, i32 60)
   %pi = call float @cbf(<4 x i32> %cb, i32 76)
   %ni = call float @cbf(<4 x i32> %cb, i32 92)
@@ -181,9 +206,64 @@ define internal float @sdfEmission(<4 x i32> %cb, <8 x i32> %noT, <4 x i32> %noS
   %nint = call float @cbf(<4 x i32> %cb, i32 128)
   %pn = fmul float %pos, %neg
   %s = call float @llvm.fma.f32(float %n, float %nint, float %pn)
+  ret float %s
+}
+
+; SimpleLit's EMISSION_MASK SECONDARY_EMISSION_MASK _MASKBLEND_ADD on an emission value e (Coldplay's ribbons; the SDF
+; layout followed by the mask members from offset 208, sdfmask.frag.ll):
+;   uv = uv0 * _InputUvMultiplier; m(tex) = tex((uv + 0.05 t * speed) * ST.xy + ST.zw).xy, both masks sRGB
+;   r.xy = (e + _EmissionMaskIntensity * m1) * lerp(1, m2, _SecondaryEmissionMaskIntensity) * _EmissionBrightness
+define internal <2 x float> @emissionMasks(<4 x i32> %cb, <8 x i32> %m1T, <4 x i32> %m1S, <8 x i32> %m2T, <4 x i32> %m2S, float %u0, float %v0, float %e) alwaysinline {
+  %im = call float @cbf(<4 x i32> %cb, i32 264)
+  %imv = call float @cbf(<4 x i32> %cb, i32 268)
+  %u = fmul float %u0, %im
+  %v = fmul float %v0, %imv
+  %t = call float @cbf(<4 x i32> %cb, i32 60)
+  %t05 = fmul float %t, f(0.05)
+  %a = call <2 x float> @maskSample(<4 x i32> %cb, i32 208, i32 240, <8 x i32> %m1T, <4 x i32> %m1S, float %u, float %v, float %t05)
+  %b = call <2 x float> @maskSample(<4 x i32> %cb, i32 224, i32 248, <8 x i32> %m2T, <4 x i32> %m2S, float %u, float %v, float %t05)
+  %i1 = call float @cbf(<4 x i32> %cb, i32 256)
+  %i2 = call float @cbf(<4 x i32> %cb, i32 260)
   %bri = call float @cbf(<4 x i32> %cb, i32 104)
-  %e = fmul float %s, %bri
-  ret float %e
+  %x = call float @maskChannel(<2 x float> %a, <2 x float> %b, i32 0, float %e, float %i1, float %i2, float %bri)
+  %y = call float @maskChannel(<2 x float> %a, <2 x float> %b, i32 1, float %e, float %i1, float %i2, float %bri)
+  %r0 = insertelement <2 x float> undef, float %x, i32 0
+  %r = insertelement <2 x float> %r0, float %y, i32 1
+  ret <2 x float> %r
+}
+define internal <2 x float> @maskSample(<4 x i32> %cb, i32 %st, i32 %sp, <8 x i32> %T, <4 x i32> %S, float %u, float %v, float %t05) alwaysinline {
+  %sx = call float @cbf(<4 x i32> %cb, i32 %st)
+  %st1 = add i32 %st, 4
+  %sy = call float @cbf(<4 x i32> %cb, i32 %st1)
+  %st2 = add i32 %st, 8
+  %ox = call float @cbf(<4 x i32> %cb, i32 %st2)
+  %st3 = add i32 %st, 12
+  %oy = call float @cbf(<4 x i32> %cb, i32 %st3)
+  %px = call float @cbf(<4 x i32> %cb, i32 %sp)
+  %sp1 = add i32 %sp, 4
+  %py = call float @cbf(<4 x i32> %cb, i32 %sp1)
+  %uu = call float @llvm.fma.f32(float %px, float %t05, float %u)
+  %vv = call float @llvm.fma.f32(float %py, float %t05, float %v)
+  %mu = call float @llvm.fma.f32(float %uu, float %sx, float %ox)
+  %mv = call float @llvm.fma.f32(float %vv, float %sy, float %oy)
+  %s = call <4 x float> @sample2d(<8 x i32> %T, <4 x i32> %S, float %mu, float %mv)
+  %s0 = extractelement <4 x float> %s, i32 0
+  %s1 = extractelement <4 x float> %s, i32 1
+  %g0 = call float @toGamma(float %s0)
+  %g1 = call float @toGamma(float %s1)
+  %r0 = insertelement <2 x float> undef, float %g0, i32 0
+  %r = insertelement <2 x float> %r0, float %g1, i32 1
+  ret <2 x float> %r
+}
+define internal float @maskChannel(<2 x float> %a, <2 x float> %b, i32 %c, float %e, float %i1, float %i2, float %bri) alwaysinline {
+  %ac = extractelement <2 x float> %a, i32 %c
+  %bc = extractelement <2 x float> %b, i32 %c
+  %p = call float @llvm.fma.f32(float %i1, float %ac, float %e)
+  %one = fsub float 1.0, %i2
+  %q = call float @llvm.fma.f32(float %bc, float %i2, float %one)
+  %pq = fmul float %p, %q
+  %r = fmul float %pq, %bri
+  ret float %r
 }
 ; One SDF point (a float4 at off): acc (pos, neg) -> acc.
 define internal <2 x float> @sdfPoint(<4 x i32> %cb, i32 %off, float %wx, float %wy, float %wz, float %pi, float %ni, <2 x float> %acc) alwaysinline {
@@ -230,3 +310,95 @@ define internal float @noiseCoord(<4 x i32> %cb, i32 %c, float %t, float %sc, fl
   ret float %r
 }
 declare float @llvm.fabs.f32(float)
+
+; Beat Saber's bloom fog (PC 1.47.0 SimpleLit and CustomParticles with ENABLE_BLOOM_FOG, which the game sets; the PS4's
+; own shaders have the same variants). The fog amount at a world position:
+;   d2 = |world - _WorldSpaceCameraPos|^2 (UnityPerCamera at 0x40)
+;   inv = 1 / (1 + max(max(d2 - _FogStartOffset, 0) * (1 - s * _EmissionFogSuppression) * _FogScale - _CustomFogOffset, 0) * _CustomFogAttenuation)
+;   h = saturate((y * _FogHeightScale + _FogHeightOffset - (fog start + fog height)) / fog height); t = 1 - h^2 (3 - 2h) * inv
+; s: the variant's emission alpha times _EmissionTexColor.a (0 where it has none). Members at fog: _FogStartOffset,
+; _FogScale, _EmissionFogSuppression, _CustomFogAttenuation, _CustomFogOffset; at hf: _FogHeightScale, _FogHeightOffset,
+; _CustomFogHeightFogStartY, _CustomFogHeightFogHeight (the last two and the attenuation and offset are globals).
+define internal float @fogAmount(<4 x i32> %cb, <4 x i32> %cam, i32 %fog, i32 %hf, float %s, float %wx, float %wy, float %wz) alwaysinline {
+  %cx = call float @cbf(<4 x i32> %cam, i32 64)
+  %cy = call float @cbf(<4 x i32> %cam, i32 68)
+  %cz = call float @cbf(<4 x i32> %cam, i32 72)
+  %dx = fsub float %wx, %cx
+  %dy = fsub float %wy, %cy
+  %dz = fsub float %wz, %cz
+  %dx2 = fmul float %dx, %dx
+  %dxy = call float @llvm.fma.f32(float %dy, float %dy, float %dx2)
+  %d2 = call float @llvm.fma.f32(float %dz, float %dz, float %dxy)
+  %fso = call float @cbf(<4 x i32> %cb, i32 %fog)
+  %o1 = add i32 %fog, 4
+  %fsc = call float @cbf(<4 x i32> %cb, i32 %o1)
+  %o2 = add i32 %fog, 8
+  %efs = call float @cbf(<4 x i32> %cb, i32 %o2)
+  %o3 = add i32 %fog, 12
+  %att = call float @cbf(<4 x i32> %cb, i32 %o3)
+  %o4 = add i32 %fog, 16
+  %off = call float @cbf(<4 x i32> %cb, i32 %o4)
+  %se = fmul float %s, %efs
+  %sup = fsub float 1.0, %se
+  %k = fmul float %sup, %fsc
+  %d0 = fsub float %d2, %fso
+  %d1 = call float @llvm.maxnum.f32(float %d0, float 0.0)
+  %x0 = fmul float %d1, %k
+  %x1 = fsub float %x0, %off
+  %x = call float @llvm.maxnum.f32(float %x1, float 0.0)
+  %den = call float @llvm.fma.f32(float %x, float %att, float 1.0)
+  %inv = fdiv float 1.0, %den
+  %hs = call float @cbf(<4 x i32> %cb, i32 %hf)
+  %h1 = add i32 %hf, 4
+  %ho = call float @cbf(<4 x i32> %cb, i32 %h1)
+  %h2 = add i32 %hf, 8
+  %st = call float @cbf(<4 x i32> %cb, i32 %h2)
+  %h3 = add i32 %hf, 12
+  %ht = call float @cbf(<4 x i32> %cb, i32 %h3)
+  %y0 = call float @llvm.fma.f32(float %wy, float %hs, float %ho)
+  %sh = fadd float %st, %ht
+  %y1 = fsub float %y0, %sh
+  %y2 = fdiv float %y1, %ht
+  %h = call float @saturate(float %y2)
+  %hh = fmul float %h, %h
+  %h3m = call float @llvm.fma.f32(float %h, float -2.0, float 3.0)
+  %hv = fmul float %hh, %h3m
+  %t = call float @llvm.fma.f32(float %hv, float %inv, float 0.0)
+  %r = fsub float 1.0, %t
+  ret float %r
+}
+; c lerped to (_BloomPrePassTexture(screen).rgb, 0) by t; screen = (fu, fv) / fw from the vertex program's fog param.
+; The texture holds linear colours (the game renders in linear space): back to gamma, as on PC.
+define internal <4 x float> @bloomFog(<4 x float> %c, float %t, <8 x i32> %bT, <4 x i32> %bS, float %fu, float %fv, float %fw) alwaysinline {
+  %u = fdiv float %fu, %fw
+  %v = fdiv float %fv, %fw
+  %f = call <4 x float> @sample2d(<8 x i32> %bT, <4 x i32> %bS, float %u, float %v)
+  %f0 = call <4 x float> @gammaIf(<4 x float> %f, float 1.0)
+  %f1 = insertelement <4 x float> %f0, float 0.0, i32 3
+  %d = fsub <4 x float> %f1, %c
+  %ts = insertelement <4 x float> undef, float %t, i32 0
+  %tv = shufflevector <4 x float> %ts, <4 x float> undef, <4 x i32> zeroinitializer
+  %r = call <4 x float> @llvm.fma.v4f32(<4 x float> %tv, <4 x float> %d, <4 x float> %c)
+  ret <4 x float> %r
+}
+; The fog param of the SimpleLit vertex programs: (clip.xy * 0.5 * (1, _ProjectionParams.x) * _CustomFogTextureToScreenRatio
+; + 0.5 clip.w, 0, clip.w), as PC's (the caller exports it).
+define internal <4 x float> @fogParam(<4 x float> %clip, <4 x i32> %cam, float %rx, float %ry) alwaysinline {
+  %x = extractelement <4 x float> %clip, i32 0
+  %y = extractelement <4 x float> %clip, i32 1
+  %w = extractelement <4 x float> %clip, i32 3
+  %pp = call float @cbf(<4 x i32> %cam, i32 80)
+  %hw = fmul float %w, 0.5
+  %x1 = fmul float %x, 0.5
+  %x2 = fmul float %x1, %rx
+  %fx = fadd float %x2, %hw
+  %y1 = fmul float %y, 0.5
+  %y2 = fmul float %y1, %pp
+  %y3 = fmul float %y2, %ry
+  %fy = fadd float %y3, %hw
+  %r0 = insertelement <4 x float> undef, float %fx, i32 0
+  %r1 = insertelement <4 x float> %r0, float %fy, i32 1
+  %r2 = insertelement <4 x float> %r1, float 0.0, i32 2
+  %r3 = insertelement <4 x float> %r2, float %w, i32 3
+  ret <4 x float> %r3
+}
