@@ -3,6 +3,8 @@
 // the oracle (tools/oracle.js: the PC copies of the 44 environments the PS4 also has, against the PS4's own files).
 // A rule gets { pc (the PC value), value (the converted value, changed in place), addObject, externalIndex, ... }.
 const crypto = require('crypto');
+const { gradientToParticles, redAsAlphaCopies, CUSTOM_PARTICLES } = require('./remap');
+const { pickMasked } = require('./variants');
 
 // Unity's default fallback format (RGBA32); every texture and cubemap of the PS4's environments has it.
 function textureFallback({ value }) { value.m_ForcedFallbackFormat = 4; value.m_DownscaleFallback = false; }
@@ -31,9 +33,31 @@ module.exports = {
   // Unity 6's shaders on PC mark most keywords invalid; the PS4's own shaders know them (the PS4's valid keywords are
   // among PC's valid + invalid ones in 607 of 618 materials). All of them go to the valid list: the PS4 shader keeps
   // the ones it has. To check on the console (step 8).
-  Material({ value }) {
-    value.m_ValidKeywords = [...new Set([...value.m_ValidKeywords, ...value.m_InvalidKeywords])].sort();
+  // The PS4's SimpleLit has no SDF emission (Coldplay's spheres and ribbons: docs/recon/missing-classes.md); without
+  // it they draw no emission and show black. They take their emission from their _EmissionTex instead (noise
+  // textures, through the same gradient), the nearest source the PS4 has (PLAN.md step 14).
+  // Gradient emission, which the PS4's SimpleLit lacks too, moves to another shader, and CustomParticles slots that
+  // read red as alpha get a copy with alpha = red (lib/remap.js). A CustomParticles material with masks but no PS4
+  // variant then gets one that keeps its masks (lib/variants.js; Coldplay's runway).
+  Material({ value, pc, pcSf, derive, converter }) {
+    const kw = new Set([...value.m_ValidKeywords, ...value.m_InvalidKeywords]);
+    const sdf = kw.delete('_EMISSION_TEXTURE_SOURCE_SDF');
+    if (sdf) {
+      kw.add('_EMISSION_TEXTURE_SOURCE_TEXTURE');
+      for (const p of value.m_SavedProperties.m_Floats) if (p.first === '_Emission_Texture_Source') p.second = 0; // SDF 3 -> Texture 0
+    }
+    value.m_ValidKeywords = [...kw].sort();
     value.m_InvalidKeywords = [];
+    gradientToParticles(value, { sdf });
+    const copied = redAsAlphaCopies(value, pc, derive);
+    if (String(value.m_Shader.m_PathID) !== String(CUSTOM_PARTICLES) || !value.m_Shader.m_FileID) return;
+    const flags = { _ALPHACHANNEL_RED: '_MainTex', MASK_RED_IS_ALPHA: '_MaskTex', MASK2_RED_IS_ALPHA: '_Mask2Tex' };
+    if (Object.entries(flags).some(([kw, slot]) => value.m_ValidKeywords.includes(kw) && !copied.includes(slot))) return;
+    const shaderCab = pcSf.externals[pc.m_Shader.m_FileID - 1]?.cab; if (!shaderCab) return;
+    const picked = pickMasked(shaderCab + ':' + CUSTOM_PARTICLES, value.m_ValidKeywords);
+    if (!picked) return;
+    if (converter) (converter.report.variants ||= {})[value.m_Name] = picked.join(' ');
+    value.m_ValidKeywords = picked;
   },
 
   // PC replaced TextMeshPro's word wrapping flag by a mode: Normal (1) and PreserveWhitespace (2) wrap.

@@ -104,3 +104,80 @@ test('effects: stubbed effect targets get their data and places in environment.j
   // Environments without effect stubs have no "effects" key.
   assert.ok(!('effects' in convertEnvironment(new PcGame(PC), 'hiphopmixtape2environment').manifest));
 });
+
+test('LutFire2D, which the PS4 has under the same id with other content, is copied from the PC', { skip: !havePc && 'no PC install (BS_PC)' }, () => {
+  const { convertEnvironment } = require('../convert'); const { PcGame } = require('../lib/pcgame');
+  const U = require('../lib/unityfs'); const L = require('../data/ps4-layouts.json'); const common = L.commonStrings.join('\0') + '\0';
+  const r = convertEnvironment(new PcGame(PC), 'prodigyenvironment');
+  assert.ok(Object.keys(r.report.textures).some(k => k.endsWith('(borrowed: LutFire2D)')), JSON.stringify(r.report.textures));
+  const lut = r.files.flatMap(b => U.readBundle(b.data).files).filter(x => !/\.res/.test(x.path))
+    .flatMap(x => U.readSerialized(x.data, common).objects.filter(o => o.classID === 28).map(o => U.readObject(o, true).value))
+    .filter(v => v.m_Name === 'LutFire2D');
+  assert.strictEqual(lut.length, 1);
+  assert.strictEqual(lut[0].m_Width, 64); assert.strictEqual(lut[0].m_TextureSettings.m_WrapU, 0); // PC 1.47.0's: 64x64, repeat
+});
+
+// Unit: a SimpleLit gradient material moves to CustomParticles with what that shader reads (PLAN.md step 14).
+test('gradient emission: SimpleLit material moved to CustomParticles', () => {
+  const { gradientToParticles, CUSTOM_PARTICLES } = require('../lib/remap');
+  const tex = id => ({ m_Texture: { m_FileID: 0, m_PathID: BigInt(id) }, m_Scale: { x: 2, y: 1 }, m_Offset: { x: 0, y: 0 } });
+  const mat = sdf => ({ m_Shader: { m_FileID: 2, m_PathID: -8174873418960511343n }, m_ValidKeywords: ['_EMISSIONCOLORTYPE_GRADIENT', 'HEIGHT_FOG'], m_InvalidKeywords: [],
+    m_SavedProperties: { m_TexEnvs: [{ first: '_EmissionTex', second: tex(5) }, { first: '_EmissionGradientTex', second: tex(6) }],
+      m_Floats: [{ first: '_EmissionBrightness', second: 1.5 }, { first: '_EmissionGradientPosition', second: 1.68 }, { first: '_SDFNoiseIntensity', second: 0.5 }, { first: '_Cull', second: 2 }],
+      m_Colors: [{ first: '_EmissionTexColor', second: { r: 1, g: 0.5, b: 0.25, a: 1 } }] } });
+  const get = (v, list, n) => v.m_SavedProperties[list].find(p => p.first === n).second;
+  const v = mat(false);
+  assert.strictEqual(gradientToParticles(v), true);
+  assert.strictEqual(v.m_Shader.m_PathID, CUSTOM_PARTICLES); assert.strictEqual(v.m_Shader.m_FileID, 2);
+  assert.ok(v.m_ValidKeywords.includes('COLOR_GRADIENT') && !v.m_ValidKeywords.includes('HEIGHT_FOG'));
+  assert.strictEqual(get(v, 'm_TexEnvs', '_MainTex').m_Texture.m_PathID, 5n);
+  assert.strictEqual(get(v, 'm_TexEnvs', '_ColorGradient').m_Texture.m_PathID, 6n);
+  assert.strictEqual(get(v, 'm_Floats', '_GradientPosition'), 1.68);
+  assert.strictEqual(get(v, 'm_Colors', '_Color').a, Math.fround(3)); // u scale: brightness * gradient tiling
+  assert.strictEqual(get(v, 'm_Colors', '_Color').g, 0.5);
+  // Pass state CustomParticles reads (0, missing, fails the depth and stencil tests).
+  assert.strictEqual(get(v, 'm_Floats', '_ZTest'), 4); assert.strictEqual(get(v, 'm_Floats', '_StencilComp'), 8);
+  assert.strictEqual(get(v, 'm_Floats', '_CustomZWrite'), 1); assert.strictEqual(get(v, 'm_Floats', '_CullMode'), 2);
+  const s = mat(true); gradientToParticles(s, { sdf: true }); // SDF: coarse noise, times the noise intensity
+  assert.strictEqual(get(s, 'm_TexEnvs', '_MainTex').m_Scale.x, 0.1);
+  assert.strictEqual(get(s, 'm_Colors', '_Color').a, Math.fround(1.5));
+  const flat = mat(false); flat.m_ValidKeywords = ['_EMISSIONCOLORTYPE_FLAT'];
+  assert.strictEqual(gradientToParticles(flat), false);
+});
+
+test('Coldplay: gradient materials moved, their property setters renamed', { skip: !havePc && 'no PC install (BS_PC)' }, () => {
+  const { convertEnvironment } = require('../convert'); const { PcGame } = require('../lib/pcgame');
+  const r = convertEnvironment(new PcGame(PC), 'coldplayenvironment');
+  assert.strictEqual(r.report.rules['property _EmissionGradientPosition -> _GradientPosition'], 37);
+  assert.strictEqual(r.report.rules['property _EmissionTexColor -> _Color'], 1);
+});
+
+test('alpha from red: RGBA32 and RGB24 (all mips) become RGBA32 with alpha = red; others are left alone', () => {
+  const { alphaFromRed } = require('../lib/remap');
+  const t4 = { m_TextureFormat: 4 };
+  assert.deepStrictEqual([...alphaFromRed(t4, Buffer.from([10, 20, 30, 255, 40, 50, 60, 255]))], [10, 20, 30, 10, 40, 50, 60, 40]);
+  const t3 = { m_TextureFormat: 3 }; // 2x1 mip 0 and 1x1 mip 1
+  assert.deepStrictEqual([...alphaFromRed(t3, Buffer.from([1, 2, 3, 4, 5, 6, 7, 8, 9]))], [1, 2, 3, 1, 4, 5, 6, 4, 7, 8, 9, 7]);
+  assert.strictEqual(t3.m_TextureFormat, 4);
+  assert.strictEqual(alphaFromRed({ m_TextureFormat: 10 }, Buffer.alloc(8)), null); // DXT1
+});
+
+test('PS4 shader variants: names only; a masked CustomParticles material gets a variant that keeps its masks', () => {
+  const data = require('../data/ps4-shader-variants.json');
+  for (const d of Object.values(data)) {
+    assert.deepStrictEqual(Object.keys(d).sort(), ['keywords', 'name', 'sets']);
+    assert.ok(d.keywords.every(k => typeof k === 'string' && /^[A-Za-z0-9_]*$/.test(k)));
+    assert.ok(d.sets.every(s => s.every(i => Number.isInteger(i) && i >= 0 && i < d.keywords.length)));
+  }
+  const { pickMasked, hasVariant } = require('../lib/variants');
+  const key = 'CAB-cb38b3e2985c65d4cf8a63437da74a89:3606750565062988113';
+  const runway = ['DISTORTION_SIMPLE', 'HEIGHT_FOG', 'MAIN_TEXTURE', 'MASK', 'MASK2', 'MASK2_RED_IS_ALPHA', 'MASK_RED_IS_ALPHA', 'SQUARE_ALPHA',
+    '_ALPHACHANNEL_RED', '_FOGTYPE_ALPHA', '_WHITEBOOSTTYPE_MAINEFFECT', 'DISTORTION_TARGET_MAIN', '_CUSTOM_TIME_STANDARD', '_MASK2BLEND_MULTIPLY', '_MASKBLEND_MULTIPLY'];
+  assert.strictEqual(hasVariant(key, runway), false);
+  const k = pickMasked(key, runway);
+  assert.ok(k && hasVariant(key, k));
+  for (const must of ['MASK', 'MASK2', 'SQUARE_ALPHA', '_WHITEBOOSTTYPE_MAINEFFECT']) assert.ok(k.includes(must), must);
+  // A mask read from alpha must not become one read from red.
+  const disc = ['HEIGHT_FOG', 'MASK', 'SQUARE_ALPHA', '_ALPHACHANNEL_RED', '_CUSTOM_TIME_FREEZE', '_FOGTYPE_ALPHA', '_WHITEBOOSTTYPE_MAINEFFECT', 'DISTORTION_TARGET_MAIN'];
+  const d = pickMasked(key, disc); assert.ok(!d || !d.includes('MASK_RED_IS_ALPHA'));
+});

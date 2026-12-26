@@ -11,6 +11,7 @@
 const { readObject, treeKids, fileCab, BYTE_TYPES } = require('./unityfs');
 const { writeObject } = require('./writer');
 const { convertTexture } = require('./textures');
+const { propertyRenames } = require('./remap');
 const crypto = require('crypto');
 
 // Path id for an object the converter adds: from its name, so it is the same on every run (as in rules.js).
@@ -120,6 +121,10 @@ function mapPtrs(t, i, v, fn, key) {
   return v;
 }
 
+// Shared assets the PS4 game has under the same file and path id as the PC game, but with other content, so a reference
+// to them gets a copy of the PC's (borrow). Found with tools/analysis/shared-assets.js; docs/conversion.md has the list.
+const REPLACED = { 'CAB-cb38b3e2985c65d4cf8a63437da74a89:-6328736594426680809': 'LutFire2D' };
+
 const emptyReport = () => ({ preloadAdded: {}, textures: {}, addedObjects: {}, droppedObjects: {}, stubbed: {}, dropped: {}, defaulted: {}, retyped: {}, nulledRefs: {}, borrowed: {}, unresolved: {}, unresolvedRefs: [], builtinRefs: {}, removedComponents: 0, rules: {}, effects: {}, effectsSkipped: {} });
 
 class Converter {
@@ -223,6 +228,8 @@ class Converter {
       if (groupTargets.has(key)) { this.stubSet.add(key); count(this.report.stubbed, name + ' -> ' + STUB_CLASS); this.effectOf(cab, sf, o, name); }
       else { this.droppedSet.add(key); count(this.report.droppedObjects, name); }
     }
+    // Property setters of renderers whose material moves to another shader (rules.js Material, lib/remap.js).
+    this.renames = propertyRenames(files, (sf, o) => readObject(o, sf.le, sf.refTypes).value);
     this.resources = new Map(); // resource file name -> { parts, size }
     const out = files.map(f => ({ cab: f.cab, sf: this.convertFile(f.cab, f.sf) }));
     out.resources = [...this.resources].map(([name, r]) => ({ name, data: Buffer.concat(r.parts) }));
@@ -303,12 +310,22 @@ class Converter {
 
   // A texture of the PS4 game's shared bundles that the PS4's copy lacks (Coldplay: LutAzure, LaserGlowSprite2Wider
   // in sharedassets) is copied from the user's PC file into the file that uses it, with its pixels stored in the
-  // object (no resource file). Returns the copy's path id, or null when the reference needs no copy.
+  // object (no resource file). So is one the PS4 has under the same id with other content (REPLACED: LutFire2D).
+  // Returns the copy's path id, or null when the reference needs no copy.
   borrow(target, pathID, out, borrowed) {
     const key = target + ':' + pathID;
     if (borrowed.has(key)) return borrowed.get(key).pathID;
     if (this.cabs.has(target) || !this.L.objects[target] || !this.pc.cabIndex.has(target)) return null;
-    if (Object.values(this.L.objects[target]).some(ids => ids.includes(String(pathID)))) return null;
+    if (!REPLACED[key] && Object.values(this.L.objects[target]).some(ids => ids.includes(String(pathID)))) return null;
+    return this.copyTexture(target, pathID, out, borrowed);
+  }
+
+  // A copy of a texture of the user's PC files (any of them) in the file being written, its pixels in the object, with
+  // transform applied to its PC data (Texture2D value, data) -> data, or null when it can't. transformName keeps copies
+  // apart. Returns the copy's path id, or null.
+  copyTexture(target, pathID, out, borrowed, transform = null, transformName = '') {
+    const key = (transformName ? transformName + ':' : '') + target + ':' + pathID;
+    if (borrowed.has(key)) return borrowed.get(key).pathID;
     const { sf } = this.pc.file(target);
     sf.byPath ||= new Map(sf.objects.map(x => [x.pathID, x])); const o = sf.byPath.get(BigInt(pathID));
     if (!o || o.classID !== 28) return null;
@@ -322,11 +339,12 @@ class Converter {
       data = res.subarray(Number(sd.offset), Number(sd.offset) + sd.size);
       value.m_StreamData = { offset: 0n, size: 0, path: '' };
     }
+    if (transform) { data = transform(value, data); if (!data) return null; }
     value['image data'] = convertTexture(28, value, data);
     value.m_CompleteImageSize = value['image data'].length;
-    const copyID = newPathID('borrowed/' + key);
+    const copyID = newPathID((transformName ? 'derived/' : 'borrowed/') + key);
     borrowed.set(key, { pathID: copyID, object: null });
-    count(this.report.textures, `Texture2D ${value.m_IsPreProcessed ? 'tiled' : 'in PC layout'} (borrowed: ${value.m_Name})`);
+    count(this.report.textures, `Texture2D ${value.m_IsPreProcessed ? 'tiled' : 'in PC layout'} (${transformName || 'borrowed'}: ${value.m_Name})`);
     borrowed.get(key).object = { pathID: copyID, typeIndex: out._typeFor(28, 'Texture2D', entry), data: writeObject(value, st, true) };
     return copyID;
   }
@@ -404,9 +422,18 @@ class Converter {
       const rule = this.rules[name];
       if (rule) {
         count(this.report.rules, name);
-        rule({ pc: pcValue, value, pathID: o.pathID, cab, pcSf, out, converter: this, layouts: L,
+        // derive: a copy of the texture a PC pointer names, transformed (copyTexture), in this file; its pointer or null.
+        const derive = (p, transform, transformName) => {
+          if (!p || p.m_PathID === 0n) return null;
+          const target = p.m_FileID === 0 ? cab : pcSf.externals[p.m_FileID - 1]?.cab;
+          const id = target && this.pc.cabIndex.has(target) ? this.copyTexture(target, p.m_PathID, out, borrowed, transform, transformName) : null;
+          return id === null ? null : { m_FileID: 0, m_PathID: id };
+        };
+        rule({ pc: pcValue, value, pathID: o.pathID, cab, pcSf, out, converter: this, layouts: L, derive,
           addObject: (scriptName, v, pathID) => added.push({ scriptName, v, pathID, owner: o.pathID }), externalIndex });
       }
+      const rename = this.renames && this.renames.get(cab + ':' + o.pathID);
+      if (rename) { value[rename.field] = rename.to; count(this.report.rules, 'property ' + pcValue[rename.field] + ' -> ' + rename.to); }
       const deferred = o.classID === 142 || o.classID === 150;
       if (o.classID === 142) out._assetBundle = { index: out.objects.length, value: stripMarks(value), tree: st }; // finishAssetBundle
       if (o.classID === 150) out._preloadData = { index: out.objects.length, value: stripMarks(value), tree: st, externalIndex }; // finishPreloadData

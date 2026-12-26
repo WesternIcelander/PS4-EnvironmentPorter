@@ -94,6 +94,88 @@ Streamed data (textures, meshes) goes into a new `.resS` of the same name, 16-by
 end through the rebuilt `.resS` (`tools/oracle.js`), 497 of 501 textures are identical to the PS4's; the 4 others are
 content edits between versions (95, 4 and 6 texels; LightDotsGlow re-encoded).
 
+## Shared assets that differ under the same id (PLAN.md step 14)
+
+A reference into the PS4's shared bundles keeps its file and path id: the converter takes the PS4's asset with that id
+for the same asset. A texture the PS4 lacks there is copied from the PC file into the file that uses it (`borrow()` in
+`converter/lib/convert.js`; Coldplay's LutAzure and LaserGlowSprite2Wider). `tools/analysis/shared-assets.js`
+compares every shared asset the converted environments in `out/` use, PS4 dump against PC 1.47.0 (808 references).
+
+- **`LutFire2D`** (sharedassets, -6328736594426680809) is the one that matters. It is the colour gradient of Coldplay's spheres,
+  laser spheres, ribbons and background, and of Prodigy's disc.
+  - **PS4 (2.04, like PC 1.40.x):** 128x128, wrap mode clamp.
+  - **PC 1.47.0:** 64x64, wrap mode repeat.
+
+  The shader reads far past its edge, so with the PS4's it gets single colours instead of bands (found by the PC port,
+  `../../EnvironmentPorter`, in the headset). It is now copied from the PC like a missing texture (`REPLACED` in
+  `convert.js`).
+- **No other texture or mesh differs** in size or settings. Pixel data isn't compared, because the PS4's is tiled.
+- **The rest that differs keeps the PS4's copy:**
+  - materials, which belong to the PS4's shaders;
+  - UI animator controllers;
+  - the Teko font asset;
+  - the mirror quality presets (the PS4's own);
+  - a particle system's `autoRandomSeed`.
+
+**Coldplay's SDF emission.** On the console the copy alone changed nothing: Coldplay's spheres and ribbons were black
+with either LutFire2D. Their 11 materials take their emission from the SDF (`_EMISSION_TEXTURE_SOURCE_SDF`), which
+the PS4's `SimpleLit` lacks. It has the TEXTURE, NONE, FILL and MPM_G sources. So they drew no emission.
+
+The Material rule (`converter/lib/rules.js`) now switches them to `_EMISSION_TEXTURE_SOURCE_TEXTURE`, and
+`_Emission_Texture_Source` from 3 to 0. Their emission then comes from their `_EmissionTex` (GaussianNoiseFlowmap or
+MistNoise), through the same gradient (LutFire2D or LutRBW). On the console (Paradise, 1:24) the ribbons glow pink
+where they were black. No other environment uses the SDF source.
+
+**Gradient emission.** The dome, the spheres and most ribbons stayed black: their materials colour their emission
+through a gradient texture (`_EMISSIONCOLORTYPE_GRADIENT`), and the PS4's `SimpleLit` was built with none of those
+variants (it keeps only the 340 keyword sets the PS4's own environments use; 0 of Coldplay's 13 SimpleLit materials have
+an exact one). Unity then draws the nearest variant, which has no such emission. `Custom/CustomParticles` does have
+gradient variants (Pyro's fire uses them), and the two shaders' compiled code (PC 1.47.0, disassembled) computes the
+same thing: u from an emission texture channel times a scale, v = frac(position + panning * time), colour = gradient(u,
+v) * intensity * colour. `converter/lib/remap.js` moves such materials to CustomParticles with the keywords of Pyro's
+FireBloom:
+- `_MainTex` = `_EmissionTex`, `_ColorGradient` = `_EmissionGradientTex`, `_GradientPosition` and panning as they
+  were, `_Color` = `_EmissionTexColor` with the u scale (brightness * gradient tiling) in alpha.
+- CustomParticles reads its pass state from properties SimpleLit materials don't have (`_ZTest`, `_CustomZWrite`,
+  `_CullMode`, `_StencilComp`, blend factors). Missing, they are 0 and the shapes vanish; they are set opaque.
+- The components that set the old properties through a MaterialPropertyBlockController are renamed with them
+  (`_EmissionGradientPosition` -> `_GradientPosition` for 37 effect targets, `_EmissionTexColor` -> `_Color` for the
+  dome's light), other properties only where every renderer of the controller moved.
+- The SDF materials (spheres, ribbons): with no SDF points set, 1.47.0 computes u = (1 + noise * `_SDFNoiseIntensity`)
+  * brightness from a 3D noise at world position * 0.01, nearly constant over an object. They get their noise texture
+  tiled 20 times coarser and the noise intensity in the u scale: smooth single-colour spheres, as on PC.
+
+Lost: vertex displacement and height fog (CustomParticles' gradient variants have neither). On the console
+(Paradise, 0:39 and 1:24) the dome glows green and yellow, the ribbons teal and pink, the spheres pink and purple. In
+1.47.0 they glow too, the dome teal.
+
+**Masks read from red.** Coldplay's runway (RunwayNoise, CustomParticles, additive) drew as a hard white strip: switched
+off, the strip went, so it is the runway, drawn without its masks. Its keywords (two masks, both read from the red
+channel, and the main texture's alpha from red) have no PS4 variant, and the one Unity drew instead applies no masks.
+Two changes (`converter/lib/remap.js`, `converter/lib/variants.js`):
+- A CustomParticles slot that reads red as alpha (`_ALPHACHANNEL_RED` for `_MainTex`, `MASK_RED_IS_ALPHA` and
+  `MASK2_RED_IS_ALPHA` for the masks) gets a copy of its texture with alpha = red (RGB24 and RGBA32; `copyTexture()`
+  in `convert.js`, like the borrowed textures). The original shader never reads alpha there, so the copy changes
+  nothing for it, and a variant that reads alpha now reads the same values. 12 copies over 4 environments, all small.
+- A CustomParticles material with masks but no PS4 variant, once all its red-as-alpha slots have copies, gets the
+  PS4 variant that keeps its masks, gradient, squared alpha, vertex colour, white-boost and billboard settings, and
+  differs least otherwise. It may drop distortion and the time mode, and red-as-alpha flags the copies cover, but
+  never add such a flag (the texture's alpha would be read as red). Only RunwayNoise gets one. Every PS4 variant with
+  two masks freezes time, so its noise no longer scrolls.
+
+The PS4's variant sets come from `converter/data/ps4-shader-variants.json` (keyword names and sets only, written by
+`tools/layouts/variants.js` from the PS4 dump). On the console the runway is now a soft glow around the notes, as in
+1.47.0.
+
+**Not done.** The blue background of 1.47.0 at 0:39 is dark on the PS4. Cube's moving grid stands still: its cubes
+switch to the moving set, but the movement needs compute shaders and `TEXTURE3D_LOOKUP` variants the PS4 lacks
+(`docs/recon/missing-classes.md`; checked with the PC project's test map "EP test Cube", 2026-12-26). Both are for the
+custom-shader recon (PLAN.md step 15).
+
+A general rule tried for all SimpleLit materials without an exact variant (the PS4 variant that keeps the emission
+settings) was dropped. It made no visible difference to Coldplay and took the glow off HipHopMixtape2's spectrogram
+fence: Unity's own choice kept `MESH_PACKING` and the vertex white-boost, which matter more there.
+
 ## Rules (from the oracle)
 
 | Class | Rule | Evidence |

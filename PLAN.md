@@ -37,7 +37,7 @@ release; each user converts their own PC install. The plugin works without Custo
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md, PS4 lock hook |
 | Feasibility | ✅ `docs/recon/environments.md` |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
-| Work | Steps 1–9 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. 5580e plays in it (step 9, the proof of concept). Halloween2026 loads and plays too (step 10); the other 6 (step 11), so all 8. The desktop app for users (step 12). The effects of the missing classes the PS4 can run (step 13). Next: step 14 (shared assets that differ under the same id), step 15 (recon: custom PS4 shaders), then step 16 (release) |
+| Work | Steps 1–9 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. 5580e plays in it (step 9, the proof of concept). Halloween2026 loads and plays too (step 10); the other 6 (step 11), so all 8. The desktop app for users (step 12). The effects of the missing classes the PS4 can run (step 13). Shared assets that differ under the same id, and materials the PS4's shader variants draw wrong (step 14). Next: step 15 (recon: custom PS4 shaders), then step 16 (release) |
 | Plugin | Skeleton, registration, scene loading and the proof of concept done (steps 6–9); light id limit raised and crash log added (step 10) |
 
 ## Approach
@@ -301,8 +301,9 @@ on, the tool version, and the components dropped.
     - Done on the console, beyond the copy: Coldplay's dome, spheres and ribbons were black because the PS4's
       `SimpleLit` has no gradient-emission variant (its build keeps only the PS4 environments' 340 keyword sets). They
       move to `CustomParticles`' gradient variant, which computes the same thing (`converter/lib/remap.js`;
-      `docs/conversion.md`). Left: Coldplay's runway (a hard strip, its mask variant is missing too) and its blue
-      background at 0:39; the Cube test map.
+      `docs/conversion.md`). Its runway drew without its masks: red-as-alpha texture copies and a variant that keeps
+      the masks. Cube's moving grid stands still on the console (compute shaders and 3D-lookup variants the PS4 lacks,
+      as step 13 found) and Coldplay's background stays dark at 0:39: both for step 15. Done 2026-12-26.
 15. **Recon: custom PS4 shaders.** (Siggi, 2026-12-26.) The PS4's `SimpleLit` and `CustomParticles` were built
     with only the keyword variants the PS4's own environments use, so some ported materials draw with the nearest one
     (Coldplay's runway and background; step 14 moved its gradient materials to `CustomParticles`). Find out, time-boxed
