@@ -37,7 +37,7 @@ release; each user converts their own PC install. The plugin works without Custo
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md, PS4 lock hook |
 | Feasibility | ✅ `docs/recon/environments.md` |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
-| Work | Steps 1–9 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. 5580e plays in it (step 9, the proof of concept). Halloween2026 loads and plays too (step 10); the other 6 (step 11), so all 8. The desktop app for users (step 12). The effects of the missing classes the PS4 can run (step 13). Shared assets that differ under the same id, and materials the PS4's shader variants draw wrong (step 14). Custom PS4 shaders are possible (step 15, recon). Next: step 16 (release) |
+| Work | Steps 1–9 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. 5580e plays in it (step 9, the proof of concept). Halloween2026 loads and plays too (step 10); the other 6 (step 11), so all 8. The desktop app for users (step 12). The effects of the missing classes the PS4 can run (step 13). Shared assets that differ under the same id, and materials the PS4's shader variants draw wrong (step 14). Custom PS4 shaders are possible (step 15, recon). Next: step 16 (custom PS4 shaders), step 17 (Cube's moving grid), then step 18 (release) |
 | Plugin | Skeleton, registration, scene loading and the proof of concept done (steps 6–9); light id limit raised and crash log added (step 10) |
 
 ## Approach
@@ -320,8 +320,27 @@ on, the tool version, and the components dropped.
     - Done 2026-12-26: **yes.** A pixel shader of our own (constant colours) drew Coldplay's spheres on the console in
       the colours it wrote. LLVM 18 in the build image compiles GFX7 code for it. Unity's PS4 program format is worked
       out (`tools/shaders/`). A release needs our own Shader object, vertex program and pixel programs: about 2–4
-      weeks, and 2–3 more for Cube's moving grid (compute shaders). Not scheduled.
-16. **Release.** README (what it does, requirements: PC copy of Beat Saber, GoldHEN, CustomMaps), the supported
+      weeks, and 2–3 more for Cube's moving grid (compute shaders): steps 16 and 17.
+16. **Custom PS4 shaders.** (Siggi, 2026-12-26.) Build what step 15 found possible (`docs/recon/custom-shaders.md`):
+    shaders of our own that the converter ships in the environment bundles. Every byte comes from our code: no
+    program of either game, no Sony SDK.
+    - A writer for Unity's PS4 program entry and Sony's wrapper (prefix, `Shdr` register values, `OrbShdr` footer,
+      reflection), and our own Shader object (properties, pass state from material properties, a few variants).
+      First a longer program than the one it replaces, to settle the size fields.
+    - Our own vertex program: position, UVs, vertex colour, world position and fog values, with the vertex inputs
+      read through the input-usage slots; instancing and stereo variants as far as the game asks for them.
+    - Pixel programs in LLVM IR, compiled with `llc -march=amdgcn -mcpu=bonaire` in the build image:
+      - Coldplay's gradient emission (dome, spheres, ribbons) as in 1.47.0, replacing step 14's move to
+        `CustomParticles`;
+      - a `CustomParticles` stand-in that reads two masks from red (the runway, with its noise scrolling again);
+      - Coldplay's background, once its material is identified.
+    - Each is compared with 1.47.0 at the same song times on the console. The converter keeps step 14's rules as a
+      fallback where a shader of ours isn't there.
+    - Estimate: 2–4 weeks.
+17. **Cube's moving grid.** The compute shaders TextureProcessor3D runs (a 6×6×6 texture), as our own `ComputeShader`
+    objects (a format not yet looked at), dispatched by the plugin, and a grid material that reads the texture
+    (3D-texture lookups), built on step 16. Compared with 1.47.0 using "EP test Cube". Estimate: 2–3 weeks.
+18. **Release.** README (what it does, requirements: PC copy of Beat Saber, GoldHEN, CustomMaps), the supported
     PC versions, packaging (prx + tool), licence, a check that no game content is in the release. What happens when
     PC updates: the app warns that a version is untested and suggests a tested one; add new versions to
     `converter/data/pc-versions.json` once checked on the console.

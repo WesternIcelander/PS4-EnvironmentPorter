@@ -5,7 +5,7 @@ materials the PS4's stripped `SimpleLit` and `CustomParticles` draw wrong (Coldp
 the dropped red-as-alpha and gradient features of step 14)?
 
 **Answer: yes.** On 2026-12-26 a pixel shader of our own ran on the console, in a converted environment. Building the
-real thing is a project of its own, estimated at the end. Nothing of either game's shader code is in the repo. The
+real thing is a project of its own, estimated at the end and planned as PLAN.md steps 16 and 17. Nothing of either game's shader code is in the repo. The
 tools in `tools/shaders/` read the PS4 dump when they run, and print sizes and counts only.
 
 ## The console test
