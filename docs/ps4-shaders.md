@@ -51,7 +51,7 @@ compressed blob has four entries: vertex parameters, pixel parameters, vertex pr
 Without it our vertex program drew garbage on the console (2026-12-26): Unity matches the mesh's channels to the
 inputs through it. Layout (`reflection()`): header (buffer count, 0, element count, sampler count, inputs | outputs
 << 8, 0, string table size); buffers, textures first (`<name>.t`, kind `0x00030102`), then constant buffers (kind
-`0x006a0416`); elements; samplers (`<name>.s`); attributes (components - 1 | class << 8 | semantic index << 16 |
+`0x006a0416`); elements; samplers (`0, 0, index, <name>.s`: the index is the third word, as in the game's records); attributes (components - 1 | class << 8 | semantic index << 16 |
 position << 24; class 0x24 generic, 0x2e position, 0x38 render target), with their semantic names; then the strings.
 Names are self-relative offsets.
 
@@ -157,6 +157,23 @@ Every SimpleLit and CustomParticles material of Coldplay now has a shader of our
   `_BaseColorBoost` are globals: in the programs' reflection but not properties (a material value would hide them).
 - Console (Paradise, 0:39 and 1:48 against PC): the blue and golden haze, the dome, spheres and ribbons match closely.
   Left: the runway is a harder white than PC's soft gradient. Stars (Paradise, 0:09 and 0:44 against PC): match.
+
+## Sampler indices (2026-12-26)
+
+Siggi found a short glow on PC's spheres at Paradise 0:36 that the PS4 lacked, and the spheres' colours differed
+(lime where PC has coral and pink).
+
+- **The pulse** is the spheres' `_TimeOffset` (light groups 34/35, x10 granularity) ramping 0 to 3 at 0:36.9-37.5
+  (read on PC with a scratch copy of the reference driver). It shifts the 3D noise, and so the gradient colour. The
+  PS4 received the same values (plugin log), and debug programs showed the time offset, world position and noise
+  reaching the shader.
+- **Cause:** every sampler of ours clamped. Our reflection wrote a sampler's index in the first word of its entry;
+  the game's records have it in the third (`0, 0, index, name`). The spheres look up their gradient at
+  `x = noise * 2.75`, which needs the texture's repeat; clamped, every sphere read the gradient's last colour and the
+  time offset changed nothing. (Wrapping x in the program by hand showed PC's colours, which pointed at the sampler.)
+- **Fix:** `reflection()` writes the index in the third word. Console (Paradise 0:35-0:48): the spheres show PC's
+  coral, pink and yellow-purple, and the unmodified program needs no wrapping of its own. Every texture that repeats
+  (the ribbons' scrolling masks, the runway's, the stars') is affected the same way.
 
 ## Linear colour space fix (2026-12-26)
 

@@ -30,7 +30,7 @@ const RSRC1_MODES = 0x002c0000; // float denorm modes and DX10 clamp, as the gam
 // - buffers, textures first: (index, size, kind, element count, first element, name); kind 0x006a0416 for a
 //   constant buffer, 0x000301nn for a texture (nn: 02 2D, 03 3D, 04 cube; named "<texture>.t", size and elements 0);
 // - elements: (type | used << 8 | 3 << 24, offset, size, 0, -1, 0, -1, name, type name);
-// - samplers: (index, 0, 0, name "<texture>.s");
+// - samplers: (0, 0, index, name "<texture>.s");
 // - input and output attributes: (components - 1 | class << 8 | semantic index << 16 | position << 24, 0, name,
 //   semantic);
 // - the strings. Names are self-relative offsets.
@@ -60,7 +60,7 @@ function reflection({ textures = [], buffers = [], inputs = [], outputs = [] }) 
     [ELEMENT_TYPE[e.type] | ((e.used === false ? 0 : 1) << 8) | (3 << 24), e.offset, e.size, 0, 0xffffffff, 0, 0xffffffff].forEach((w, i) => out.writeUInt32LE(w >>> 0, p + i * 4));
     rel(p + 28, e.name); rel(p + 32, '(no_name)'); p += 36;
   }
-  for (const x of samplers) { out.writeUInt32LE(x.slot, p); rel(p + 12, x.name); p += 16; }
+  for (const x of samplers) { out.writeUInt32LE(x.slot, p + 8); rel(p + 12, x.name); p += 16; }
   for (const a of [...inputs, ...outputs]) { out.writeUInt32LE(((ATTR_TYPE[a.cls] ?? (a.comps - 1)) | (ATTR_CLASS[a.cls || 'generic'] << 8) | ((a.semIndex || 0) << 16) | (a.index << 24)) >>> 0, p); rel(p + 8, a.name); rel(p + 12, a.semantic); p += 16; }
   let t = tableStart; for (const x of strings) { out.write(x, t, 'latin1'); t += Buffer.byteLength(x, 'latin1') + 1; }
   return out;
