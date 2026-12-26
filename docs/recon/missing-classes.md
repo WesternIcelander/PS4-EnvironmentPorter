@@ -45,8 +45,9 @@ materials use the shared `Custom/SimpleLit`, and the PS4's build of it is older:
   (`_LookupGridObjectSpacePivot`, `_LookupGridElementIndex`). The `FloatTextureProcessor3D…` targets swap the grid
   materials and set the animation's parameters. The grid materials draw it with the `TEXTURE3D_LOOKUP` /
   `TEXTURE3D_EMISSION` keywords. The PC's `sharedassets` has these keywords (19 and 2 times); the PS4's has none.
-  So Cube's grid can't move on the PS4, whatever the plugin does. PS4 shaders can't be rebuilt (no PS4 shader
-  compiler).
+  So Cube's grid can't move on the PS4 the way it does on PC. PS4 shaders can't be rebuilt (no PS4 shader
+  compiler). Later (step 17, 2026-12-26) the plugin moved the cubes themselves, computing the texture on the CPU
+  (`docs/grid.md`).
 - **Coldplay's SDF glow.** `SDFArrayManager` sends the `SDFPoint` positions to the shaders every frame
   (`_SDFPointArray`), and `FloatSDFPointScaleEffect` sizes them. The materials draw them with
   `_EMISSION_TEXTURE_SOURCE_SDF` and `_SDF…` properties, which the PS4's `SimpleLit` lacks (0 against 2 and 5

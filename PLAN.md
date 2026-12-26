@@ -37,7 +37,7 @@ release; each user converts their own PC install. The plugin works without Custo
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md, PS4 lock hook |
 | Feasibility | ✅ `docs/recon/environments.md` |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
-| Work | Steps 1–9 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. 5580e plays in it (step 9, the proof of concept). Halloween2026 loads and plays too (step 10); the other 6 (step 11), so all 8. The desktop app for users (step 12). The effects of the missing classes the PS4 can run (step 13). Shared assets that differ under the same id, and materials the PS4's shader variants draw wrong (step 14). Custom PS4 shaders are possible (step 15, recon). Our own PS4 shaders for Coldplay's SimpleLit and CustomParticles materials, with bloom fog and stereo (VR) variants (step 16). Next: step 17 (Cube's moving grid), then step 18 (release) |
+| Work | Steps 1–9 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. 5580e plays in it (step 9, the proof of concept). Halloween2026 loads and plays too (step 10); the other 6 (step 11), so all 8. The desktop app for users (step 12). The effects of the missing classes the PS4 can run (step 13). Shared assets that differ under the same id, and materials the PS4's shader variants draw wrong (step 14). Custom PS4 shaders are possible (step 15, recon). Our own PS4 shaders for Coldplay's SimpleLit and CustomParticles materials, with bloom fog and stereo (VR) variants (step 16). Cube's moving grid, computed by the plugin (step 17). Next: step 18 (release), with Siggi's okay |
 | Plugin | Skeleton, registration, scene loading and the proof of concept done (steps 6–9); light id limit raised and crash log added (step 10) |
 
 ## Approach
@@ -343,6 +343,11 @@ on, the tool version, and the components dropped.
 17. **Cube's moving grid.** The compute shaders TextureProcessor3D runs (a 6×6×6 texture), as our own `ComputeShader`
     objects (a format not yet looked at), dispatched by the plugin, and a grid material that reads the texture
     (3D-texture lookups), built on step 16. Compared with 1.47.0 using "EP test Cube". Estimate: 2–3 weeks.
+    - **Done** (2026-12-26), differently from that wording. The plugin computes the texture's 216 cells on the CPU
+      (all 12 kernels) and gives each cube the transform and glow its lookup vertex program would give it. So there
+      are no ComputeShader objects and no 3D-lookup material (`docs/grid.md`). On the console the wave matches
+      1.47.0's test-map shots. Left: the cubes' own shading (chevron instead of bar) comes from the PS4's SimpleLit
+      variant, not from the grid.
 18. **Release.** README (what it does, requirements: PC copy of Beat Saber, GoldHEN, CustomMaps), the supported
     PC versions, packaging (prx + tool), licence, a check that no game content is in the release. What happens when
     PC updates: the app warns that a version is untested and suggests a tested one; add new versions to

@@ -27,6 +27,7 @@ static const ClassLookup CLASSES[] = {
     {&g_game.AssetBundleRequest, "UnityEngine", "AssetBundleRequest"},
     {&g_game.Application, "UnityEngine", "Application"},
     {&g_game.Vector4, "UnityEngine", "Vector4"},
+    {&g_game.MaterialPropertyBlockController, "", "MaterialPropertyBlockController"},
     {&g_game.Addressables, "UnityEngine.AddressableAssets", "Addressables"},
     {&g_game.ResourceLocationMap, "UnityEngine.AddressableAssets.ResourceLocators", "ResourceLocationMap"},
     {&g_game.ResourceLocationBase, RL, "ResourceLocationBase"},
@@ -87,6 +88,20 @@ static const MethodLookup METHODS[] = {
      0x01C7D5D0},
     {&g_game.FloatArrayMaterialPropertyEffectTarget_TriggerValue, "", "FloatArrayMaterialPropertyEffectTarget",
      "TriggerValue", 3, 0x01C7D990},
+    {&g_game.Transform_get_localPosition_Injected, "UnityEngine", "Transform", "get_localPosition_Injected", 1,
+     0x02E74610},
+    {&g_game.Transform_set_localPosition_Injected, "UnityEngine", "Transform", "set_localPosition_Injected", 1,
+     0x02E74700},
+    {&g_game.GameObject_get_transform, "UnityEngine", "GameObject", "get_transform", 0, 0x02E63AB0},
+    {&g_game.Component_GetComponent, "UnityEngine", "Component", "GetComponent", -1, 0x02E5D530},
+    {&g_game.SceneManager_GetSceneByName, "UnityEngine.SceneManagement", "SceneManager", "GetSceneByName", 1, 0x02E83480},
+    {&g_game.Scene_GetRootGameObjects, "UnityEngine.SceneManagement", "Scene", "GetRootGameObjects", 0, 0x02E82A00},
+    {&g_game.Scene_GetIsLoadedInternal, "UnityEngine.SceneManagement", "Scene", "GetIsLoadedInternal", 1, 0x02E827B0},
+    {&g_game.MaterialPropertyBlock_SetFloat, "UnityEngine", "MaterialPropertyBlock", "SetFloat", -1, 0x02E11AA0},
+    {&g_game.MaterialPropertyBlockController_get_materialPropertyBlock, "", "MaterialPropertyBlockController",
+     "get_materialPropertyBlock", 0, 0x019AC240},
+    {&g_game.MaterialPropertyBlockController_ApplyChanges, "", "MaterialPropertyBlockController", "ApplyChanges", 0,
+     0x019AC010},
 };
 
 int game_lookup(void)

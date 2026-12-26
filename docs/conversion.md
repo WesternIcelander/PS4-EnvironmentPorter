@@ -167,10 +167,9 @@ The PS4's variant sets come from `converter/data/ps4-shader-variants.json` (keyw
 `tools/layouts/variants.js` from the PS4 dump). On the console the runway is now a soft glow around the notes, as in
 1.47.0.
 
-**Not done.** The blue background of 1.47.0 at 0:39 is dark on the PS4. Cube's moving grid stands still: its cubes
-switch to the moving set, but the movement needs compute shaders and `TEXTURE3D_LOOKUP` variants the PS4 lacks
-(`docs/recon/missing-classes.md`; checked with the PC project's test map "EP test Cube", 2026-12-26). Both are for the
-custom-shader recon (PLAN.md step 15).
+**Not done here.** The blue background of 1.47.0 at 0:39 was dark on the PS4 (fixed by our own shaders, step 16).
+Cube's moving grid needs compute shaders and `TEXTURE3D_LOOKUP` variants the PS4 lacks; the plugin computes it on the
+CPU instead (step 17, `docs/grid.md`).
 
 A general rule tried for all SimpleLit materials without an exact variant (the PS4 variant that keeps the emission
 settings) was dropped. It made no visible difference to Coldplay and took the glow off HipHopMixtape2's spectrogram
@@ -208,7 +207,7 @@ fence: Unity's own choice kept `MESH_PACKING` and the vertex white-boost, which 
 | Prism | 16,670 | 161 FloatLocalScaleEffect | 38 FloatLocalScaleEffect | – |
 | Prodigy | 8,468 | – | 33 TubeBloomPrePassLightCollisionEffectUpdater | – |
 | RockMixtape2 | 14,023 | 3 RotateToTargetEffect | 39 MaterialPropertyBlockPanStutter | – |
-| Grid | 34,478 | 163 (FloatLocalScaleEffect, TextureProcessor3D targets, SwitchGameObjectEffectTarget) | 216 GridElementController, TextureProcessor3D | – |
+| Grid | 34,478 | 163 (FloatLocalScaleEffect, TextureProcessor3D targets, SwitchGameObjectEffectTarget) | 216 GridElementController, TextureProcessor3D (run by the plugin, `docs/grid.md`) | – |
 | Coldplay | 9,371 | 137 (SwitchGameObjectArrayEffectTarget, FloatLocalScaleEffect, FloatSDFPointScaleEffect, SwitchGameObjectEffectTarget) | SDFArrayManager, 3 SDFPoint | 2 textures (LutAzure, LaserGlowSprite2Wider: step 11) |
 
 Tools: `tools/layouts/diff.js` (field differences PC vs PS4), `tools/oracle.js` (above).

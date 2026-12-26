@@ -11,7 +11,9 @@
 #include "bridge/il2cpp_bridge.h"
 #include "envs.h"
 #include "game.h"
+#include "grid.h"
 #include "log.h"
+#include "unity.h"
 
 // ---- The effects of each environment, from environment.json ----
 
@@ -130,7 +132,8 @@ static int num(const JsonNode *n, float *out)
     return 1;
 }
 
-// One element of "effects". 1: added; 0: an unknown kind (from a newer converter), skipped; -1: malformed.
+// One element of "effects". 1: added; 2: the moving grid's (grid.c reads those); 0: an unknown kind (from a newer
+// converter), skipped; -1: malformed.
 static int read_effect(Table *t, const JsonNode *n)
 {
     if (!n || n->type != JSON_OBJECT || !grow((void **)&t->fx, &t->cap, t->count + 1, sizeof(Effect)))
@@ -190,6 +193,8 @@ static int read_effect(Table *t, const JsonNode *n)
         for (const JsonNode *c = ps->child; c; c = c->next)
             if (!add_ref(t, e, c, 0))
                 return -1;
+    } else if (grid_kind(n)) {
+        return 2; // grid.c's
     } else {
         return 0;
     }
@@ -217,36 +222,10 @@ int effects_read(int env, const JsonNode *effects)
         table_free(t);
         return -1;
     }
+    grid_read(env, effects);
     if (unknown)
         LOG("%s: %d effects of kinds this version doesn't know, left out", g_envs[env].serialized_name, unknown);
     return t->count;
-}
-
-// ---- Calls into the game (compiled IL2CPP methods: arguments, then the MethodInfo) ----
-
-typedef struct {
-    float x, y, z;
-} Vec3;
-typedef struct {
-    float x, y, z, w;
-} Quat;
-
-#define CALL(type, m, ...) ((type)g_game.m->methodPointer)(__VA_ARGS__, g_game.m)
-typedef void *(*obj_fn)(void *, const MethodInfo *);
-typedef int32_t (*int_fn)(void *, const MethodInfo *);
-typedef void *(*child_fn)(void *, int32_t, const MethodInfo *);
-typedef void (*ptr_fn)(void *, void *, const MethodInfo *);
-typedef void (*bool_fn)(void *, bool, const MethodInfo *);
-typedef Il2CppString *(*scene_name_fn)(int32_t, const MethodInfo *);
-
-// Is the Unity object's native object alive (not destroyed)? Every call below throws on a dead one.
-static inline bool alive(void *o) { return o && *(void **)((uint8_t *)o + OBJECT_CACHED_PTR); }
-
-static void *child_at(void *t, const uint16_t *idx, int len)
-{
-    for (int i = 0; i < len && t; i++)
-        t = idx[i] < CALL(int_fn, Transform_get_childCount, t) ? CALL(child_fn, Transform_GetChild, t, idx[i]) : NULL;
-    return t;
 }
 
 // ---- Quaternions, as Unity computes them ----
@@ -302,6 +281,7 @@ typedef struct {
     Quat start;     // scale: x, y, z; rotate: the start rotation
     Quat target;    // rotate
     int sdf_index;  // sdfScale: its point in g_sdf, -1 if not there
+    int grid;       // fx NULL: a moving grid target (grid_target), 0 if none
 } Slot;
 
 #define SLOTS 2048 // a power of two; an environment has a few hundred stubs
@@ -310,8 +290,6 @@ static int g_slot_used;
 static int g_misses; // logged, up to a limit
 static int32_t g_scene = -1; // the scene of the last stub found, and how many were found in it
 static int g_scene_found;
-
-static inline void *target(uint32_t h) { return h ? il2cpp.gchandle_get_target(h) : NULL; }
 
 static void slot_clear(Slot *s)
 {
@@ -570,8 +548,10 @@ static void resolve(void *self, Slot *s)
         if (t->fx[i].kind != FX_GRANULARITY && t->fx[i].kind != FX_SDF_ARRAY && t->fx[i].at.len == depth &&
             memcmp(t->pool + t->fx[i].at.off, path, (size_t)depth * 2) == 0)
             fx = &t->fx[i];
-    if (!fx) // a class the PS4 can't run (Coldplay's SDF points, Cube's 3D texture targets): stays a no-op
+    if (!fx) { // the moving grid's targets (grid.c), or a class the PS4 can't run: stays a no-op
+        s->grid = grid_target((int)(t - g_tables), path, depth);
         return;
+    }
     uint32_t *objs = calloc(fx->ref_count ? fx->ref_count : 1, sizeof(uint32_t));
     if (!objs)
         return;
@@ -716,6 +696,7 @@ static void hook_atsc_update(void *self, const MethodInfo *mi)
 {
     orig_atsc_update(self, mi);
     sdf_update();
+    grid_update(*(float *)((uint8_t *)self + ATSC_SONG_TIME));
 }
 
 // True if `self` is a stub this file runs. A real collection target (non-empty list) goes to the original.
@@ -725,6 +706,10 @@ static bool run(void *self, float value)
     if (targets && il2cpp.array_length(targets) > 0)
         return false;
     const Slot *s = slot_for(self);
+    if (s && !s->fx && s->grid) {
+        grid_value(s->grid, value);
+        return true;
+    }
     if (!s || !s->fx)
         return false;
     apply(s, value);
@@ -772,10 +757,12 @@ int effects_install(void)
                                (uintptr_t)g_game.FloatArrayMaterialPropertyEffectTarget_TriggerValue->methodPointer,
                                (void *)hook_fampet_trigger_value, (void **)&orig_fampet_trigger_value)))
         return 1;
-    if (sdf && !hook_install("AudioTimeSyncController::Update",
+    bool grid = grid_any();
+    if ((sdf || grid) && !hook_install("AudioTimeSyncController::Update",
                              (uintptr_t)g_game.AudioTimeSyncController_Update->methodPointer, (void *)hook_atsc_update,
                              (void **)&orig_atsc_update))
         return 1;
-    LOG("effects: %d, hooked%s%s", n, sdf ? " (with SDF points)" : "", gran ? " (with multipliers)" : "");
+    LOG("effects: %d, hooked%s%s%s", n, sdf ? " (with SDF points)" : "", gran ? " (with multipliers)" : "",
+        grid ? " (with the moving grid)" : "");
     return 0;
 }

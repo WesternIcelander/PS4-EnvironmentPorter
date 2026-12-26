@@ -176,6 +176,26 @@ test('Coldplay: SDF points, their scale effects and the granularity multipliers 
   assert.deepStrictEqual(gran, { '_SDFNoiseScale x0.25': 32, '_TimeOffset x10': 32, '_DisplacementStrength x0.019999999552965164': 4 });
 });
 
+test('Cube: the moving grid (TextureProcessor3D, its cubes and targets) becomes effect entries', { skip: !havePc && 'no PC install (BS_PC)' }, () => {
+  const { convertEnvironment } = require('../convert'); const { PcGame } = require('../lib/pcgame');
+  const fx = convertEnvironment(new PcGame(PC), 'gridenvironment').manifest.effects;
+  const tp = fx.filter(e => e.texProcessor); assert.strictEqual(tp.length, 1);
+  const t = tp[0].texProcessor;
+  assert.deepStrictEqual(t.size, [6, 6, 6]);
+  assert.strictEqual(t.presets.length, 11);
+  for (const p of t.presets) { assert.strictEqual(p.length, 4); for (const c of p) assert.strictEqual(c.length, 8); }
+  assert.strictEqual(t.textures.length, 16);
+  for (const x of t.textures) { assert.deepStrictEqual([x.w, x.h], [6, 6]); assert.ok(x.values.every(v => v >= 0 && v <= 1)); }
+  assert.strictEqual(t.materials.length, 27); // the Cube2D materials with TEXTURE3D_LOOKUP (not Cube2DStatic)
+  const names = new Set(t.materials.map(m => m.name));
+  const els = fx.filter(e => e.gridElement); assert.strictEqual(els.length, 216);
+  for (const e of els) { assert.strictEqual(e.gridElement.renderer, e.at); assert.strictEqual(e.gridElement.pivot0.length, 3); }
+  const sw = fx.filter(e => e.tpSwitch); assert.strictEqual(sw.length, 3);
+  for (const e of sw) { assert.strictEqual(e.tpSwitch.materials.length, 9); assert.ok(e.tpSwitch.materials.every(n => names.has(n))); assert.strictEqual(e.tpSwitch.elements.length, 36); }
+  assert.strictEqual(fx.filter(e => e.tpParam).length, 7);
+  assert.strictEqual(fx.filter(e => e.tpPreset).length, 1);
+});
+
 test('alpha from red: RGBA32 and RGB24 (all mips) become RGBA32 with alpha = red; others are left alone', () => {
   const { alphaFromRed } = require('../lib/remap');
   const t4 = { m_TextureFormat: 4 };

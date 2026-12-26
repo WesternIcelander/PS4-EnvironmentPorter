@@ -10,6 +10,7 @@ typedef struct {
     Il2CppClass *AssetBundleRequest;
     Il2CppClass *Application;
     Il2CppClass *Vector4;
+    Il2CppClass *MaterialPropertyBlockController;
     Il2CppClass *Addressables, *ResourceLocationMap, *ResourceLocationBase, *SceneInstance, *IResourceLocation;
     const MethodInfo *EnvironmentsListModel_ctor;                   // (IEnumerable<EnvironmentInfoSO>)
     const MethodInfo *EnvironmentsListModel_CreateFromAddressables; // ()
@@ -53,6 +54,17 @@ typedef struct {
     // PC's _granularityMultiplier, which the PS4's class lacks (effects.c).
     const MethodInfo *FloatArrayMaterialPropertyEffectTarget_SetValue;     // (int groupId, int elementId, float value)
     const MethodInfo *FloatArrayMaterialPropertyEffectTarget_TriggerValue; // (int groupId, int elementId, float value)
+    // Cube's moving grid (grid.c).
+    const MethodInfo *Transform_get_localPosition_Injected; // (out Vector3)
+    const MethodInfo *Transform_set_localPosition_Injected; // (ref Vector3)
+    const MethodInfo *GameObject_get_transform;             // () -> Transform
+    const MethodInfo *Component_GetComponent;               // (System.Type) -> Component
+    const MethodInfo *SceneManager_GetSceneByName;          // static (string) -> Scene (struct { int handle })
+    const MethodInfo *Scene_GetRootGameObjects;             // (Scene* this) -> GameObject[]
+    const MethodInfo *Scene_GetIsLoadedInternal;            // static (int handle) -> bool
+    const MethodInfo *MaterialPropertyBlock_SetFloat;       // (int nameID, float value)
+    const MethodInfo *MaterialPropertyBlockController_get_materialPropertyBlock; // () -> MaterialPropertyBlock
+    const MethodInfo *MaterialPropertyBlockController_ApplyChanges;             // () sets the block on its renderers
 } Game;
 
 extern Game g_game;
@@ -68,6 +80,7 @@ extern Game g_game;
 #define OBJECT_CACHED_PTR 0x10 // UnityEngine.Object.m_CachedPtr: the native object, 0 once destroyed
 #define FFX_COLLECTION_TARGETS 0x20 // FloatFxGroupEffectCollectionTarget._floatFxGroupEffectTargets
 #define FAMPET_PROPERTY_NAME 0x28  // FloatArrayMaterialPropertyEffectTarget._propertyName: string
+#define ATSC_SONG_TIME 0x84         // AudioTimeSyncController._songTime: float
 
 // Looks everything up. Returns the number of lookups that failed or didn't match the dump (0 = all good).
 int game_lookup(void);

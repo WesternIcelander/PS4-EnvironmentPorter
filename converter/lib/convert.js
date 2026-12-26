@@ -31,7 +31,9 @@ const STUB_CLASS = 'FloatFxGroupEffectCollectionTarget';
 // The stubbed effect targets the plugin runs (src/effects.c), as written into environment.json: (PC value, place of a
 // Transform reference, of a GameObject reference, of a component reference's GameObject) -> the effect's data. A place
 // is null for a null reference. SDFArrayManager isn't a stub (nothing calls it; it is dropped) but the plugin does its
-// work too: Coldplay's SDF points (PLAN.md step 16).
+// work too: Coldplay's SDF points (PLAN.md step 16). So are TextureProcessor3D and GridElementController: Cube's moving
+// grid, which the plugin computes on the CPU (step 17, docs/grid.md). x: other files' objects (x.obj(ref): the value, or
+// null), x.red(texture ref): a texture's red channel (w, h, values 0..1), x.lookup(material ref): its lookup values.
 const f32 = x => Math.fround(x);
 const EFFECTS = {
   FloatLocalScaleEffect: (v, t) => ({ scale: { transforms: v._transforms.map(t), min: f32(v._valueBounds.x), max: f32(v._valueBounds.y) } }),
@@ -42,11 +44,54 @@ const EFFECTS = {
   SDFArrayManager: (v, t, g, c) => ({ sdfArray: { points: v._sdfPointArray.map(c) } }),
   // Not a stub: the PS4 has the class, without PC's _granularityMultiplier (PC sets clamp(value * multiplier, bounds)).
   // The plugin multiplies the value before the PS4's class clamps it. Only where the multiplier isn't 1.
+  // Cube's moving grid (PLAN.md step 17): the animation's state and its cubes; the plugin runs both.
+  TextureProcessor3D: (v, t, g, c, x) => ({ texProcessor: {
+    size: [v._rowSize, v._columnSize, v._depthSize], active: v._activePresetIndex,
+    presets: v._presetArray.map(pr => ['channelA', 'channelB', 'channelC', 'channelD'].map(ch => { const q = pr[ch];
+      return [q._computeKernel, q._inputTextureIndex, ...[q._speed, q._spatialScale, q._phase, q._param1, q._param2, q._outputOffset].map(f32)]; })),
+    textures: v._inputTextures.map(r => x.red(r)),
+    materials: v._MaterialsUsingOutput.map(r => x.lookup(r)).filter(Boolean),
+  } }),
+  GridElementController: (v, t, g, c, x) => ({ gridElement: {
+    renderer: c(v._gridElementRenderer), pivot: t(v._gridPivotAnchor), mpb: c(v._materialPropertyBlockController),
+    id: [v._idVector.x, v._idVector.y, v._idVector.z].map(f32),
+    material: x.materialOf(v._gridElementRenderer),
+    pivot0: x.pivotIn(v._gridElementRenderer, v._gridPivotAnchor), // what Awake gives _LookupGridObjectSpacePivot
+  } }),
+  FloatTextureProcessor3DParameterEffectTarget: v => ({ tpParam: { parameter: v._parameter, channel: v._channel, min: f32(v._valueBounds.x), max: f32(v._valueBounds.y) } }),
+  FloatTextureProcessor3DPresetEffectTarget: v => ({ tpPreset: { min: f32(v._valueBounds.x), max: f32(v._valueBounds.y) } }),
+  FloatTextureProcessor3DMaterialSwitchEffectTarget: (v, t, g, c, x) => ({ tpSwitch: {
+    materials: v._materialArray.map(r => x.name(r)), elements: v._gridElementControllers.map(c),
+    index: v._materialIndex, min: f32(v._valueBounds.x), max: f32(v._valueBounds.y),
+  } }),
   FloatArrayMaterialPropertyEffectTarget: v => (v._granularityMultiplier === undefined || v._granularityMultiplier === 1 ? null
     : { granularity: { property: v._propertyName, multiplier: f32(v._granularityMultiplier) } }),
 };
 const KEPT_EFFECTS = new Set(['FloatArrayMaterialPropertyEffectTarget']); // PS4 classes with an effect entry
-const DROPPED_EFFECTS = new Set(['SDFArrayManager']);
+const DROPPED_EFFECTS = new Set(['SDFArrayManager', 'TextureProcessor3D', 'GridElementController']);
+
+// The lookup values of a grid material (PC's TEXTURE3D_LOOKUP: what moves each cube, docs/grid.md), or null.
+const LOOKUP_VECTORS = { x: '_LookupXDisplacementMapping', y: '_LookupYDisplacementMapping', z: '_LookupZDisplacementMapping',
+  radial: '_LookupRadialDisplacementMapping', scale: '_LookupScaleMapping', rotation: '_LookupRotationMapping', emission: '_LookupEmissiveMapping' };
+const LOOKUP_FLOATS = { xyzScale: '_LookupXYZDisplacementScale', radialScale: '_LookupRadialDisplacementScale', maxScale: '_LookupMaxScale',
+  rotationMultiplier: '_LookupRotationMultiplier', emissionStrength: '_LookupEmissiveModulationStrength', brightness: '_EmissionBrightness' };
+// Rotates v by the unit quaternion q (x, y, z, w).
+function qrot(q, v) {
+  const [x, y, z, w] = q; const tx = 2 * (y * v[2] - z * v[1]), ty = 2 * (z * v[0] - x * v[2]), tz = 2 * (x * v[1] - y * v[0]);
+  return [v[0] + w * tx + (y * tz - z * ty), v[1] + w * ty + (z * tx - x * tz), v[2] + w * tz + (x * ty - y * tx)];
+}
+
+function lookupValues(m) {
+  const kw = m.m_ValidKeywords || (m.m_ShaderKeywords || '').split(' ');
+  if (!kw.includes('TEXTURE3D_LOOKUP')) return null;
+  const col = n => { const e = m.m_SavedProperties.m_Colors.find(x => x.first === n); return e ? [e.second.r, e.second.g, e.second.b, e.second.a].map(f32) : [0, 0, 0, 0]; };
+  const flt = (n, d) => { const e = m.m_SavedProperties.m_Floats.find(x => x.first === n); return f32(e ? e.second : d); };
+  const r = { name: m.m_Name };
+  for (const [k, n] of Object.entries(LOOKUP_VECTORS)) r[k] = col(n);
+  for (const [k, n] of Object.entries(LOOKUP_FLOATS)) r[k] = flt(n, k === 'brightness' ? 1 : 0);
+  r.gridSize = col('_LookupGridSize').slice(0, 3);
+  return r;
+}
 
 // Layout entry (classes/scripts of the layouts file) -> type tree nodes as the reader makes them.
 function layoutTree(entry) {
@@ -223,7 +268,46 @@ class Converter {
       if (at === undefined) { missing++; return null; }
       return at;
     };
-    const data = make(v, ref('transform'), ref('gameObject'), component); if (!data) return;
+    const objOf = p => { // a referenced object's value, in any file of the PC game
+      if (!p || p.m_PathID === 0n) return null;
+      const f = p.m_FileID === 0 ? { sf } : this.pc.file(sf.externals[p.m_FileID - 1].cab);
+      f.sf.byPath ||= new Map(f.sf.objects.map(y => [y.pathID, y])); const y = f.sf.byPath.get(p.m_PathID);
+      return y ? readObject(y, f.sf.le, f.sf.refTypes).value : null;
+    };
+    const x = {
+      obj: objOf,
+      // The pivot's position in the renderer's object space, from the scene's transforms (renderer.InverseTransformPoint
+      // (pivot.position)): through the transforms from the renderer up to the pivot. Null if the pivot isn't above it.
+      pivotIn: (rp, pp) => {
+        const r = objOf(rp); if (!r) return null; const go = objOf(r.m_GameObject); if (!go) return null;
+        let tp = go.m_Component[0].component; const chain = [];
+        for (let n = 0; tp.m_PathID !== pp.m_PathID; n++) { const tv = objOf(tp); if (!tv || n > 64) return null; chain.push(tv); tp = tv.m_Father; }
+        let q = [0, 0, 0];
+        for (let i = chain.length - 1; i >= 0; i--) { // into each child's space: S^-1 R^-1 (q - t)
+          const { m_LocalPosition: t, m_LocalRotation: r4, m_LocalScale: sc } = chain[i];
+          const d = [q[0] - t.x, q[1] - t.y, q[2] - t.z];
+          const rv = qrot([-r4.x, -r4.y, -r4.z, r4.w], d); q = [rv[0] / sc.x, rv[1] / sc.y, rv[2] / sc.z];
+        }
+        return q.map(f32);
+      },
+      name: p => { const m = objOf(p); return m ? m.m_Name : null; },
+      lookup: p => { const m = objOf(p); return m && lookupValues(m); },
+      materialOf: p => { const r = objOf(p); const m = r && r.m_Materials && r.m_Materials[0]; if (!m) return null;
+        const f = p.m_FileID === 0 ? sf : this.pc.file(sf.externals[p.m_FileID - 1].cab).sf; // the renderer's file
+        const mv = m.m_FileID === 0 ? (f.byPath ||= new Map(f.objects.map(y => [y.pathID, y])), f.byPath.get(m.m_PathID)) : null;
+        if (mv) return readObject(mv, f.le, f.refTypes).value.m_Name;
+        const ext = this.pc.file(f.externals[m.m_FileID - 1].cab).sf; ext.byPath ||= new Map(ext.objects.map(y => [y.pathID, y]));
+        const o2 = ext.byPath.get(m.m_PathID); return o2 ? readObject(o2, ext.le, ext.refTypes).value.m_Name : null; },
+      red: p => { const tex = objOf(p); if (!tex) return null; // RGB24 / RGBA32 / R8 / Alpha8: the red channel (alpha for Alpha8)
+        const sd = tex.m_StreamData; let data = tex['image data'];
+        if ((!data || !data.length) && sd && sd.size) data = this.pc.resource(sd.path.split('/').pop()).subarray(Number(sd.offset), Number(sd.offset) + sd.size);
+        const bpp = { 1: 1, 3: 3, 4: 4, 5: 4, 63: 1 }[tex.m_TextureFormat]; const off = tex.m_TextureFormat === 5 ? 1 : 0; // ARGB32: red second
+        if (!bpp || !data) { count(this.report.effectsSkipped, 'TextureProcessor3D input texture (format ' + tex.m_TextureFormat + ')'); return null; }
+        const n = tex.m_Width * tex.m_Height; const values = [];
+        for (let i = 0; i < n; i++) values.push(Math.round(data[i * bpp + off] / 255 * 1e4) / 1e4);
+        return { w: tex.m_Width, h: tex.m_Height, values }; },
+    };
+    const data = make(v, ref('transform'), ref('gameObject'), component, x); if (!data) return;
     const effect = { at: places.gameObject.get(v.m_GameObject.m_PathID), ...data };
     if (effect.at === undefined) { count(this.report.effectsSkipped, name + ' (GameObject not found)'); return; }
     if (missing) count(this.report.effectsSkipped, name + ' (references outside its scene: left out)', missing);
