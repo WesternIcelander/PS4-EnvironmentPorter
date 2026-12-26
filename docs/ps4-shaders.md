@@ -84,3 +84,14 @@ Not yet: stereo instancing variants for the headset (only FPFC tested), keywords
   made-up property).
 - Debugging: copy a fragment program, export the value to look at as the colour (alpha 0), and point the material at
   a shader built from it. Bisect the program interface the same way (one change per run).
+
+## 3D textures and Coldplay's spheres (2026-12-26)
+
+- A texture in a program's interface can be `{ "name", "dim": 3 }`. The game's bindings give dimensions as 4 (2D),
+  6 (3D), 8 (cube); the reflection kinds are `0x00030102`, `0x00030103`, `0x00030104`; the resource slots' flags are 3
+  for every kind. `Texture3D` has no `m_IsPreProcessed` on the PS4: the player lays the PC data out itself. Coldplay's
+  32×32×256 RGB24 noise loads that way and samples right (checked with a program that exports the sample).
+- `sdfgradient.frag.ll` (the spheres): the SDF points from the global `_SDFPointArray`, 3D noise in world space, the
+  same gradient as the dome. The noise texture is sRGB, so the sample goes back to gamma like the colours.
+  PC's `SDFArrayManager`, which sets the points every frame, isn't on the PS4 yet, so only the noise lights them.
+- Not yet: their vertex displacement (effects drive `_DisplacementStrength` on all 32 spheres).

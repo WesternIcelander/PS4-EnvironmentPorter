@@ -61,3 +61,12 @@ test('records are 4-byte aligned and pixel input semantics are packed two to a d
     assert.deepStrictEqual(body.slice(-Math.ceil(inputs / 2)).map(x => x.toString(16)), { 1: ['f'], 2: ['10000f'], 3: ['10000f', '11'] }[inputs]);
   }
 });
+
+test('3D textures: reflection kind 0x00030103 and binding dimension 6, as the game binds _CutoutTex', () => {
+  const { reflection, parameterEntry } = require('../lib/ps4shader');
+  const r = reflection({ textures: ['_A', { name: '_B', dim: 3 }] });
+  assert.strictEqual(r.readUInt32LE(28 + 8), 0x00030102);
+  assert.strictEqual(r.readUInt32LE(28 + 24 + 8), 0x00030103);
+  const p = parameterEntry([], [['_B', { texture: 1, dim: 3 }]]);
+  assert.deepStrictEqual([...Array(4)].map((_, i) => p.readUInt32LE(p.length - 16 + i * 4)), [0, 1, 1, 6]);
+});

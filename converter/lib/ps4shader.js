@@ -28,17 +28,21 @@ const RSRC1_MODES = 0x002c0000; // float denorm modes and DX10 clamp, as the gam
 // it names the constant buffers, textures and samplers and the vertex inputs' semantics. Layout:
 // - header: buffer count, 0, element count, sampler count, inputs | outputs << 8, 0, string table size;
 // - buffers, textures first: (index, size, kind, element count, first element, name); kind 0x006a0416 for a
-//   constant buffer, 0x00030102 for a 2D texture (named "<texture>.t", size and elements 0);
+//   constant buffer, 0x000301nn for a texture (nn: 02 2D, 03 3D, 04 cube; named "<texture>.t", size and elements 0);
 // - elements: (type | used << 8 | 3 << 24, offset, size, 0, -1, 0, -1, name, type name);
 // - samplers: (index, 0, 0, name "<texture>.s");
 // - input and output attributes: (components - 1 | class << 8 | semantic index << 16 | position << 24, 0, name,
 //   semantic);
 // - the strings. Names are self-relative offsets.
+// A texture of a program's interface: its name, or { name, dim } (Unity's TextureDimension: 2 2D, 3 3D, 4 cube).
+const texName = t => (typeof t === 'string' ? t : t.name); const texDim = t => (typeof t === 'string' ? 2 : t.dim || 2);
+// The game's parameter bindings give a texture's dimension as 4 (2D), 6 (3D), 8 (cube).
+const BINDING_DIM = { 2: 4, 3: 6, 4: 8 };
 const ELEMENT_TYPE = { float: 0x00, float2: 0x01, float3: 0x02, float4: 0x03, float4x4: 0x23, int: 0x08 };
 const ATTR_CLASS = { generic: 0x24, position: 0x2e, target: 0x38 };
 function reflection({ textures = [], buffers = [], inputs = [], outputs = [] }) {
   const elements = buffers.flatMap(b => b.elements);
-  const texBufs = textures.map((t, i) => ({ slot: i, name: t + '.t' })); const samplers = textures.map((t, i) => ({ slot: i, name: t + '.s' }));
+  const texBufs = textures.map((t, i) => ({ slot: i, name: texName(t) + '.t', dim: texDim(t) })); const samplers = textures.map((t, i) => ({ slot: i, name: texName(t) + '.s' }));
   const strings = []; const strIndex = new Map(); const addStr = x => { if (!strIndex.has(x)) { strIndex.set(x, strings.length); strings.push(x); } };
   for (const b of [...texBufs, ...buffers]) addStr(b.name); for (const e of elements) { addStr(e.name); addStr('(no_name)'); }
   for (const x of samplers) addStr(x.name);
@@ -49,7 +53,7 @@ function reflection({ textures = [], buffers = [], inputs = [], outputs = [] }) 
   const rel = (at, str) => out.writeUInt32LE(tableStart + strOff[strIndex.get(str)] - at, at);
   [texBufs.length + buffers.length, 0, elements.length, samplers.length, inputs.length | (outputs.length << 8), 0, so].forEach((w, i) => out.writeUInt32LE(w, i * 4));
   let p = 28, first = 0;
-  for (const t of texBufs) { [t.slot, 0, 0x00030102, 0, 0].forEach((w, i) => out.writeUInt32LE(w >>> 0, p + i * 4)); rel(p + 20, t.name); p += 24; }
+  for (const t of texBufs) { [t.slot, 0, 0x00030100 | t.dim, 0, 0].forEach((w, i) => out.writeUInt32LE(w >>> 0, p + i * 4)); rel(p + 20, t.name); p += 24; }
   for (const b of buffers) { [b.slot, b.size, 0x006a0416, b.elements.length, first].forEach((w, i) => out.writeUInt32LE(w >>> 0, p + i * 4)); rel(p + 20, b.name); first += b.elements.length; p += 24; }
   for (const e of elements) {
     [ELEMENT_TYPE[e.type] | ((e.used === false ? 0 : 1) << 8) | (3 << 24), e.offset, e.size, 0, 0xffffffff, 0, 0xffffffff].forEach((w, i) => out.writeUInt32LE(w >>> 0, p + i * 4));
@@ -148,7 +152,7 @@ function vertexProgram(prog, { inputs, cbs, exports, cbParams, refl: withRefl = 
 function pixelProgram(prog16, prog32, { cbs, textures = [], inputs = 0, refl: withRefl = true }) {
   const refl = withRefl && reflection({
     textures,
-    buffers: cbs.map((c, i) => ({ slot: i, size: c.size, name: c.name, elements: c.members.map(m => ({ name: m.name, type: m.cols === 1 ? 'float' : 'float' + m.cols, offset: m.offset, size: (m.cols || 1) * 4 })) })),
+    buffers: cbs.map((c, i) => ({ slot: i, size: c.size, name: c.name, elements: c.members.map(m => ({ name: m.name, type: m.cols === 1 ? 'float' : 'float' + m.cols, offset: m.offset, size: m.array ? 16 * m.array : (m.cols || 1) * 4 })) })),
     inputs: Array.from({ length: inputs }, (_, i) => ({ name: 'i.param' + i, semantic: 'TEXCOORD', semIndex: i, comps: 4, index: i })),
     outputs: [{ name: 'frag', semantic: 'S_TARGET_OUTPUT', comps: 4, index: 0, cls: 'target' }],
   });
@@ -187,7 +191,7 @@ function parameterEntry(cbs, bindings) {
     parts.push(u32(0)); // structs
   }
   parts.push(u32(bindings.length));
-  for (const [name, s] of bindings) parts.push(str(name), typeof s === 'object' ? u32(0, s.texture, s.texture, 4) : u32(1, s, 0));
+  for (const [name, s] of bindings) parts.push(str(name), typeof s === 'object' ? u32(0, s.texture, s.texture, BINDING_DIM[s.dim || 2]) : u32(1, s, 0));
   return Buffer.concat(parts);
 }
 
@@ -223,7 +227,7 @@ function program(name, programs) {
 function propValue(def) { return def.length === 4 ? def : [def[0] || 0, 0, 0, 0]; }
 
 // The Shader object. desc: { name, properties: [{ name, description, type: 'Color'|'Vector'|'Float'|'Range'|'Texture',
-// default }], tags, state (overrides of the render state: { srcBlend, dstBlend, zWrite, zTest, cull, ... }, numbers or
+// default, dim (textures: 2 2D, 3 3D) }], tags, state (overrides of the render state: { srcBlend, dstBlend, zWrite, zTest, cull, ... }, numbers or
 // property names), vertex: program name (data/ps4-shaders.json, without ".vert"), fragment: likewise (without
 // ".frag16"/".frag32") }. The programs' interfaces say what they bind. Options for experiments: reflection (default
 // true), perDrawCommon (default true). tree: the PS4 layout's type tree for class 48; defaultValue: convert.js's.
@@ -240,7 +244,7 @@ function buildShader(desc, tree, defaultValue, programs) {
     const x = kidsOf(['m_ParsedForm', 'm_PropInfo', 'm_Props', '[]']);
     const d = propValue(p.default || []); Object.assign(x, { m_Name: p.name, m_Description: p.description || p.name, m_Type: TYPES[p.type], m_Flags: 0 });
     x['m_DefValue[0]'] = d[0]; x['m_DefValue[1]'] = d[1]; x['m_DefValue[2]'] = d[2]; x['m_DefValue[3]'] = d[3];
-    x.m_DefTexture = { m_DefaultName: p.type === 'Texture' ? (p.default || 'white') : '', m_TexDim: p.type === 'Texture' ? 2 : 1 }; return x;
+    x.m_DefTexture = { m_DefaultName: p.type === 'Texture' ? (p.default || 'white') : '', m_TexDim: p.type === 'Texture' ? (p.dim || 2) : 1 }; return x;
   });
   const pass = kidsOf(['m_ParsedForm', 'm_SubShaders', '[]', 'm_Passes', '[]']);
   pass.m_Platforms = Buffer.from([PS4]); pass.m_Type = 0; pass.m_ProgramMask = 6;
@@ -274,7 +278,7 @@ function buildShader(desc, tree, defaultValue, programs) {
   const vsBlobCbs = vsParams.map(c => (COMMON.has(c.name) ? { ...c, members: [] } : c));
   const entries = [
     parameterEntry(vsBlobCbs, vsParams.map((c, i) => [c.name, i]).filter(([n]) => !COMMON.has(n))),
-    parameterEntry(fsParams, [...textures.map((t, i) => [t, { texture: i }]), ...fsParams.map((c, i) => [c.name, i])]),
+    parameterEntry(fsParams, [...textures.map((t, i) => [texName(t), { texture: i, dim: texDim(t) }]), ...fsParams.map((c, i) => [c.name, i])]),
     programEntry(26, [], vertexProgram(vp, { inputs: vi.inputs, cbs: vi.cbs, exports: vi.exports, cbParams: vsParams, refl: desc.reflection !== false })),
     programEntry(27, [], pixelProgram(fp16, fp32, { cbs: fsParams, textures, inputs: fi.inputs || 0, refl: desc.reflection !== false })),
   ];

@@ -16,9 +16,10 @@ const SIMPLE_LIT_STATE = { srcBlend: '_BlendSrcFactor', dstBlend: '_BlendDstFact
   zTest: '_ZTest', zWrite: '_ZWrite', cull: '_Cull', stencilRef: '_StencilRefValue', stencilPass: '_StencilPass', stencilComp: '_StencilComp' };
 // Defaults where a material lacks the property (PC SimpleLit's defaults; the render state's are an opaque draw).
 const DEFAULTS = { _Color: [1, 1, 1, 1], _EmissionTexColor: [1, 1, 1, 1], _InputUvMultiplier: [1, 1, 0, 0], _DistortionAxes: [1, 1, 0, 0],
-  _AmbientMultiplier: [1], _EmissionTexBloomIntensity: [1], _EmissionBrightness: [1], _EmissionGradientIntensity: [1], _DistortionStrength: [1],
+  _AmbientMultiplier: [1], _EmissionTexBloomIntensity: [1], _EmissionBrightness: [1], _EmissionGradientIntensity: [1], _DistortionStrength: [1], _SDFPointIntensity: [1], _SDFNegativeIntensity: [1], _SDFNoiseIntensity: [1], _SDFNoiseScale: [1],
   _ZTest: [4], _ZWrite: [1], _Cull: [2], _BlendSrcFactor: [1], _BlendSrcFactorA: [1], _StencilComp: [8] };
 const P = (type, ...names) => names.map(name => ({ name, type, default: type === 'Texture' ? 'white' : DEFAULTS[name] }));
+const P3D = (...names) => P('Texture', ...names).map(p => ({ ...p, dim: 3 }));
 
 const SHADERS = {
   'EnvironmentPorter/SimpleLit Gradient': {
@@ -33,6 +34,22 @@ const SHADERS = {
         '_EmissionGradientPanningSpeed', '_EmissionGradientAffectsAlpha', '_EmissionGradientIntensity', '_EmissionGradientPosition',
         '_DistortionStrength', '_FogHeightScale', '_FogHeightOffset'),
       ...P('Texture', '_EmissionGradientTex', '_EmissionTex', '_DistortionTex'),
+      ...P('Float', ...Object.values(SIMPLE_LIT_STATE)),
+    ],
+  },
+  // Coldplay's spheres. Not yet: the vertex displacement (_VERTEXMODE_DISPLACEMENT from the 3D texture), which effects
+  // drive through _DisplacementStrength; the spheres are drawn undisplaced.
+  'EnvironmentPorter/SimpleLit SDF Gradient': {
+    pcShader: SIMPLE_LIT,
+    required: ['_EMISSION_TEXTURE_SOURCE_SDF', '_EMISSION_ALPHA_SOURCE_COPY_EMISSION', '_EMISSIONCOLORTYPE_GRADIENT', '_EMISSIONTEXTURE_SIMPLE', 'HEIGHT_FOG', '_CUSTOM_TIME_FREEZE'],
+    allowed: [...SIMPLE_LIT_ALLOWED, 'VERTEXDISPLACEMENT_MASK', '_VERTEXDISPLACEMENT_MASK_SOURCE_3D_TEXTURE', '_VERTEXMODE_DISPLACEMENT'],
+    vertex: 'simplelit', fragment: 'sdfgradient', state: SIMPLE_LIT_STATE,
+    properties: [
+      ...P('Color', '_Color', '_EmissionTexColor', '_NominalDiffuseLevel', '_SDFNoiseOffset', '_SDFNoisePanning'),
+      ...P('Float', '_TimeOffset', '_SDFPointIntensity', '_SDFNegativeIntensity', '_AmbientMultiplier', '_AmbientMinimalValue', '_EmissionBrightness',
+        '_EmissionTexBloomIntensity', '_EmissionGradientPanningSpeed', '_EmissionGradientAffectsAlpha', '_EmissionGradientIntensity',
+        '_EmissionGradientPosition', '_SDFNoiseIntensity', '_SDFNoiseScale', '_FogHeightScale', '_FogHeightOffset'),
+      ...P('Texture', '_EmissionGradientTex'), ...P3D('_SDFNoiseTex'),
       ...P('Float', ...Object.values(SIMPLE_LIT_STATE)),
     ],
   },

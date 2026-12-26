@@ -128,24 +128,3 @@ define amdgpu_ps void @main(<8 x i32> inreg %gradT, <4 x i32> inreg %gradS, ptr 
   call void @export(<4 x float> %out)
   ret void
 }
-; saturate(a * g[ch]) * intensity * colour[ch] * colour.a
-define internal float @emitChannel(<4 x float> %g, i32 %ch, float %a, float %gi, float %c, float %ca) alwaysinline {
-  %x = extractelement <4 x float> %g, i32 %ch
-  %m = fmul float %a, %x
-  %s = call float @saturate(float %m)
-  %r1 = fmul float %s, %gi
-  %r2 = fmul float %r1, %c
-  %r3 = fmul float %r2, %ca
-  ret float %r3
-}
-; _Color[ch] * max(_AmbientMultiplier * _NominalDiffuseLevel[ch], _AmbientMinimalValue) + emission
-define internal float @ambientChannel(<4 x i32> %cb, i32 %colOff, i32 %ndOff, float %am, float %amin, float %em) alwaysinline {
-  %col0 = call float @cbf(<4 x i32> %cb, i32 %colOff)
-  %col = call float @toGamma(float %col0)
-  %nd0 = call float @cbf(<4 x i32> %cb, i32 %ndOff)
-  %nd = call float @toGamma(float %nd0)
-  %l = fmul float %am, %nd
-  %amb = call float @llvm.maxnum.f32(float %l, float %amin)
-  %r = call float @llvm.fma.f32(float %col, float %amb, float %em)
-  ret float %r
-}

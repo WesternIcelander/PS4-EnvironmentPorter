@@ -53,6 +53,11 @@ define internal <4 x float> @sample2d(<8 x i32> %t, <4 x i32> %s, float %u, floa
   %r = call <4 x float> @llvm.amdgcn.image.sample.2d.v4f32.f32(i32 15, float %u, float %v, <8 x i32> %t, <4 x i32> %s, i1 false, i32 0, i32 0)
   ret <4 x float> %r
 }
+define internal <4 x float> @sample3d(<8 x i32> %t, <4 x i32> %s, float %u, float %v, float %w) alwaysinline {
+  %r = call <4 x float> @llvm.amdgcn.image.sample.3d.v4f32.f32(i32 15, float %u, float %v, float %w, <8 x i32> %t, <4 x i32> %s, i1 false, i32 0, i32 0)
+  ret <4 x float> %r
+}
+declare <4 x float> @llvm.amdgcn.image.sample.3d.v4f32.f32(i32, float, float, float, <8 x i32>, <4 x i32>, i1, i32, i32)
 declare <4 x float> @llvm.amdgcn.s.buffer.load.v4f32(<4 x i32>, i32, i32)
 declare <4 x float> @llvm.fma.v4f32(<4 x float>, <4 x float>, <4 x float>)
 declare float @llvm.fma.f32(float, float, float)
@@ -131,3 +136,26 @@ define internal <4 x float> @toLinear(<4 x float> %c) alwaysinline {
   ret <4 x float> %o
 }
 declare float @llvm.pow.f32(float, float)
+
+; SimpleLit's gradient emission and ambient terms, per channel (gamma space).
+; saturate(a * g[ch]) * intensity * colour[ch] * colour.a
+define internal float @emitChannel(<4 x float> %g, i32 %ch, float %a, float %gi, float %c, float %ca) alwaysinline {
+  %x = extractelement <4 x float> %g, i32 %ch
+  %m = fmul float %a, %x
+  %s = call float @saturate(float %m)
+  %r1 = fmul float %s, %gi
+  %r2 = fmul float %r1, %c
+  %r3 = fmul float %r2, %ca
+  ret float %r3
+}
+; _Color[ch] * max(_AmbientMultiplier * _NominalDiffuseLevel[ch], _AmbientMinimalValue) + emission
+define internal float @ambientChannel(<4 x i32> %cb, i32 %colOff, i32 %ndOff, float %am, float %amin, float %em) alwaysinline {
+  %col0 = call float @cbf(<4 x i32> %cb, i32 %colOff)
+  %col = call float @toGamma(float %col0)
+  %nd0 = call float @cbf(<4 x i32> %cb, i32 %ndOff)
+  %nd = call float @toGamma(float %nd0)
+  %l = fmul float %am, %nd
+  %amb = call float @llvm.maxnum.f32(float %l, float %amin)
+  %r = call float @llvm.fma.f32(float %col, float %amb, float %em)
+  ret float %r
+}

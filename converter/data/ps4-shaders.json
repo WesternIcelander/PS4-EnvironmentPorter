@@ -140,7 +140,7 @@
     }
    ]
   },
-  "source": "561559cc5054"
+  "source": "a0669a2ccdf0"
  },
  "gradient.frag32": {
   "code": "fgSivn4K/r4YDZrADgP8vgAACMgAAQzIAQAJyH8AjL8YNdLCEDXMwgEBDcj/A46+zczMPX8AjL8mAgx+JwIOfioECBArBgoQGgIEfhsCBn4fDAwQHw4OEAIAltIEMQgEAwCW0gUzDAQYDAwQGQ4OEAIAltIGHQgEAwCW0gcdDAQQDdbAAA0Gwf8CDH7NzEw9HwwQEP8CDn7NzMw9KRASEH8AjL8AA4DwAgKFASy1D8IoNZjCBDXKwn8AjL8wDgwQGwIUfigQDhBwD4y/BgUEEAYHBhAkBAQQJQYGEAIAltIC6REEAwCW0gPpFQQaAgx+8wQEBvMGBgYCAJbSAjEYBAMAltIDMygEAgCW0gcxCAQDAJbSCTMMBAADgPACBmMBIDXGwgw1TML/A5q+PQqHP/8CEn6uR2G9fwCMvxMCBH4CAJbSEBAKBAJJBn4CBwQIGQQGEHAPjL8ODgQQGAQEEH4i/ocAD4DwAgJAAAAFAMgANUDCAjUBwgEFAcgyAiJ+MwIkfgAAltIAY0QEHyQiBgAjAAh/AIy/CgAg0gAAAQAMACDSAQABABIA2tIfPgAEAQAg0hQAAQAHACDSFQABAAgAINIWAAEACwAg0hwAAQANACDSHQABAA4AINICAAEADwAg0h4AAQABTwJ+Ck8UfgtPFn4HTw5+CE8QfgxPGH4NTxp+Dk8cfg9PHn4TatrSAD8ABP8CAg5VVdU+/xQUDlVV1T7/FhYOVVXVPv8ODg5VVdU+/xAQDlVV1T7/GBgOVVXVPv8aGg5VVdU+/xwcDlVV1T7/Hh4OVVXVPgFLAn4KSxR+C0sWfgdLDn4ISxB+DEsYfg1LGn4OSxx+D0sefg4MDBAAAAjQEeABAAEAltIBNSQECgCW0go1JAQLAJbSCzUkBAcAltIHNSQECACW0gg1JAQMAJbSDDUkBA0AltINNSQEDgCW0g41JAQJAJbSDzUkBIACAiCAFhYggA4OIIAQECCAGhoggBISIBJVHn4SAiB+DBYWEAwaGhAMEhIQDyAgEIAUFCCAGBgggBwcIA0WFiANGhogDRISIP8gIhCamZk+/wOCvsIsTTxwD4y/BQAA0gYLAgACCBDSBQUCAAMIENIFBwIABAgQ0gUJAgASBAQQEgYGEBIICBACAwIQAw8EEAQRBhAXAgIQFwQEEBcGBhABAJbSChcGBAIAltIMGwoEAwCW0g4TDgQBCYC6AwAAAAQAltISH8ojBACW0gQfPgQTCQoQBgCW0hILTiQFAJbSBgkWBAYAltISC04kAQmAugAAAAAEAN7SBgkWBP8CCn4AAEBA/wYOCM3MzD3/BBAIzczMPf8CEgjNzMw9/wOBvhJRnD7/Agx+xKIuP/8DgL6amZk+CgCC0hABACIACL7SBD8ABAABCBAAAJbSAOsVBAAAltIEAcojAQCW0gATBgQCAJbSABEKBAMAltIADw4EBACW0gMDGAQFAJbSAgMYBAYAltIBAxgEBgCW0gENCgAFAJbSAgsKAAQAltIDCQoAAACW0gAVRgQDCQYQAgsEEAENAhAPGAD4AQIDAAAAgb8=",
@@ -283,7 +283,299 @@
     }
    ]
   },
-  "source": "561559cc5054"
+  "source": "a0669a2ccdf0"
+ },
+ "sdfgradient.frag16": {
+  "code": "fgS8vn4K/r4OA/y+AA0GwQAEDMgABRDIAAYUyAEEDch/AIy/DBnawhQZ0sIcGdbCAQURyAEGFch/AIy/NwIEfjgCAH45AgJ+OgIMfgAAltIkBAIEAQCW0iUEBgQCAJbSJgQaBAAAltIxBgIEAQCW0jEIBgQCAJbSMQoKBAABgPAAAKMAApkQwgAZUsIkGVHCCBlcwjAZjsIEGYrCKBnGwn8AjL8MBgIKDQgECgEDAhAOCgwKAQCW0gIFBgQQBgQKAQCW0gYNBgQRCAwKAgUEEAFPAn4SCg4KAgCW0gYNCgQCAJbSBw8KBAJPBH7/AgIOAACAPgFLAn5qAALQDwABAP8EBA4AAIA+AksEfgEBCNIPAgIAgAICIAYAltIBdwACAgEI0hMEAgAGAADSBgGpAYAEBCABCILSAU/IIwcAltICdxgE8gICAAIIgtICT8gjDAAC0BMAAQABBQQQAQAA0gEFMgAcBgQKHQgGCgIFBBAeCgoKAgCW0gMHCgQCAJbSBQsKBAJPBH4GAADSBw0yAGoAAtAfAAEA/wIKfq5HYb3/BAQOAACAPgJLBH7/A4y+PQqHPwIBCNIfBAIAgAQEIAMAltICdxgEAgiC0gJPyCMBBQQQAw0GAAEFAgADAwIQ/wIEfs3MTD03BAQQcA+Mv4AAACAATwB+/wAADlVV1T4ASwB+AACW0gAZFASAAAAgAACW0gBhBAQqAAwQLwIAfgAAltIsBAIEAEkCfgADAgg4DAAQOQICEH48/ocAD4DwAABAADMCIH4iAiJ+BACW0gRlQAQjIiAGBCEICBEA2tIjRhAEBwAg0hQAAQAIACDSFQABAAkAINIWAAEACgAg0iQAAQALACDSNAABAAwAINIlAAEADQAg0jUAAQAOACDSIQABAA8AINI2AAEAB08OfghPEH4JTxJ+Ck8UfgtPFn4MTxh+DU8afg5PHH4PTx5+EGra0gRHEAT/Dg4OVVXVPv8QEA5VVdU+/xISDlVV1T7/FBQOVVXVPv8WFg5VVdU+/xgYDlVV1T7/GhoOVVXVPv8cHA5VVdU+/x4eDlVV1T4HSw5+CEsQfglLEn4KSxR+C0sWfgxLGH4NSxp+Dkscfg9LHn4AAAjQLeABAAcAltIHGRQECACW0ggZFAQJAJbSCRkUBAoAltIKGRQECwCW0gsZFAQMAJbSDBkUBA0AltINGRQEgBISIIAODiCAEBAggBYWIIAaGiAoFhYQKBoaEIAUFCCAGBggKRYWICkaGiBwD4y/AwAA0gYHAgAACBDSAwECAAEIENIDAwIAAggQ0gMFAgADAJbSDhkUBAUAltIPGRQELgQEEIAKCiACEwQQKAoKEBcEBBCABgYgKQoKIC4AABAuAgIQAgCW0gMLCgQRVQp+AA8AEAERAhAuAgZ+FwAAEBcCAhArBgYQAACW0goXAgQBAJbSDBsGBP8GDBCamZk+AQmAugMAAAAHAJbSEQvKIwUAltIHCxYEEAsOEAgAltIRD0IkBwCW0ggLHgQIAJbSEQ9CJAEJgLoAAAAABQDe0ggLHgT/Ag5+AABAQP8DgL6amZk+/wAQCM3MzD0DAILSAwEAIv8DgL4SUZw+BAi+0gVHEAQECQoQBACW0gTrHQQEAJbSBQnKI/8ECgjNzMw9/wIOCM3MzD0AAJbSBBECBAEAltIEDwYEAgCW0gQLCgQDAJbSBAcaBP8CCH7Eoi4/BQCW0gIBEAQGAJbSAQEQBAQAltIAARAE/wOAvsIsTTwEAJbSAAkCAAYAltIBDQIABQCW0gILAgACCwQQAQ0CEAAJABAAAwBeAgcCXg8cAPgAAQAAAACBvw==",
+  "sgprs": 64,
+  "vgprs": 18,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_EmissionGradientTex",
+    {
+     "name": "_SDFNoiseTex",
+     "dim": 3
+    }
+   ],
+   "inputs": 2,
+   "cbs": [
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 208,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_EmissionTexColor",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_EmissionGradientTex_ST",
+       "cols": 4,
+       "offset": 32
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 48
+      },
+      {
+       "name": "_TimeOffset",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_SDFNoiseOffset",
+       "cols": 3,
+       "offset": 64
+      },
+      {
+       "name": "_SDFPointIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_SDFNoisePanning",
+       "cols": 3,
+       "offset": 80
+      },
+      {
+       "name": "_SDFNegativeIntensity",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 100
+      },
+      {
+       "name": "_EmissionBrightness",
+       "cols": 1,
+       "offset": 104
+      },
+      {
+       "name": "_EmissionTexBloomIntensity",
+       "cols": 1,
+       "offset": 108
+      },
+      {
+       "name": "_EmissionGradientPanningSpeed",
+       "cols": 1,
+       "offset": 112
+      },
+      {
+       "name": "_EmissionGradientAffectsAlpha",
+       "cols": 1,
+       "offset": 116
+      },
+      {
+       "name": "_EmissionGradientIntensity",
+       "cols": 1,
+       "offset": 120
+      },
+      {
+       "name": "_EmissionGradientPosition",
+       "cols": 1,
+       "offset": 124
+      },
+      {
+       "name": "_SDFNoiseIntensity",
+       "cols": 1,
+       "offset": 128
+      },
+      {
+       "name": "_SDFNoiseScale",
+       "cols": 1,
+       "offset": 132
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 136
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 140
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 144
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 148
+      },
+      {
+       "name": "_SDFPointArray",
+       "cols": 4,
+       "array": 3,
+       "offset": 160
+      }
+     ]
+    }
+   ]
+  },
+  "source": "ecc0f2a8985e"
+ },
+ "sdfgradient.frag32": {
+  "code": "fgS8vn4K/r4OA/y+AA0GwQAEDMgABRDIAAYUyAEEDch/AIy/DBnawhQZ0sIcGdbCAQURyAEGFch/AIy/NwIEfjgCAH45AgJ+OgIMfgAAltIkBAIEAQCW0iUEBgQCAJbSJgQaBAAAltIxBgIEAQCW0jEIBgQCAJbSMQoKBAABgPAAAKMAApkQwgAZUsIkGVHCCBlcwjAZjsIEGYrCKBnGwn8AjL8MBgIKDQgECgEDAhAOCgwKAQCW0gIFBgQQBgQKAQCW0gYNBgQRCAwKAgUEEAFPAn4SCg4KAgCW0gYNCgQCAJbSBw8KBAJPBH7/AgIOAACAPgFLAn5qAALQDwABAP8EBA4AAIA+AksEfgEBCNIPAgIAgAICIAYAltIBdwACAgEI0hMEAgAGAADSBgGpAYAEBCABCILSAU/IIwcAltICdxgE8gICAAIIgtICT8gjDAAC0BMAAQABBQQQAQAA0gEFMgAcBgQKHQgGCgIFBBAeCgoKAgCW0gMHCgQCAJbSBQsKBAJPBH4GAADSBw0yAGoAAtAfAAEA/wIKfq5HYb3/BAQOAACAPgJLBH7/A4y+PQqHPwIBCNIfBAIAgAQEIAMAltICdxgEAgiC0gJPyCMBBQQQAw0GAAEFAgADAwIQ/wIEfs3MTD03BAQQcA+Mv4AAACAATwB+/wAADlVV1T4ASwB+AACW0gAZFASAAAAgAACW0gBhBAQqAAwQLwIAfgAAltIsBAIEAEkCfgADAgg4DAAQOQICEH48/ocAD4DwAABAADMCIH4iAiJ+BACW0gRlQAQjIiAGBCEICBEA2tIjRhAEBwAg0hQAAQAIACDSFQABAAkAINIWAAEACgAg0iQAAQALACDSNAABAAwAINIlAAEADQAg0jUAAQAOACDSIQABAA8AINI2AAEAB08OfghPEH4JTxJ+Ck8UfgtPFn4MTxh+DU8afg5PHH4PTx5+EGra0gRHEAT/Dg4OVVXVPv8QEA5VVdU+/xISDlVV1T7/FBQOVVXVPv8WFg5VVdU+/xgYDlVV1T7/GhoOVVXVPv8cHA5VVdU+/x4eDlVV1T4HSw5+CEsQfglLEn4KSxR+C0sWfgxLGH4NSxp+Dkscfg9LHn4AAAjQLeABAAcAltIHGRQECACW0ggZFAQJAJbSCRkUBAoAltIKGRQECwCW0gsZFAQMAJbSDBkUBA0AltINGRQEgBISIIAODiCAEBAggBYWIIAaGiAoFhYQKBoaEIAUFCCAGBggKRYWICkaGiBwD4y/AwAA0gYHAgAACBDSAwECAAEIENIDAwIAAggQ0gMFAgADAJbSDhkUBAUAltIPGRQELgQEEIAKCiACEwQQKAoKEBcEBBCABgYgKQoKIC4AABAuAgIQAgCW0gMLCgQRVQp+AA8AEAERAhAuAgZ+FwAAEBcCAhArBgYQAACW0goXAgQBAJbSDBsGBP8GDBCamZk+AQmAugMAAAAHAJbSEQvKIwUAltIHCxYEEAsOEAgAltIRD0IkBwCW0ggLHgQIAJbSEQ9CJAEJgLoAAAAABQDe0ggLHgT/Ag5+AABAQP8DgL6amZk+/wAQCM3MzD0DAILSAwEAIv8DgL4SUZw+BAi+0gVHEAQECQoQBACW0gTrHQQEAJbSBQnKI/8ECgjNzMw9/wIOCM3MzD0AAJbSBBECBAEAltIEDwYEAgCW0gQLCgQDAJbSBAcaBP8CCH7Eoi4/BQCW0gIBEAQGAJbSAQEQBAQAltIAARAE/wOAvsIsTTwEAJbSAAkCAAYAltIBDQIABQCW0gILAgACCwQQAQ0CEAAJABAPGAD4AAECAwAAgb8=",
+  "sgprs": 64,
+  "vgprs": 18,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_EmissionGradientTex",
+    {
+     "name": "_SDFNoiseTex",
+     "dim": 3
+    }
+   ],
+   "inputs": 2,
+   "cbs": [
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 208,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_EmissionTexColor",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_EmissionGradientTex_ST",
+       "cols": 4,
+       "offset": 32
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 48
+      },
+      {
+       "name": "_TimeOffset",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_SDFNoiseOffset",
+       "cols": 3,
+       "offset": 64
+      },
+      {
+       "name": "_SDFPointIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_SDFNoisePanning",
+       "cols": 3,
+       "offset": 80
+      },
+      {
+       "name": "_SDFNegativeIntensity",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 100
+      },
+      {
+       "name": "_EmissionBrightness",
+       "cols": 1,
+       "offset": 104
+      },
+      {
+       "name": "_EmissionTexBloomIntensity",
+       "cols": 1,
+       "offset": 108
+      },
+      {
+       "name": "_EmissionGradientPanningSpeed",
+       "cols": 1,
+       "offset": 112
+      },
+      {
+       "name": "_EmissionGradientAffectsAlpha",
+       "cols": 1,
+       "offset": 116
+      },
+      {
+       "name": "_EmissionGradientIntensity",
+       "cols": 1,
+       "offset": 120
+      },
+      {
+       "name": "_EmissionGradientPosition",
+       "cols": 1,
+       "offset": 124
+      },
+      {
+       "name": "_SDFNoiseIntensity",
+       "cols": 1,
+       "offset": 128
+      },
+      {
+       "name": "_SDFNoiseScale",
+       "cols": 1,
+       "offset": 132
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 136
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 140
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 144
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 148
+      },
+      {
+       "name": "_SDFPointArray",
+       "cols": 4,
+       "array": 3,
+       "offset": 160
+      }
+     ]
+    }
+   ]
+  },
+  "source": "ecc0f2a8985e"
  },
  "simplelit.vert": {
   "code": "ACGAvggFxsIABcDCgAIOfvICFH5/AIy/EgIAfhECAn4QAgR+AACW0gIIAgQBAJbSAQgGBAIAltIACAoEAgCW0gQKCgQBAJbSBQoGBAAAltIGCgIETAnAwkQJyMIAAJbSDgwCBAEAltINDAYEAgCW0gwMCgR/AIy/BwIGfgYCCH4FAgp+BAIMfgMAltITBA4EBACW0hIEEgQFAJbSEQQWBAYAltIQBBoEBgCW0hQCGgQFAJbSFQIWBAQAltIWAhIEAwCW0hcCDgQDAJbSAwAOBAQAltICABIEBQCW0gEAFgQGAJbSAAAaBM8IAPgGBQQDDwIA+AgJBwcfAgD4AgEACgAAgb8=",
@@ -309,7 +601,7 @@
    ],
    "exports": 2
   },
-  "source": "11df31da0e23"
+  "source": "31ecf2864a98"
  },
  "solid.frag16": {
   "code": "AAGCwn8AjL8FAgB+BwICfgQAAF4GAgJeDxwA+AABAAAAAIG/",
@@ -332,7 +624,7 @@
    ],
    "inputs": 0
   },
-  "source": "555c6731e07a"
+  "source": "c7887918d765"
  },
  "solid.frag32": {
   "code": "AAGCwn8AjL8EAgB+BQICfgYCBH4HAgZ+DxgA+AABAgMAAIG/",
@@ -355,7 +647,7 @@
    ],
    "inputs": 0
   },
-  "source": "51b351d04f42"
+  "source": "58487ed5f586"
  },
  "solid.vert": {
   "code": "ACGAvgAFBsNECQ7DcACMvwwIEBAQChA+FAwQPhgQEAYNCBIQEQoSPhUMEj4ZEhIGDggUEBIKFD4WDBQ+GhQUBg8IFhATChY+FwwWPhsWFgYcEBgQIBIYPiQUGD4oFhg+HRAaECESGj4lFBo+KRYaPh4QHBAiEhw+JhQcPioWHD4fEB4QIxIePicUHj4rFh4+zwgA+AwNDg+AAgB+DwIA+AAAAAAAAIG/",
@@ -376,7 +668,7 @@
    ],
    "exports": 1
   },
-  "source": "a44a01fa10d4"
+  "source": "8d086e9b7014"
  },
  "texture.frag16": {
   "code": "fgSUvn4K/r4QA/y+AA3GwgAACMgAAQzIAQAJyAEBDch/AIy/EgIAfhMCAn4AAJbSAiEABAEAltIDIwQEfhT+hwAPgPAAAEAAcA+Mvw8GBhAOBAQQDQICEAwAABAAAwBeAgcCXg8cAPgAAQAAAACBvw==",
@@ -407,7 +699,7 @@
    ],
    "inputs": 1
   },
-  "source": "538341b3b395"
+  "source": "477bbf8c9128"
  },
  "texture.frag32": {
   "code": "fgSUvn4K/r4QA/y+AA3GwgAACMgAAQzIAQAJyAEBDch/AIy/EgIAfhMCAn4AAJbSAiEABAEAltIDIwQEfhT+hwAPgPAAAEAAcA+Mvw8GBhAOBAQQDQICEAwAABAPGAD4AAECAwAAgb8=",
@@ -438,7 +730,7 @@
    ],
    "inputs": 1
   },
-  "source": "538341b3b395"
+  "source": "477bbf8c9128"
  },
  "texture.vert": {
   "code": "ACGAvggFxsIABcDCfwCMvxICAH4RAgJ+EAIEfgAAltICCAIEAQCW0gEIBgQCAJbSAAgKBAIAltIECgoEAQCW0gUKBgQAAJbSBgoCBEwJwMJECcjCAACW0g4MAgQBAJbSDQwGBAIAltIMDAoEfwCMvwcCBn4GAgh+BQIKfgQCDH4DAJbSEwQOBAQAltISBBIEBQCW0hEEFgQCAJbSEAQaBAIAltIUAgoEBQCW0hUCFgQEAJbSFgISBAEAltIXAg4EAQCW0gMABgQDAJbSAgASBAQAltIBABYEAACW0gAACgTPCAD4AAQDAYACBH4PAgD4CAkCAgAAgb8=",
@@ -464,6 +756,6 @@
    ],
    "exports": 1
   },
-  "source": "8dc46c30cc61"
+  "source": "ec0303ac0c85"
  }
 }
