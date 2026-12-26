@@ -37,7 +37,7 @@ release; each user converts their own PC install. The plugin works without Custo
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md, PS4 lock hook |
 | Feasibility | ✅ `docs/recon/environments.md` |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
-| Work | Steps 1–9 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. 5580e plays in it (step 9, the proof of concept). Halloween2026 loads and plays too (step 10); the other 6 (step 11), so all 8. The desktop app for users (step 12). The effects of the missing classes the PS4 can run (step 13). Next: step 14 (release) |
+| Work | Steps 1–9 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. 5580e plays in it (step 9, the proof of concept). Halloween2026 loads and plays too (step 10); the other 6 (step 11), so all 8. The desktop app for users (step 12). The effects of the missing classes the PS4 can run (step 13). Next: step 14 (shared assets that differ under the same id), step 15 (recon: custom PS4 shaders), then step 16 (release) |
 | Plugin | Skeleton, registration, scene loading and the proof of concept done (steps 6–9); light id limit raised and crash log added (step 10) |
 
 ## Approach
@@ -288,7 +288,35 @@ on, the tool version, and the components dropped.
       per-frame work).
     - **Nothing to do:** TubeBloomPrePassLightCollisionEffectUpdater (a PC batching optimisation; the PS4's own
       collision effect raycasts by itself).
-14. **Release.** README (what it does, requirements: PC copy of Beat Saber, GoldHEN, CustomMaps), the supported
+14. **Shared assets that differ under the same id.** The converter points a reference into the PS4's shared bundles
+    at the PS4's asset with the same file and path id. That is wrong where the asset's content changed since: found by
+    the PC port (`../../EnvironmentPorter`, 1.47.0 -> 1.40.8, commit d368d92) and confirmed in the PS4 dump for
+    `LutFire2D` (sharedassets, `CAB-cb38b3e2985c65d4cf8a63437da74a89`, -6328736594426680809): 128x128 with wrap mode
+    clamp on the PS4, 64x64 with repeat in 1.47.0. The spheres, ribbons and background of Coldplay and Prodigy's disc read
+    far past its edge, so they get single colours instead of bands.
+    - Copy such assets from the user's PC file like the textures the PS4 lacks (`borrow()`), for a list of known ones.
+    - Compare every shared asset the 8 environments use between the PS4 dump and 1.47.0 for others.
+    - Check on the console: Paradise (4e1c1) in Coldplay; Cube's moving cubes with the PC project's test map
+      (`tools/make-cube-test.js` there).
+    - Done on the console, beyond the copy: Coldplay's dome, spheres and ribbons were black because the PS4's
+      `SimpleLit` has no gradient-emission variant (its build keeps only the PS4 environments' 340 keyword sets). They
+      move to `CustomParticles`' gradient variant, which computes the same thing (`converter/lib/remap.js`;
+      `docs/conversion.md`). Left: Coldplay's runway (a hard strip, its mask variant is missing too) and its blue
+      background at 0:39; the Cube test map.
+15. **Recon: custom PS4 shaders.** (Siggi, 2026-12-26.) The PS4's `SimpleLit` and `CustomParticles` were built
+    with only the keyword variants the PS4's own environments use, so some ported materials draw with the nearest one
+    (Coldplay's runway and background; step 14 moved its gradient materials to `CustomParticles`). Find out, time-boxed
+    and without changing the converter, whether the converter could ship new shader programs that behave like
+    1.47.0's (disassembled on PC: `docs/conversion.md`) without Sony's SDK, which a public release can't use:
+    - Is there an open toolchain that produces PS4 GPU programs (GCN code in Sony's shader binary format), e.g. an
+      open GCN assembler plus the binary header worked out from the PS4 game's own programs?
+    - How Unity 2022.3's PS4 player stores a program in a Shader asset (the platform blob of the PS4 game's shaders).
+    - Narrower fallbacks: patching an existing compiled PS4 program (e.g. a texture channel, a mask multiply), or
+      pairing existing compiled vertex and fragment programs into a new variant.
+    - On the console: one trivial custom shader (a solid colour) on one material, in a converted environment.
+    Write the findings to `docs/recon/custom-shaders.md` with a yes/no and an estimate for building it. Nothing of
+    either game's shader code goes into the repo.
+16. **Release.** README (what it does, requirements: PC copy of Beat Saber, GoldHEN, CustomMaps), the supported
     PC versions, packaging (prx + tool), licence, a check that no game content is in the release. What happens when
     PC updates: the app warns that a version is untested and suggests a tested one; add new versions to
     `converter/data/pc-versions.json` once checked on the console.
