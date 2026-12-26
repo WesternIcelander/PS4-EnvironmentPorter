@@ -202,7 +202,9 @@ game's programs have that variant. A shader without it would draw both instances
 eye's layer. Each shader of ours therefore has two variants per stage, written as the game's shaders are (checked
 against Custom/SimpleStencil and Custom/UnlitSpectrogram):
 
-- **Shader object:** `m_KeywordNames` `['STEREO_INSTANCING_ON']`; per stage the mono sub-program (no keywords,
+- **Shader object:** `m_KeywordNames` the game's four (`STEREO_INSTANCING_ON`, `UNITY_SINGLE_PASS_STEREO`,
+  `STEREO_MULTIVIEW_ON`, `STEREO_CUBEMAP_RENDER_ON`; state mask 0–3), each stereo program entry naming
+  `STEREO_INSTANCING_ON` (without it the game drew the mono programs: our shaders showed in the left eye only); per stage the mono sub-program (no keywords,
   requirements 33) and the stereo one (keyword 0, requirements 4075); blobs: the parameters (mono vertex, mono pixel,
   stereo vertex, stereo pixel), then the programs in the same order.
 - **Vertex program:** the eye is the instance id's low bit (v3, so `VGPR_COMP_CNT` 3); clip = `unity_StereoMatrixVP[eye]`
@@ -218,8 +220,7 @@ against Custom/SimpleStencil and Custom/UnlitSpectrogram):
 - **Build:** `tools/shaders/build.js` makes each IR program's stereo variant (`<name>/stereo`) by renaming its calls
   (`@worldToClip` → `@worldToClipStereo`, `@exportPos`, `@fogParam`, `@eyeIndex`, `@fogAmount`) and its constant
   buffers; the sources stay one per program.
-- **Not tested on a headset:** testing here runs in FPFC (mono). The stereo programs' code and register words were
-  compared with the game's; the mono variant was checked on the console after the change.
+- **Headset:** checked by Siggi on 2026-12-26 (Paradise in Coldplay): both eyes.
 
 ## Brightness from the lights (2026-12-26)
 

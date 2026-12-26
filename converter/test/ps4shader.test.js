@@ -36,7 +36,7 @@ test('a built shader reads back as a PS4 Shader with our programs', () => {
   assert.deepStrictEqual(v.platforms, [11]);
   const pass = v.m_ParsedForm.m_SubShaders[0].m_Passes[0];
   // mono and STEREO_INSTANCING_ON variants: parameter blobs 0-3, programs 4-7
-  assert.deepStrictEqual(v.m_ParsedForm.m_KeywordNames, ['STEREO_INSTANCING_ON']);
+  assert.deepStrictEqual(v.m_ParsedForm.m_KeywordNames, ['STEREO_INSTANCING_ON', 'UNITY_SINGLE_PASS_STEREO', 'STEREO_MULTIVIEW_ON', 'STEREO_CUBEMAP_RENDER_ON']);
   assert.deepStrictEqual(pass.progVertex.m_PlayerSubPrograms[3].map(x => [x.m_BlobIndex, x.m_KeywordIndices]), [[4, []], [6, [0]]]);
   assert.deepStrictEqual(pass.progFragment.m_PlayerSubPrograms[3].map(x => [x.m_BlobIndex, x.m_KeywordIndices]), [[5, []], [7, [0]]]);
   assert.deepStrictEqual(pass.progVertex.m_ParameterBlobIndices[3], [0, 2]);

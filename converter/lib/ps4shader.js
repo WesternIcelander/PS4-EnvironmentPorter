@@ -299,8 +299,9 @@ function buildShader(desc, tree, defaultValue, programs) {
     const vsBlobCbs = vsParams.map(c => (COMMON.has(c.name) ? { ...c, members: [] } : c));
     params.push(parameterEntry(vsBlobCbs, [...texBindings(vsTextures), ...vsParams.map((c, i) => [c.name, i]).filter(([n]) => !COMMON.has(n))]),
       parameterEntry(fsParams, [...texBindings(textures), ...fsParams.map((c, i) => [c.name, i])]));
-    progs.push(programEntry(26, [], vertexProgram(vp, { inputs: vi.inputs, cbs: vi.cbs, exports: vi.exports, cbParams: vsParams, textures: vsTextures, refl: desc.reflection !== false, stereo: st })),
-      programEntry(27, [], pixelProgram(fp16, fp32, { cbs: fsParams, textures, inputs: fi.inputs || 0, refl: desc.reflection !== false })));
+    const kw = st ? ['STEREO_INSTANCING_ON'] : []; // each program entry names its variant's keywords, as the game's
+    progs.push(programEntry(26, kw, vertexProgram(vp, { inputs: vi.inputs, cbs: vi.cbs, exports: vi.exports, cbParams: vsParams, textures: vsTextures, refl: desc.reflection !== false, stereo: st })),
+      programEntry(27, kw, pixelProgram(fp16, fp32, { cbs: fsParams, textures, inputs: fi.inputs || 0, refl: desc.reflection !== false })));
   }
   const entries = [...params, ...progs];
   const nv = variants.length;
@@ -308,15 +309,19 @@ function buildShader(desc, tree, defaultValue, programs) {
   const prog = (stage, type) => { const p = kidsOf(['m_ParsedForm', 'm_SubShaders', '[]', 'm_Passes', '[]', 'progVertex']);
     p.m_PlayerSubPrograms = [[], [], [], variants.map((st, i) => sub(2 * nv + 2 * i + stage, type, st))];
     p.m_ParameterBlobIndices = [[], [], [], variants.map((st, i) => 2 * i + stage)];
-    if (nv > 1) p.m_SerializedKeywordStateMask = [0];
+    if (nv > 1) p.m_SerializedKeywordStateMask = STEREO_KEYWORDS.map((_, i) => i);
     return p; };
   pass.progVertex = prog(0, 26); pass.progFragment = prog(1, 27);
   Object.assign(pass.progVertex.m_CommonParameters, { m_ConstantBuffers: common.cbs, m_ConstantBufferBindings: common.bindings });
   pass.m_NameIndices = names.map((first, second) => ({ first, second })).sort((a, b) => (a.first < b.first ? -1 : 1));
   pf.m_SubShaders = [{ m_Passes: [pass], m_Tags: { tags }, m_LOD: 0 }];
-  pf.m_KeywordNames = nv > 1 ? ['STEREO_INSTANCING_ON'] : []; pf.m_KeywordFlags = Buffer.alloc(nv > 1 ? 1 : 0);
+  pf.m_KeywordNames = nv > 1 ? STEREO_KEYWORDS.slice() : []; pf.m_KeywordFlags = Buffer.alloc(nv > 1 ? STEREO_KEYWORDS.length : 0);
   Object.assign(v, { m_Name: '', platforms: [PS4], stageCounts: [2], m_Dependencies: [], m_NonModifiableTextures: [], m_ShaderIsBaked: true }, packBlob(entries));
   return writeObject(v, tree, true, []);
 }
+
+// The keyword space of the game's shaders with a stereo variant (Custom/SimpleStencil, Custom/SimpleLit, ...): all four
+// declared, STEREO_INSTANCING_ON the one with programs.
+const STEREO_KEYWORDS = ['STEREO_INSTANCING_ON', 'UNITY_SINGLE_PASS_STEREO', 'STEREO_MULTIVIEW_ON', 'STEREO_CUBEMAP_RENDER_ON'];
 
 module.exports = { userData, program, reflection, buildShader, sonyProgram, programEntry, parameterEntry, packBlob, vertexProgram, pixelProgram, SLOT, slot };
