@@ -94,4 +94,10 @@ Not yet: stereo instancing variants for the headset (only FPFC tested), keywords
 - `sdfgradient.frag.ll` (the spheres): the SDF points from the global `_SDFPointArray`, 3D noise in world space, the
   same gradient as the dome. The noise texture is sRGB, so the sample goes back to gamma like the colours.
   PC's `SDFArrayManager`, which sets the points every frame, isn't on the PS4 yet, so only the noise lights them.
-- Not yet: their vertex displacement (effects drive `_DisplacementStrength` on all 32 spheres).
+- Their vertex displacement (`simplelitdisp.vert.ll`; effects drive `_DisplacementStrength` on all 32 spheres) samples
+  the 3D texture in the vertex stage. Vertex user data with a texture, as the game's (`Custom/NoteLW`): texture s[4:11],
+  table pointer s[12:13], the table holding the other textures, every sampler, then the constant buffers. Vertex
+  inputs go at v4, v8, v12, v16 (a 4-register block each, as in the game). Unity's vertex channels: 0 position,
+  1 normal, 2 tangent, 3 colour, 4+ uvs. The sphere mesh has no colours (PC reads white), so the program takes none.
+- On the console at 0:39 and 1:24: geometry right, the colours follow PC's (yellow/red, then magenta/teal), harder
+  banded than PC's, and every sphere lit where PC dims some (the SDF points, still unset on the PS4).

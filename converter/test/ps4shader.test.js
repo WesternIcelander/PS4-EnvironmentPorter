@@ -70,3 +70,9 @@ test('3D textures: reflection kind 0x00030103 and binding dimension 6, as the ga
   const p = parameterEntry([], [['_B', { texture: 1, dim: 3 }]]);
   assert.deepStrictEqual([...Array(4)].map((_, i) => p.readUInt32LE(p.length - 16 + i * 4)), [0, 1, 1, 6]);
 });
+
+test('vertex programs with a texture: the game\'s layout (Custom/NoteLW): texture at s4, table with sampler then constant buffers', () => {
+  const u = S.userData('vertex', { textures: 1, cbs: 3 });
+  assert.strictEqual(hex(u.slots), '00000012 00020017 03040000 000c011b 00100001 00140002 00180102 001c0202');
+  assert.strictEqual(u.userSgprs, 14);
+});

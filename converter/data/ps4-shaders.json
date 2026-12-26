@@ -603,6 +603,89 @@
   },
   "source": "31ecf2864a98"
  },
+ "simplelitdisp.vert": {
+  "code": "ACGAvgANBsF/AIy/CBHSwgAR1sIAGdrCfwCMvyoCDn4oAhx+AACW0i4IHgQCAJbSLAg6BAIAltIwCgoEAACW0jIKAgQDAJbSJgwCBAAAltIkDAoE/wIEfs3MzD0pAhZ+OwQEEDQCHn4BAJbSLQguBA8AltI4BD4EAQCW0jEKBgQAAJbSNwA+BDUCHn4BAJbSJQwGBA8AltI5BD4EAQCW0jcCPgQ2Ah5+AgCW0joEPgQCAJbSNwYKBDcCBn4AB5DwAABhAAwZTsIIGYjCRBXEwkwVwML/A5S+PQqHP/8CHn6uR2G9fwCMvx0CIH6AAgZ+BwIifgYCJH4FAiZ+cA+Mv4AAACCAAgIgAE8AfoAEBCABTwJ+Ak8Efv8AAA5VVdU+AEsAfv8CAg5VVdU+/wQEDlVV1T4BSwJ+AksEfgAAltIAKTwEgAAAIAEAltIBKTwEAgCW0gIpPASAAgIgAACW0gA5QASABAQgAQCW0gE5QAQTAAAQAgCW0gI5QAQTAgIQEAAAEBMEBBARAgIQAACW0gAREgQSBAQQAQCW0gETFgQEAJbSLgAeBAUAltItAC4EAACW0iwAOgQCAJbSAhUaBAAAltIwAgIEBAIefgUAltIxAhYEAQCW0jICEgQAAJbSJAQCBAEAltImBAYEBACW0iUEFgQCAJbSCwBGBAUAltIKAEoEBgCW0gkATgQHAJbSCAA+BAcAltIMCB4EBgCW0g0IGgQFAJbSDggWBAIAltIPCAoEAgCW0gMCCgQFAJbSAgIWBAYAltIBAhoEBwCW0gACHgTPCAD4BwYFAvICEH4PAgD4DA0DAx8CAPgABAEIAACBvw==",
+  "sgprs": 60,
+  "vgprs": 20,
+  "iface": {
+   "stage": "vertex",
+   "inputs": [
+    {
+     "channel": 0,
+     "vgpr": 4,
+     "size": 3
+    },
+    {
+     "channel": 1,
+     "vgpr": 8,
+     "size": 3
+    },
+    {
+     "channel": 4,
+     "vgpr": 12,
+     "size": 2
+    }
+   ],
+   "textures": [
+    {
+     "name": "_VertexDisplacement3DTexture",
+     "dim": 3
+    }
+   ],
+   "cbs": [
+    "UnityPerDraw",
+    "UnityPerFrame",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 64,
+     "members": [
+      {
+       "name": "_VertexDisplacement3DTexOffset",
+       "cols": 3,
+       "offset": 0
+      },
+      {
+       "name": "_VertexDisplacement3DTexScale",
+       "cols": 1,
+       "offset": 12
+      },
+      {
+       "name": "_VertexDisplacement3DTexPanning",
+       "cols": 3,
+       "offset": 16
+      },
+      {
+       "name": "_TimeOffset",
+       "cols": 1,
+       "offset": 28
+      },
+      {
+       "name": "_DisplacementAxisMultiplier",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_DisplacementStrength",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_VertexDisplacementMaskMultiplier",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_VertexDisplacementMaskOffset",
+       "cols": 1,
+       "offset": 52
+      }
+     ]
+    }
+   ],
+   "exports": 2
+  },
+  "source": "6d318494bf45"
+ },
  "solid.frag16": {
   "code": "AAGCwn8AjL8FAgB+BwICfgQAAF4GAgJeDxwA+AABAAAAAIG/",
   "sgprs": 8,

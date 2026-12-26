@@ -66,6 +66,8 @@ function reflection({ textures = [], buffers = [], inputs = [], outputs = [] }) 
 }
 
 // Where a program finds its resources (user data SGPRs), laid out as the game's compiler does:
+// - vertex with textures: fetch shader, vertex buffers, the first texture at s[4:11], the pointer at s[12:13]; its table
+//   holds the other textures, every sampler, then the constant buffers.
 // - vertex: fetch shader s[0:1], vertex buffer table s[2:3], constant buffers at s4 and s8; more constant buffers go in
 //   a table that an extended user data pointer at s[12:13] points to (entries at "register" 16 + dword offset).
 // - pixel, no textures: constant buffers at s0, s4, ...
@@ -75,7 +77,10 @@ function reflection({ textures = [], buffers = [], inputs = [], outputs = [] }) 
 function userData(stage, { textures = 0, cbs = 0 }) {
   const slots = []; const table = []; let user;
   const tabled = (items, start) => { let reg = 16; for (const [kind, index, size] of items) { slots.push(kind === 'tex' ? slot('resource', index, reg, 3) : kind === 'samp' ? slot('sampler', index, reg) : slot('constBuffer', index, reg)); table.push({ kind, index, offset: (reg - 16) * 4 }); reg += size; } };
-  if (stage === 'vertex') {
+  if (stage === 'vertex' && textures) { // as the game's (Custom/NoteLW, Custom/SimpleLightning)
+    slots.push(slot('fetchShader', 0, 0), slot('vertexBufferTable', 0, 2), slot('resource', 0, 4, 3), slot('extendedUserData', 1, 12)); user = 14;
+    tabled([...Array.from({ length: textures - 1 }, (_, i) => ['tex', i + 1, 8]), ...Array.from({ length: textures }, (_, i) => ['samp', i, 4]), ...Array.from({ length: cbs }, (_, i) => ['cb', i, 4])]);
+  } else if (stage === 'vertex') {
     slots.push(slot('fetchShader', 0, 0), slot('vertexBufferTable', 0, 2));
     for (let i = 0; i < Math.min(cbs, 2); i++) slots.push(slot('constBuffer', i, 4 + i * 4));
     user = 4 + Math.min(cbs, 2) * 4;
@@ -122,8 +127,8 @@ function sonyProgram({ type, code, slots, regs, counts, semantics, hash, refl })
 // Semantics are 16-bit values, two to a dword (as in the game's programs: two interpolants are 0x0010000f).
 const packHalves = h => { const w = []; for (let i = 0; i < h.length; i += 2) w.push((h[i] | ((h[i + 1] || 0) << 16)) >>> 0); return w; };
 const VERTEX_COMPONENT = ch => (ch < 4 ? ch : ch + 1);
-function vertexProgram(prog, { inputs, cbs, exports, cbParams, refl: withRefl = true }) {
-  const { slots, userSgprs } = userData('vertex', { cbs: cbs.length });
+function vertexProgram(prog, { inputs, cbs, exports, cbParams, textures = [], refl: withRefl = true }) {
+  const { slots, userSgprs } = userData('vertex', { cbs: cbs.length, textures: textures.length });
   const nParams = Math.max(1, exports);
   const regs = [
     (RSRC1_MODES | (sgprField(prog.sgprs) << 6) | vgprField(prog.vgprs)) >>> 0, // SPI_SHADER_PGM_RSRC1_VS
@@ -137,7 +142,8 @@ function vertexProgram(prog, { inputs, cbs, exports, cbParams, refl: withRefl = 
   const expWords = packHalves(exp);
   const SEMANTIC = ['POSITION', 'NORMAL', 'TANGENT', 'COLOR'];
   const refl = withRefl && reflection({
-    buffers: (cbParams || []).map((c, i) => ({ slot: i, size: c.size, name: c.name, elements: c.members.map(m => ({ name: m.name, type: m.matrix ? 'float4x4' : m.cols === 1 ? (m.type === 1 ? 'int' : 'float') : 'float' + m.cols, offset: m.offset, size: m.matrix ? 64 : (m.cols || 1) * 4 })) })),
+    textures,
+    buffers: (cbParams || []).map((c, i) => ({ slot: i, size: c.size, name: c.name, elements: c.members.map(m => ({ name: m.name, type: m.matrix ? 'float4x4' : m.cols === 1 ? (m.type === 1 ? 'int' : 'float') : 'float' + m.cols, offset: m.offset, size: m.matrix ? 64 : m.array ? 16 * m.array : (m.cols || 1) * 4 })) })),
     inputs: inputs.map((x, i) => ({ name: 'v.in' + i, semantic: SEMANTIC[x.channel] || 'TEXCOORD', semIndex: x.channel >= 4 ? x.channel - 4 : 0, comps: x.channel === 0 ? 4 : x.size, index: i })),
     outputs: [...Array.from({ length: nParams }, (_, i) => ({ name: 'o.param' + i, semantic: 'TEXCOORD', semIndex: i, comps: 4, index: i })), { name: 'o.pos', semantic: 'S_POSITION', comps: 4, index: nParams, cls: 'position' }],
   });
@@ -263,9 +269,10 @@ function buildShader(desc, tree, defaultValue, programs) {
   // Blob entries: parameters first, then the programs.
   const vp = program(desc.vertex + '.vert', programs), fp16 = program(desc.fragment + '.frag16', programs), fp32 = program(desc.fragment + '.frag32', programs);
   const vi = vp.iface, fi = fp16.iface;
-  const vsParams = vi.cbs.map(unityCB);
-  const fsParams = fi.cbs.map(c => (typeof c === 'string' ? unityCB(c) : { name: c.name, size: c.size, members: c.members.map(m => ({ ...m, rows: 1 })) }));
-  const textures = fi.textures || [];
+  const cbOf = c => (typeof c === 'string' ? unityCB(c) : { name: c.name, size: c.size, members: c.members.map(m => ({ ...m, rows: 1 })) });
+  const vsParams = vi.cbs.map(cbOf), fsParams = fi.cbs.map(cbOf);
+  const textures = fi.textures || [], vsTextures = vi.textures || [];
+  const texBindings = ts => ts.map((t, i) => [texName(t), { texture: i, dim: texDim(t) }]);
   // UnityPerDraw goes in the pass's common parameters, as in some of the game's shaders: the per-variant blob lists it
   // with no members and no binding.
   const COMMON = new Set(desc.perDrawCommon === false ? [] : ['UnityPerDraw']);
@@ -277,9 +284,9 @@ function buildShader(desc, tree, defaultValue, programs) {
     common.bindings.push({ m_NameIndex: nameIndex(c.name), m_Index: i, m_ArraySize: 1 }); });
   const vsBlobCbs = vsParams.map(c => (COMMON.has(c.name) ? { ...c, members: [] } : c));
   const entries = [
-    parameterEntry(vsBlobCbs, vsParams.map((c, i) => [c.name, i]).filter(([n]) => !COMMON.has(n))),
-    parameterEntry(fsParams, [...textures.map((t, i) => [texName(t), { texture: i, dim: texDim(t) }]), ...fsParams.map((c, i) => [c.name, i])]),
-    programEntry(26, [], vertexProgram(vp, { inputs: vi.inputs, cbs: vi.cbs, exports: vi.exports, cbParams: vsParams, refl: desc.reflection !== false })),
+    parameterEntry(vsBlobCbs, [...texBindings(vsTextures), ...vsParams.map((c, i) => [c.name, i]).filter(([n]) => !COMMON.has(n))]),
+    parameterEntry(fsParams, [...texBindings(textures), ...fsParams.map((c, i) => [c.name, i])]),
+    programEntry(26, [], vertexProgram(vp, { inputs: vi.inputs, cbs: vi.cbs, exports: vi.exports, cbParams: vsParams, textures: vsTextures, refl: desc.reflection !== false })),
     programEntry(27, [], pixelProgram(fp16, fp32, { cbs: fsParams, textures, inputs: fi.inputs || 0, refl: desc.reflection !== false })),
   ];
   const sub = (blob, type) => ({ m_BlobIndex: blob, m_KeywordIndices: [], m_ShaderRequirements: 33n, m_GpuProgramType: type });
