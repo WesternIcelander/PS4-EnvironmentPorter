@@ -5,13 +5,13 @@
 ;       * _MainTex(main).a
 ;   a = saturate(a) * a                                                        (SQUARE_ALPHA)
 ;   rgb = saturate(_Intensity * _Color.rgb * a + (a * _QuestWhiteboostMultiplier)^2 * _BaseColorBoost - _BaseColorBoostThreshold)
-;   alpha = a * _BloomMultiplier (* 0.3, as runway.frag.ll, for the game's stronger bloom).
+;   alpha = a * _BloomMultiplier.
 ; VERTEX_COLOR multiplies colour and alpha by the vertex colour: left out, as the stars' mesh has no colours (Unity reads
 ; them as white). No fog: the variant has none. _BaseColorBoost and _BaseColorBoostThreshold are globals the game sets.
-; Masks read as red: <name>_SRGB says whether to take the sample back to gamma (lib/rules.js).
+; Masks read as red.
 ; User data: _MainTex s[0:7], its sampler s[8:11], table pointer s[12:13]: _MaskTex 0, _Mask2Tex 32, their samplers 64, 80,
 ; __GLOBAL_CB__ 96. Inputs: param0 (main, mask), param1 (mask2).
-; ps4: {"stage":"pixel","textures":["_MainTex","_MaskTex","_Mask2Tex"],"inputs":2,"cbs":[{"name":"__GLOBAL_CB__","size":64,"members":[{"name":"_Color","cols":4,"offset":0},{"name":"_MaskStrength","cols":1,"offset":16},{"name":"_Mask2Strength","cols":1,"offset":20},{"name":"_Intensity","cols":1,"offset":24},{"name":"_AlphaMultiplier","cols":1,"offset":28},{"name":"_QuestWhiteboostMultiplier","cols":1,"offset":32},{"name":"_BaseColorBoost","cols":1,"offset":36},{"name":"_BaseColorBoostThreshold","cols":1,"offset":40},{"name":"_BloomMultiplier","cols":1,"offset":44},{"name":"_MaskTex_SRGB","cols":1,"offset":48},{"name":"_Mask2Tex_SRGB","cols":1,"offset":52}]}]}
+; ps4: {"stage":"pixel","textures":["_MainTex","_MaskTex","_Mask2Tex"],"inputs":2,"cbs":[{"name":"__GLOBAL_CB__","size":64,"members":[{"name":"_Color","cols":4,"offset":0},{"name":"_MaskStrength","cols":1,"offset":16},{"name":"_Mask2Strength","cols":1,"offset":20},{"name":"_Intensity","cols":1,"offset":24},{"name":"_AlphaMultiplier","cols":1,"offset":28},{"name":"_QuestWhiteboostMultiplier","cols":1,"offset":32},{"name":"_BaseColorBoost","cols":1,"offset":36},{"name":"_BaseColorBoostThreshold","cols":1,"offset":40},{"name":"_BloomMultiplier","cols":1,"offset":44}]}]}
 define amdgpu_ps void @main(<8 x i32> inreg %mainT, <4 x i32> inreg %mainS, ptr addrspace(4) inreg %tab, i32 inreg %prim, <2 x i32> %psample, <2 x float> %ij) #0 {
   %m1T = call <8 x i32> @tableTex(ptr addrspace(4) %tab, i32 0)
   %m2T = call <8 x i32> @tableTex(ptr addrspace(4) %tab, i32 32)
@@ -25,8 +25,8 @@ define amdgpu_ps void @main(<8 x i32> inreg %mainT, <4 x i32> inreg %mainS, ptr 
   %qu = interp %ij, %prim, 1, 0
   %qv = interp %ij, %prim, 1, 1
   ; masks
-  %k = call float @starRed(<8 x i32> %m1T, <4 x i32> %m1S, float %ku, float %kv, <4 x i32> %cb, i32 48)
-  %q = call float @starRed(<8 x i32> %m2T, <4 x i32> %m2S, float %qu, float %qv, <4 x i32> %cb, i32 52)
+  %k = call float @starRed(<8 x i32> %m1T, <4 x i32> %m1S, float %ku, float %kv)
+  %q = call float @starRed(<8 x i32> %m2T, <4 x i32> %m2S, float %qu, float %qv)
   %ks = call float @cbf(<4 x i32> %cb, i32 16)
   %qs = call float @cbf(<4 x i32> %cb, i32 20)
   %k1 = fsub float %k, 1.0
@@ -62,25 +62,20 @@ define amdgpu_ps void @main(<8 x i32> inreg %mainT, <4 x i32> inreg %mainS, ptr 
   %c2 = insertelement <4 x float> %c1, float %cB, i32 2
   %bm = call float @cbf(<4 x i32> %cb, i32 44)
   %ab0 = fmul float %a, %bm
-  %abl = fmul float %ab0, f(0.3)
-  %c3 = insertelement <4 x float> %c2, float %abl, i32 3
-  %out = call <4 x float> @toLinear(<4 x float> %c3)
-  call void @export(<4 x float> %out)
+  %c3 = insertelement <4 x float> %c2, float %ab0, i32 3
+  call void @export(<4 x float> %c3)
   ret void
 }
-; tex(u, v).r, back to gamma when the float at flagOff is 1 (an sRGB texture)
-define internal float @starRed(<8 x i32> %T, <4 x i32> %S, float %u, float %v, <4 x i32> %cb, i32 %flagOff) alwaysinline {
+; tex(u, v).r
+define internal float @starRed(<8 x i32> %T, <4 x i32> %S, float %u, float %v) alwaysinline {
   %s = call <4 x float> @sample2d(<8 x i32> %T, <4 x i32> %S, float %u, float %v)
-  %flag = call float @cbf(<4 x i32> %cb, i32 %flagOff)
-  %g = call <4 x float> @gammaIf(<4 x float> %s, float %flag)
-  %r = extractelement <4 x float> %g, i32 0
+  %r = extractelement <4 x float> %s, i32 0
   ret float %r
 }
-; saturate(gamma(_Color[c]) * ia + wb)
+; saturate(_Color[c] * ia + wb)
 define internal float @starChannel(<4 x i32> %cb, i32 %off, float %ia, float %wb) alwaysinline {
   %c0 = call float @cbf(<4 x i32> %cb, i32 %off)
-  %c = call float @toGamma(float %c0)
-  %r0 = call float @llvm.fma.f32(float %c, float %ia, float %wb)
+  %r0 = call float @llvm.fma.f32(float %c0, float %ia, float %wb)
   %r = call float @saturate(float %r0)
   ret float %r
 }

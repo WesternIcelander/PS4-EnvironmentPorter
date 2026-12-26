@@ -25,12 +25,9 @@ const DEFAULTS = { _Color: [1, 1, 1, 1], _EmissionTexColor: [1, 1, 1, 1], _Input
   _ZTest: [4], _ZWrite: [1], _Cull: [2], _CustomZWrite: [1], _CullMode: [2], _Intensity: [1], _AlphaMultiplier: [1], _MaskStrength: [1], _Mask2Strength: [1], _QuestWhiteboostMultiplier: [1], _BloomMultiplier: [1], _FogScale: [1], _BlendSrcFactor: [1], _BlendSrcFactorA: [1], _StencilComp: [8] };
 const P = (type, ...names) => names.map(name => ({ name, type, default: type === 'Texture' ? 'white' : DEFAULTS[name] }));
 const P3D = (...names) => P('Texture', ...names).map(p => ({ ...p, dim: 3 }));
-// srgb: how a shader reads the texture (lib/rules.js Material): true (an sRGB texture, taken back to gamma), false (raw:
-// a linear one), 'flag' (either: the converter sets the float <name>_SRGB from the texture). Unset: not checked.
 // Bloom fog properties (the shaders' fog; its attenuation and offset are globals, not properties).
 const FOG = ['_FogStartOffset', '_FogScale', '_EmissionFogSuppression'];
-const SRGB = (srgb, props) => props.map(p => ({ ...p, srgb }));
-const GRADIENT_TEX = [...SRGB('flag', P('Texture', '_EmissionGradientTex')), ...P('Float', '_EmissionGradientTex_SRGB')];
+const GRADIENT_TEX = P('Texture', '_EmissionGradientTex');
 
 const SHADERS = {
   'EnvironmentPorter/SimpleLit Gradient': {
@@ -44,7 +41,7 @@ const SHADERS = {
       ...P('Float', '_TimeOffset', '_AmbientMultiplier', '_AmbientMinimalValue', '_EmissionBrightness', '_EmissionTexBloomIntensity',
         '_EmissionGradientPanningSpeed', '_EmissionGradientAffectsAlpha', '_EmissionGradientIntensity', '_EmissionGradientPosition',
         '_DistortionStrength', '_FogHeightScale', '_FogHeightOffset', ...FOG),
-      ...GRADIENT_TEX, ...SRGB(false, P('Texture', '_EmissionTex', '_DistortionTex')),
+      ...GRADIENT_TEX, ...P('Texture', '_EmissionTex', '_DistortionTex'),
       ...P('Float', ...Object.values(SIMPLE_LIT_STATE)),
     ],
   },
@@ -58,11 +55,11 @@ const SHADERS = {
       ...P('Color', '_Color', '_EmissionTexColor', '_NominalDiffuseLevel', '_SDFNoiseOffset', '_SDFNoisePanning'),
       ...P('Vector', '_VertexDisplacement3DTexOffset', '_VertexDisplacement3DTexPanning', '_DisplacementAxisMultiplier'),
       ...P('Float', '_VertexDisplacement3DTexScale', '_DisplacementStrength', '_VertexDisplacementMaskMultiplier', '_VertexDisplacementMaskOffset'),
-      ...SRGB(true, P3D('_VertexDisplacement3DTexture')),
+      ...P3D('_VertexDisplacement3DTexture'),
       ...P('Float', '_TimeOffset', '_SDFPointIntensity', '_SDFNegativeIntensity', '_AmbientMultiplier', '_AmbientMinimalValue', '_EmissionBrightness',
         '_EmissionTexBloomIntensity', '_EmissionGradientPanningSpeed', '_EmissionGradientAffectsAlpha', '_EmissionGradientIntensity',
         '_EmissionGradientPosition', '_SDFNoiseIntensity', '_SDFNoiseScale', '_FogHeightScale', '_FogHeightOffset', ...FOG),
-      ...GRADIENT_TEX, ...SRGB(true, P3D('_SDFNoiseTex')),
+      ...GRADIENT_TEX, ...P3D('_SDFNoiseTex'),
       ...P('Float', ...Object.values(SIMPLE_LIT_STATE)),
     ],
   },
@@ -84,7 +81,7 @@ const SHADERS = {
   const masks = [
     ...P('Vector', '_EmissionMaskSpeed', '_SecondaryEmissionMaskSpeed', '_VertexDisplacementMaskSpeed', '_InputUvMultiplier', '_DisplacementAxisMultiplier'),
     ...P('Float', '_EmissionMaskIntensity', '_SecondaryEmissionMaskIntensity', '_VertexDisplacementMaskMultiplier', '_VertexDisplacementMaskOffset', '_DisplacementStrength'),
-    ...SRGB(true, P('Texture', '_EmissionMask', '_SecondaryEmissionMask', '_VertexDisplacementMask')),
+    ...P('Texture', '_EmissionMask', '_SecondaryEmissionMask', '_VertexDisplacementMask'),
   ];
   const props = g.properties.filter(p => !DISP3D.test(p.name));
   SHADERS['EnvironmentPorter/SimpleLit SDF Gradient Masked'] = { ...g, vertex: 'ribbondisp', fragment: 'sdfmask',
@@ -114,7 +111,7 @@ SHADERS['EnvironmentPorter/SimpleLit Masked Distortion'] = {
     ...P('Vector', '_DistortionAxes', '_DistortionPanning', '_EmissionTexSpeed', '_InputUvMultiplier', '_EmissionMaskSpeed', '_TimeHelperOffset'),
     ...P('Float', '_TimeOffset', '_AmbientMultiplier', '_AmbientMinimalValue', '_EmissionBrightness', '_EmissionTexBloomIntensity',
       '_EmissionMaskIntensity', '_DistortionStrength'),
-    ...SRGB(true, P('Texture', '_EmissionTex', '_EmissionMask')), ...SRGB(false, P('Texture', '_DistortionTex')),
+    ...P('Texture', '_EmissionTex', '_EmissionMask'), ...P('Texture', '_DistortionTex'),
     ...P('Float', ...Object.values(SIMPLE_LIT_STATE)),
   ],
 };
@@ -130,8 +127,8 @@ SHADERS['EnvironmentPorter/CustomParticles Masked Distortion'] = {
     ...P('Color', '_Color'),
     ...P('Vector', '_UvPanning', '_MaskPanning', '_Mask2Panning', '_DistortionPanning', '_DistortionAxes', '_TimeHelperOffset'),
     ...P('Float', '_TimeOffset', '_MaskStrength', '_Mask2Strength', '_DistortionStrength', '_Intensity', '_FogHeightScale', '_FogHeightOffset',
-      '_QuestWhiteboostMultiplier', '_AlphaMultiplier', '_FogStartOffset', '_FogScale', '_MainTex_SRGB', '_MaskTex_SRGB', '_Mask2Tex_SRGB'),
-    ...SRGB('flag', P('Texture', '_MainTex', '_MaskTex', '_Mask2Tex')), ...SRGB(false, P('Texture', '_DistortionTex')),
+      '_QuestWhiteboostMultiplier', '_AlphaMultiplier', '_FogStartOffset', '_FogScale'),
+    ...P('Texture', '_MainTex', '_MaskTex', '_Mask2Tex'), ...P('Texture', '_DistortionTex'),
     ...P('Float', ...new Set(Object.values(CUSTOM_PARTICLES_STATE))),
   ],
 };
@@ -149,8 +146,8 @@ SHADERS['EnvironmentPorter/CustomParticles Stars'] = {
     ...P('Color', '_Color'),
     ...P('Vector', '_UvPanning', '_MaskPanning', '_Mask2Panning', '_TimeHelperOffset'),
     ...P('Float', '_TimeOffset', '_MaskStrength', '_Mask2Strength', '_Intensity', '_AlphaMultiplier', '_QuestWhiteboostMultiplier',
-      '_BloomMultiplier', '_MaskTex_SRGB', '_Mask2Tex_SRGB'),
-    ...P('Texture', '_MainTex'), ...SRGB('flag', P('Texture', '_MaskTex', '_Mask2Tex')),
+      '_BloomMultiplier'),
+    ...P('Texture', '_MainTex'), ...P('Texture', '_MaskTex', '_Mask2Tex'),
     ...P('Float', ...new Set(Object.values(CUSTOM_PARTICLES_STATE))),
   ],
 };

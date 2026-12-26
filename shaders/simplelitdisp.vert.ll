@@ -5,8 +5,7 @@
 ;   m = _VertexDisplacement3DTexture(uvw, lod _VertexDisplacement3DTexScale).xyz * _VertexDisplacementMaskMultiplier + _VertexDisplacementMaskOffset
 ;   position += m * colour.b * _DisplacementStrength * _DisplacementAxisMultiplier.xyz * normal
 ; The spheres' mesh has no vertex colours (PC then reads white), so colour.b is 1 here and the program takes no colour.
-; then as simplelit.vert: param0 = (texcoord0, 0, 0), param1 = world position. The texture is sRGB (linearized by the
-; game when sampled), so the sample goes back to gamma as on PC.
+; then as simplelit.vert: param0 = (texcoord0, 0, 0), param1 = world position.
 ; User data: s[0:1] fetch shader, s[2:3] vertex buffers, s[4:11] the texture, s[12:13] table: its sampler 0,
 ; UnityPerDraw 16, UnityPerFrame 32, UnityPerCamera 48, __GLOBAL_CB__ 64. param2: the bloom fog screen position. Inputs: position v[4:6], normal v[8:10], uv v[12:13].
 ; ps4: {"stage":"vertex","inputs":[{"channel":0,"vgpr":4,"size":3},{"channel":1,"vgpr":8,"size":3},{"channel":4,"vgpr":12,"size":2}],"textures":[{"name":"_VertexDisplacement3DTexture","dim":3}],"cbs":["UnityPerDraw","UnityPerFrame","UnityPerCamera",{"name":"__GLOBAL_CB__","size":80,"members":[{"name":"_VertexDisplacement3DTexOffset","cols":3,"offset":0},{"name":"_VertexDisplacement3DTexScale","cols":1,"offset":12},{"name":"_VertexDisplacement3DTexPanning","cols":3,"offset":16},{"name":"_TimeOffset","cols":1,"offset":28},{"name":"_DisplacementAxisMultiplier","cols":3,"offset":32},{"name":"_DisplacementStrength","cols":1,"offset":44},{"name":"_VertexDisplacementMaskMultiplier","cols":1,"offset":48},{"name":"_VertexDisplacementMaskOffset","cols":1,"offset":52},{"name":"_CustomFogTextureToScreenRatio","cols":2,"offset":56},{"name":"_StereoCameraEyeOffset","cols":1,"offset":64}]}],"exports":3}
@@ -63,11 +62,10 @@ define internal float @dispCoord(<4 x i32> %cb, i32 %c, float %t01, float %sc, f
   %r = call float @llvm.fma.f32(float %sc, float %w, float %a)
   ret float %r
 }
-; p[c] + (gamma(s[c]) * mm + mo) * _DisplacementStrength * _DisplacementAxisMultiplier[c] * n[c]
+; p[c] + (s[c] * mm + mo) * _DisplacementStrength * _DisplacementAxisMultiplier[c] * n[c]
 define internal float @dispAxis(<4 x i32> %cb, <4 x float> %s, i32 %c, float %mm, float %mo, float %str, float %n, float %p) alwaysinline {
   %s0 = extractelement <4 x float> %s, i32 %c
-  %sg = call float @toGamma(float %s0)
-  %m = call float @llvm.fma.f32(float %sg, float %mm, float %mo)
+  %m = call float @llvm.fma.f32(float %s0, float %mm, float %mo)
   %ao = mul i32 %c, 4
   %ao2 = add i32 %ao, 32
   %ax = call float @cbf(<4 x i32> %cb, i32 %ao2)

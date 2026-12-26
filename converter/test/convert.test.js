@@ -159,9 +159,6 @@ test('Coldplay: the dome, the spheres and the ribbons get our shaders and keep t
   // 37 before step 16: the setters of the dome (1), the spheres (32) and the ribbons (4) all keep _EmissionGradientPosition.
   assert.strictEqual(r.report.rules['property _EmissionGradientPosition -> _GradientPosition'], undefined);
   assert.strictEqual(r.report.rules['property _EmissionTexColor -> _Color'], undefined);
-  // Every texture a replacement reads has the colour space it assumes; the gradients' (LutFire2D linear, LutRBW sRGB) go
-  // to the shader as _EmissionGradientTex_SRGB.
-  assert.strictEqual(r.report.colorSpaceMismatch, undefined);
 });
 
 test('Coldplay: SDF points, their scale effects and the granularity multipliers PS4 lacks become effect entries', { skip: !havePc && 'no PC install (BS_PC)' }, () => {

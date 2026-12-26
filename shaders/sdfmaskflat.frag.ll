@@ -3,7 +3,7 @@
 ; _EMISSION_ALPHA_SOURCE_COPY_EMISSION _EMISSIONTEXTURE_SIMPLE HEIGHT_FOG _CUSTOM_TIME_FREEZE). Written from that variant's
 ; compiled code: (x, y) = @emissionMasks(...) (common.ll);
 ;   rgb = _Color.rgb * ambient + x * _EmissionTexColor.rgb * _EmissionTexColor.a
-;   alpha = 3.5 * y^2 * _EmissionTexColor.a * _EmissionTexBloomIntensity (* 0.3); then the height fog.
+;   alpha = 3.5 * y^2 * _EmissionTexColor.a * _EmissionTexBloomIntensity; then the height fog.
 ; User data: _SDFNoiseTex s[0:7], its sampler s[8:11], table pointer s[12:13]: _EmissionMask 0, _SecondaryEmissionMask 32,
 ; their samplers 64, 80, __GLOBAL_CB__ 96. Inputs: param0 uv, param1 world position.
 ; ps4: {"stage":"pixel","textures":[{"name":"_SDFNoiseTex","dim":3},"_EmissionMask","_SecondaryEmissionMask","_BloomPrePassTexture"],"inputs":3,"cbs":["UnityPerCamera",{"name":"__GLOBAL_CB__","size":304,"members":[{"name":"_Color","cols":4,"offset":0},{"name":"_EmissionTexColor","cols":4,"offset":16},{"name":"_EmissionGradientTex_ST","cols":4,"offset":32},{"name":"_NominalDiffuseLevel","cols":3,"offset":48},{"name":"_TimeOffset","cols":1,"offset":60},{"name":"_SDFNoiseOffset","cols":3,"offset":64},{"name":"_SDFPointIntensity","cols":1,"offset":76},{"name":"_SDFNoisePanning","cols":3,"offset":80},{"name":"_SDFNegativeIntensity","cols":1,"offset":92},{"name":"_AmbientMultiplier","cols":1,"offset":96},{"name":"_AmbientMinimalValue","cols":1,"offset":100},{"name":"_EmissionBrightness","cols":1,"offset":104},{"name":"_EmissionTexBloomIntensity","cols":1,"offset":108},{"name":"_EmissionGradientPanningSpeed","cols":1,"offset":112},{"name":"_EmissionGradientAffectsAlpha","cols":1,"offset":116},{"name":"_EmissionGradientIntensity","cols":1,"offset":120},{"name":"_EmissionGradientPosition","cols":1,"offset":124},{"name":"_SDFNoiseIntensity","cols":1,"offset":128},{"name":"_SDFNoiseScale","cols":1,"offset":132},{"name":"_FogHeightScale","cols":1,"offset":136},{"name":"_FogHeightOffset","cols":1,"offset":140},{"name":"_CustomFogHeightFogStartY","cols":1,"offset":144},{"name":"_CustomFogHeightFogHeight","cols":1,"offset":148},{"name":"_SDFPointArray","cols":4,"array":3,"offset":160},{"name":"_EmissionMask_ST","cols":4,"offset":208},{"name":"_SecondaryEmissionMask_ST","cols":4,"offset":224},{"name":"_EmissionMaskSpeed","cols":2,"offset":240},{"name":"_SecondaryEmissionMaskSpeed","cols":2,"offset":248},{"name":"_EmissionMaskIntensity","cols":1,"offset":256},{"name":"_SecondaryEmissionMaskIntensity","cols":1,"offset":260},{"name":"_InputUvMultiplier","cols":2,"offset":264},{"name":"_FogStartOffset","cols":1,"offset":272},{"name":"_FogScale","cols":1,"offset":276},{"name":"_EmissionFogSuppression","cols":1,"offset":280},{"name":"_CustomFogAttenuation","cols":1,"offset":284},{"name":"_CustomFogOffset","cols":1,"offset":288}]}]}
@@ -40,25 +40,22 @@ define amdgpu_ps void @main(<8 x i32> inreg %noT, <4 x i32> inreg %noS, ptr addr
   %e2 = fmul float %ey, %eya
   %a1 = fmul float %e2, f(3.5)
   %alpha0 = fmul float %a1, %bl
-  %alpha = fmul float %alpha0, f(0.3)
   %c0 = insertelement <4 x float> undef, float %cR, i32 0
   %c1 = insertelement <4 x float> %c0, float %cG, i32 1
   %c2 = insertelement <4 x float> %c1, float %cB, i32 2
-  %c3 = insertelement <4 x float> %c2, float %alpha, i32 3
+  %c3 = insertelement <4 x float> %c2, float %alpha0, i32 3
   %sfog = fadd float %ea, 0.0
   %ft = call float @fogAmount(<4 x i32> %cb, <4 x i32> %cam, i32 272, i32 136, float %sfog, float %wx, float %wy, float %wz)
   %fu = interp %ij, %prim, 2, 0
   %fv = interp %ij, %prim, 2, 1
   %fw = interp %ij, %prim, 2, 3
   %fogged = call <4 x float> @bloomFog(<4 x float> %c3, float %ft, <8 x i32> %bT, <4 x i32> %bS, float %fu, float %fv, float %fw)
-  %out = call <4 x float> @toLinear(<4 x float> %fogged)
-  call void @export(<4 x float> %out)
+  call void @export(<4 x float> %fogged)
   ret void
 }
-; e * _EmissionTexColor.a * gamma(_EmissionTexColor[ch])
+; e * _EmissionTexColor.a * _EmissionTexColor[ch]
 define internal float @flatChannel(<4 x i32> %cb, i32 %off, float %ea) alwaysinline {
   %c0 = call float @cbf(<4 x i32> %cb, i32 %off)
-  %c = call float @toGamma(float %c0)
-  %r = fmul float %ea, %c
+  %r = fmul float %ea, %c0
   ret float %r
 }

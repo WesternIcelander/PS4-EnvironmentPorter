@@ -72,12 +72,13 @@ Not yet: stereo instancing variants for the headset (only FPFC tested), keywords
   else draws the object white with full bloom. `reflection()` pads.
 - **Pixel input semantics are 16-bit, two to a dword** (two interpolants: `0x0010000f`), like the vertex exports. One
   dword per input only happened to work for a single input.
-- **Linear colour space.** The game renders in linear space, PC Beat Saber in gamma space (fog colour 0.1 shows as 92/255
-  on the PS4, about 25/255 on PC). A port computes in gamma space like the PC code: colour properties, which Unity
-  linearizes, go back with `@toGamma`, and the result goes to linear with `@toLinear` (`shaders/common.ll`). The textures
-  the ports read are flagged linear, so they arrive raw, as on PC.
-- **Bloom.** Alpha is the bloom amount, and the game's main effect blooms it about three times as strongly as PC's. An
-  alpha of 1 across the dome washes it out white, so the gradient port scales alpha by 0.3 (matched on the console).
+- **Linear colour space, on both.** The game and PC 1.47.0 both render in linear space (PC: `QualitySettings.
+  activeColorSpace` is Linear). So a port computes exactly what PC's shader does: Unity linearizes colour properties on
+  both, the GPU decodes each sRGB texture by its own flag when sampling, and the result goes out linear. (A fog colour of
+  0.1 showing as about 25/255 on PC and 92/255 from our first program was PC linearizing the property, not gamma
+  rendering; the ports computed in gamma space until the fix below.)
+- **Bloom.** Alpha is the bloom amount, written as PC's shader computes it. (A 0.3 scale the gamma-space ports needed,
+  because their brighter values washed the dome out white, went with the fix below.)
 - **Values that read 0 may be the environment's own.** Coldplay drives the dome's `_EmissionBrightness` and
   `_EmissionGradientPosition` with `FloatArrayMaterialPropertyEffectTarget`s (a PS4 class, run by the game). Early in a
   song they are 0, so the dome is dark there on PC too. Material floats do reach the constant buffer (checked with a
@@ -92,7 +93,7 @@ Not yet: stereo instancing variants for the headset (only FPFC tested), keywords
   for every kind. `Texture3D` has no `m_IsPreProcessed` on the PS4: the player lays the PC data out itself. Coldplay's
   32×32×256 RGB24 noise loads that way and samples right (checked with a program that exports the sample).
 - `sdfgradient.frag.ll` (the spheres): the SDF points from the global `_SDFPointArray`, 3D noise in world space, the
-  same gradient as the dome. The noise texture is sRGB, so the sample goes back to gamma like the colours.
+  same gradient as the dome.
   PC's `SDFArrayManager`, which sets the points every frame, isn't on the PS4 yet, so only the noise lights them.
 - Their vertex displacement (`simplelitdisp.vert.ll`; effects drive `_DisplacementStrength` on all 32 spheres) samples
   the 3D texture in the vertex stage. Vertex user data with a texture, as the game's (`Custom/NoteLW`): texture s[4:11],
@@ -147,10 +148,7 @@ Every SimpleLit and CustomParticles material of Coldplay now has a shader of our
   `SECONDARY_UVS_MASK` variant: the nearest one dropped the masks and drew every star as its full sprite. A light event
   (ID 350) drives `_Color`, so in bright sections (Paradise's intro) they show as sparkles, as on PC. The mesh has no
   vertex colours (read as white), so `VERTEX_COLOR` is left out.
-- **Colour spaces:** our shaders compute in gamma space as PC does; the game decodes sRGB textures when sampling. Each
-  texture slot declares how it is read (`srgb`: true, false or `'flag'`); for `'flag'` the converter writes
-  `<slot>_SRGB` from the texture (the gradients: LutFire2D is linear, LutRBW sRGB, which made the RBW variants too
-  dark and saturated), and for the others it reports a mismatch (`colorSpaceMismatch`; none in Coldplay).
+- **Colour spaces:** see "Linear colour space" above: the shaders compute in linear space, as PC's.
 - **Bloom fog:** with `ENABLE_BLOOM_FOG` (which the game sets; half the PS4's own SimpleLit variants have it) PC fades
   each object toward `_BloomPrePassTexture` at its screen position by distance and height (`@fogAmount`,
   `@bloomFog` in `common.ll`); the runway's alpha fades instead. Without it, the dome's underside and the lower ribbons
@@ -159,6 +157,26 @@ Every SimpleLit and CustomParticles material of Coldplay now has a shader of our
   `_BaseColorBoost` are globals: in the programs' reflection but not properties (a material value would hide them).
 - Console (Paradise, 0:39 and 1:48 against PC): the blue and golden haze, the dome, spheres and ribbons match closely.
   Left: the runway is a harder white than PC's soft gradient. Stars (Paradise, 0:09 and 0:44 against PC): match.
+
+## Linear colour space fix (2026-12-26)
+
+Siggi found the ribbons much darker than on PC (videos of both). PC's ribbons have a bright cyan line along each edge;
+ours were a dull teal without it.
+
+- **Ruled out, on the console with debug programs (see Debugging above):** the textures are bound, the UVs and the mask
+  constants (`_ST`, `_InputUvMultiplier`) arrive, the masks vary across the ribbon as they should. The values the
+  effects drive (`_EmissionTexColor`, `_SDFNoiseIntensity`, `_SDFNoiseScale`, `_EmissionGradientPosition`) match
+  what PC has at the same song time (read on PC with a scratch copy of the PC project's reference driver that dumps the
+  renderers' property blocks). PC also sets `_EmissionColor` on them, which its variant doesn't read. Bloom alpha alone
+  changed nothing visible.
+- **Cause:** PC renders in linear space, and the ports computed in gamma space (they took colours and sRGB samples back
+  to gamma and converted the result to linear). Every product and saturate then comes out darker, e.g. PC shows an
+  emission of 0.5 × gradient at about 0.73 × gradient^0.45, the port at 0.5 × gradient.
+- **Fix:** the conversions (`@toGamma`, `@gammaIf`, `@toLinear`) are gone, and with them the converter's `<slot>_SRGB`
+  floats and colour space checks. The 0.3 bloom scale is gone too (alpha 1 no longer washes anything out).
+- Console (Paradise at 0:49, 1:00 and 2:49 against PC): the spheres are PC's pink and coral (they were yellow-green),
+  the dome glows magenta, green and yellow as on PC, and the ribbons show their bright edges around a see-through middle.
+  The edges are less brilliant than PC's (the first-person view sits closer than PC's reference camera, too).
 
 ## Stereo instancing (VR)
 

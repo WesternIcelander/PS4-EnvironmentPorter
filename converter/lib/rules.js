@@ -5,19 +5,7 @@
 const crypto = require('crypto');
 const { gradientToParticles, redAsAlphaCopies, CUSTOM_PARTICLES } = require('./remap');
 const { pickMasked } = require('./variants');
-const { ownShaderFor, SHADERS } = require('./ownshaders');
-const { readObject } = require('./unityfs');
-
-// m_ColorSpace (1 sRGB, 0 linear) of the PC texture a material's slot names, or null (no texture, or not found).
-function pcColorSpace({ pc, cab, pcSf, converter }, slot) {
-  const t = pc.m_SavedProperties.m_TexEnvs.find(p => p.first === slot)?.second.m_Texture;
-  if (!t || t.m_PathID === 0n || !converter) return null;
-  const target = t.m_FileID === 0 ? cab : pcSf.externals[t.m_FileID - 1]?.cab;
-  if (!target || !converter.pc.cabIndex.has(target)) return null;
-  const sf = converter.pc.file(target).sf; const o = sf.objects.find(x => x.pathID === t.m_PathID);
-  if (!o || (o.classID !== 28 && o.classID !== 117)) return null;
-  return readObject(o, sf.le, sf.refTypes).value.m_ColorSpace;
-}
+const { ownShaderFor } = require('./ownshaders');
 
 // Unity's default fallback format (RGBA32); every texture and cubemap of the PS4's environments has it.
 function textureFallback({ value }) { value.m_ForcedFallbackFormat = 4; value.m_DownscaleFallback = false; }
@@ -59,20 +47,7 @@ module.exports = {
     if (own) {
       value.m_Shader = ownShader(own); value.m_ValidKeywords = []; value.m_InvalidKeywords = [];
       if (converter) (converter.report.ownShaders ||= {})[value.m_Name] = own;
-      // Colour spaces: the PS4 renders in linear space and decodes sRGB textures when sampling; PC (gamma space) reads
-      // them raw, as our shaders compute. A slot declared srgb: 'flag' gets a float <slot>_SRGB (the shader takes an
-      // sRGB sample back to gamma when it is 1); one declared true or false is fixed in the shader: report a mismatch.
-      const ctx = arguments[0];
-      for (const p of SHADERS[own].properties.filter(p => p.type === 'Texture' && p.srgb !== undefined)) {
-        const cs = pcColorSpace(ctx, p.name); if (cs === null || cs === undefined) continue;
-        if (p.srgb === 'flag') {
-          const floats = value.m_SavedProperties.m_Floats; const name = p.name + '_SRGB';
-          const e = floats.find(x => x.first === name); if (e) e.second = cs ? 1 : 0; else floats.push({ first: name, second: cs ? 1 : 0 });
-        } else if (!!cs !== p.srgb && converter) {
-          const k = `${value.m_Name} ${p.name} is ${cs ? 'sRGB' : 'linear'}, ${own} reads it as ${p.srgb ? 'sRGB' : 'linear'}`;
-          (converter.report.colorSpaceMismatch ||= {})[k] = 1;
-        }
-      }
+      // Both games render in linear space and decode each sRGB texture by its own flag: our shaders compute as PC's.
       return;
     }
     const kw = new Set([...value.m_ValidKeywords, ...value.m_InvalidKeywords]);

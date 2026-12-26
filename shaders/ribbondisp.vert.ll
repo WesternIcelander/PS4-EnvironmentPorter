@@ -5,8 +5,7 @@
 ;   m = _VertexDisplacementMask(uv, lod 0).xyz * _VertexDisplacementMaskMultiplier + _VertexDisplacementMaskOffset
 ;   position += m * _DisplacementStrength * (colour.rgb * 2 - 1) * _DisplacementAxisMultiplier.xyz
 ; The ribbons' meshes have no texcoord1 (PC then reads 0): this program uses 0, so the whole ribbon moves as one.
-; then as simplelit.vert: param0 = (texcoord0, 0, 0), param1 = world position. The mask is sRGB (linearized by the game
-; when sampled), so the sample goes back to gamma as on PC.
+; then as simplelit.vert: param0 = (texcoord0, 0, 0), param1 = world position.
 ; User data: s[0:1] fetch shader, s[2:3] vertex buffers, s[4:11] the mask, s[12:13] table: its sampler 0,
 ; UnityPerDraw 16, UnityPerFrame 32, UnityPerCamera 48, __GLOBAL_CB__ 64. param2: the bloom fog screen position. Inputs: position v[4:6], colour v[8:10], uv v[12:13].
 ; ps4: {"stage":"vertex","inputs":[{"channel":0,"vgpr":4,"size":3},{"channel":3,"vgpr":8,"size":3},{"channel":4,"vgpr":12,"size":2}],"textures":["_VertexDisplacementMask"],"cbs":["UnityPerDraw","UnityPerFrame","UnityPerCamera",{"name":"__GLOBAL_CB__","size":64,"members":[{"name":"_VertexDisplacementMask_ST","cols":4,"offset":0},{"name":"_VertexDisplacementMaskSpeed","cols":2,"offset":16},{"name":"_VertexDisplacementMaskMultiplier","cols":1,"offset":24},{"name":"_VertexDisplacementMaskOffset","cols":1,"offset":28},{"name":"_DisplacementAxisMultiplier","cols":3,"offset":32},{"name":"_DisplacementStrength","cols":1,"offset":44},{"name":"_TimeOffset","cols":1,"offset":48},{"name":"_CustomFogTextureToScreenRatio","cols":2,"offset":56},{"name":"_StereoCameraEyeOffset","cols":1,"offset":52}]}],"exports":3}
@@ -56,11 +55,10 @@ define amdgpu_vs void @main(<2 x i32> inreg %fetch, <2 x i32> inreg %vb, <8 x i3
   call void @llvm.amdgcn.exp.f32(i32 34, i32 15, float %fp0, float %fp1, float 0.0, float %fp3, i1 false, i1 false)
   ret void
 }
-; p[c] + (gamma(s[c]) * mm + mo) * _DisplacementStrength * (2 colour[c] - 1) * _DisplacementAxisMultiplier[c]
+; p[c] + (s[c] * mm + mo) * _DisplacementStrength * (2 colour[c] - 1) * _DisplacementAxisMultiplier[c]
 define internal float @ribbonAxis(<4 x i32> %cb, <4 x float> %s, i32 %c, float %mm, float %mo, float %str, float %col, float %p) alwaysinline {
   %s0 = extractelement <4 x float> %s, i32 %c
-  %sg = call float @toGamma(float %s0)
-  %m = call float @llvm.fma.f32(float %sg, float %mm, float %mo)
+  %m = call float @llvm.fma.f32(float %s0, float %mm, float %mo)
   %ao = mul i32 %c, 4
   %ao2 = add i32 %ao, 32
   %ax = call float @cbf(<4 x i32> %cb, i32 %ao2)

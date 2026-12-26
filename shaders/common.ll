@@ -170,47 +170,13 @@ define internal <4 x float> @heightFog(<4 x float> %c, float %y, float %scale, f
   ret <4 x float> %r
 }
 
-; The game renders in linear colour space; PC Beat Saber in gamma space, which the PC shaders we port compute in. So a
-; port computes in gamma space: colour properties (which Unity linearizes here) go back with @toGamma, and the result
-; goes to linear with @toLinear (Unity's LinearToGammaSpace and GammaToLinearSpace). Textures the ports read are
-; flagged linear, so they already come raw, as on PC.
-define internal float @toGamma(float %c) alwaysinline {
-  %p0 = call float @llvm.maxnum.f32(float %c, float 0.0)
-  %p = call float @llvm.pow.f32(float %p0, float f(0.416666667))
-  %g = call float @llvm.fma.f32(float %p, float f(1.055), float f(-0.055))
-  %r = call float @llvm.maxnum.f32(float %g, float 0.0)
-  ret float %r
-}
-define internal <4 x float> @toLinear(<4 x float> %c) alwaysinline {
-  %a = call <4 x float> @llvm.fma.v4f32(<4 x float> %c, <4 x float> <float f(0.305306011), float f(0.305306011), float f(0.305306011), float 0.0>, <4 x float> <float f(0.682171111), float f(0.682171111), float f(0.682171111), float 0.0>)
-  %b = call <4 x float> @llvm.fma.v4f32(<4 x float> %c, <4 x float> %a, <4 x float> <float f(0.012522878), float f(0.012522878), float f(0.012522878), float 1.0>)
-  %r = fmul <4 x float> %c, %b
-  %al = extractelement <4 x float> %c, i32 3
-  %o = insertelement <4 x float> %r, float %al, i32 3
-  ret <4 x float> %o
-}
+; Colour space: the game and PC 1.47.0 both render in linear space, so a port computes exactly what PC's shader does.
+; Unity linearizes colour properties on both, the GPU decodes each sRGB texture when sampling (by the texture's own
+; flag, which the converter keeps), and the result goes out linear to the sRGB render target.
 declare float @llvm.pow.f32(float, float)
 
-; SimpleLit's gradient emission and ambient terms, per channel (gamma space).
+; SimpleLit's gradient emission and ambient terms, per channel.
 ; saturate(a * g[ch]) * intensity * colour[ch] * colour.a
-; A texture sample's rgb back to gamma when flag > 0.5 (an sRGB texture, which the game decodes when sampling; flag =
-; the converter's <texture>_SRGB float, lib/rules.js Material).
-define internal <4 x float> @gammaIf(<4 x float> %s, float %flag) alwaysinline {
-  %on = fcmp ogt float %flag, 0.5
-  %r0 = extractelement <4 x float> %s, i32 0
-  %g0 = extractelement <4 x float> %s, i32 1
-  %b0 = extractelement <4 x float> %s, i32 2
-  %r1 = call float @toGamma(float %r0)
-  %g1 = call float @toGamma(float %g0)
-  %b1 = call float @toGamma(float %b0)
-  %r = select i1 %on, float %r1, float %r0
-  %g = select i1 %on, float %g1, float %g0
-  %b = select i1 %on, float %b1, float %b0
-  %v0 = insertelement <4 x float> %s, float %r, i32 0
-  %v1 = insertelement <4 x float> %v0, float %g, i32 1
-  %v2 = insertelement <4 x float> %v1, float %b, i32 2
-  ret <4 x float> %v2
-}
 define internal float @emitChannel(<4 x float> %g, i32 %ch, float %a, float %gi, float %c, float %ca) alwaysinline {
   %x = extractelement <4 x float> %g, i32 %ch
   %m = fmul float %a, %x
@@ -223,12 +189,10 @@ define internal float @emitChannel(<4 x float> %g, i32 %ch, float %a, float %gi,
 ; _Color[ch] * max(_AmbientMultiplier * _NominalDiffuseLevel[ch], _AmbientMinimalValue) + emission
 define internal float @ambientChannel(<4 x i32> %cb, i32 %colOff, i32 %ndOff, float %am, float %amin, float %em) alwaysinline {
   %col0 = call float @cbf(<4 x i32> %cb, i32 %colOff)
-  %col = call float @toGamma(float %col0)
   %nd0 = call float @cbf(<4 x i32> %cb, i32 %ndOff)
-  %nd = call float @toGamma(float %nd0)
-  %l = fmul float %am, %nd
+  %l = fmul float %am, %nd0
   %amb = call float @llvm.maxnum.f32(float %l, float %amin)
-  %r = call float @llvm.fma.f32(float %col, float %amb, float %em)
+  %r = call float @llvm.fma.f32(float %col0, float %amb, float %em)
   ret float %r
 }
 
@@ -256,10 +220,9 @@ define internal float @sdfRaw(<4 x i32> %cb, <8 x i32> %noT, <4 x i32> %noS, flo
   %nw = call float @noiseCoord(<4 x i32> %cb, i32 8, float %t, float %sc, float %wz)
   %ns = call <4 x float> @sample3d(<8 x i32> %noT, <4 x i32> %noS, float %nu, float %nv, float %nw)
   %n0 = extractelement <4 x float> %ns, i32 0
-  %n = call float @toGamma(float %n0)
   %nint = call float @cbf(<4 x i32> %cb, i32 128)
   %pn = fmul float %pos, %neg
-  %s = call float @llvm.fma.f32(float %n, float %nint, float %pn)
+  %s = call float @llvm.fma.f32(float %n0, float %nint, float %pn)
   ret float %s
 }
 
@@ -303,10 +266,8 @@ define internal <2 x float> @maskSample(<4 x i32> %cb, i32 %st, i32 %sp, <8 x i3
   %s = call <4 x float> @sample2d(<8 x i32> %T, <4 x i32> %S, float %mu, float %mv)
   %s0 = extractelement <4 x float> %s, i32 0
   %s1 = extractelement <4 x float> %s, i32 1
-  %g0 = call float @toGamma(float %s0)
-  %g1 = call float @toGamma(float %s1)
-  %r0 = insertelement <2 x float> undef, float %g0, i32 0
-  %r = insertelement <2 x float> %r0, float %g1, i32 1
+  %r0 = insertelement <2 x float> undef, float %s0, i32 0
+  %r = insertelement <2 x float> %r0, float %s1, i32 1
   ret <2 x float> %r
 }
 define internal float @maskChannel(<2 x float> %a, <2 x float> %b, i32 %c, float %e, float %i1, float %i2, float %bri) alwaysinline {
@@ -434,13 +395,11 @@ define internal float @fogAmountAt(<4 x i32> %cb, <4 x i32> %cam, i32 %co, i32 %
   ret float %r
 }
 ; c lerped to (_BloomPrePassTexture(screen).rgb, 0) by t; screen = (fu, fv) / fw from the vertex program's fog param.
-; The texture holds linear colours (the game renders in linear space): back to gamma, as on PC.
 define internal <4 x float> @bloomFog(<4 x float> %c, float %t, <8 x i32> %bT, <4 x i32> %bS, float %fu, float %fv, float %fw) alwaysinline {
   %u = fdiv float %fu, %fw
   %v = fdiv float %fv, %fw
   %f = call <4 x float> @sample2d(<8 x i32> %bT, <4 x i32> %bS, float %u, float %v)
-  %f0 = call <4 x float> @gammaIf(<4 x float> %f, float 1.0)
-  %f1 = insertelement <4 x float> %f0, float 0.0, i32 3
+  %f1 = insertelement <4 x float> %f, float 0.0, i32 3
   %d = fsub <4 x float> %f1, %c
   %ts = insertelement <4 x float> undef, float %t, i32 0
   %tv = shufflevector <4 x float> %ts, <4 x float> undef, <4 x i32> zeroinitializer
