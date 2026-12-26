@@ -5,6 +5,7 @@
 //   call to it (s_swappc_b64 s[0:1], s[0:1]) in front of llc's code.
 // - *.frag.ll: LLVM IR pixel programs. Each is built twice, as <name>.frag16 (colour exported as 16-bit pairs) and
 //   <name>.frag32 (32-bit), by appending the matching @export(<4 x float>) definition.
+// f(<number>) writes a float constant (LLVM wants floats that aren't exact in hex).
 // IR programs get shaders/common.ll appended, and describe their interface on a "; ps4: {json}" line, stored with the
 // code (inputs, constant buffers, textures: what converter/lib/ps4shader.js binds).
 // node tools/shaders/build.js [--check]   (--check: exit 1 if the JSON is not up to date with the sources)
@@ -43,7 +44,8 @@ const sources = fs.readdirSync(dir).filter(f => /\.(s|ll)$/.test(f) && f !== 'co
 const common = fs.readFileSync(path.join(dir, 'common.ll'), 'utf8');
 const SWAPPC = Buffer.from('002180be', 'hex'); // s_swappc_b64 s[0:1], s[0:1]
 let tmp = 0;
-const macros = src => src.replace(/^(\s*)(%[\w.]+) = interp (%[\w.]+), (%[\w.]+), (\d+), (\d+)\s*$/gm, (m, sp, dst, ij, prim, attr, ch) => { const t = '%_m' + tmp++;
+const fhex = x => { const d = Buffer.alloc(8); d.writeDoubleBE(Math.fround(Number(x))); return '0x' + d.toString('hex').toUpperCase(); };
+const macros = src => src.replace(/\bf\(([-+0-9.eE]+)\)/g, (m, x) => fhex(x)).replace(/^(\s*)(%[\w.]+) = interp (%[\w.]+), (%[\w.]+), (\d+), (\d+)\s*$/gm, (m, sp, dst, ij, prim, attr, ch) => { const t = '%_m' + tmp++;
   return `${sp}${t}i = extractelement <2 x float> ${ij}, i32 0\n${sp}${t}j = extractelement <2 x float> ${ij}, i32 1\n` +
     `${sp}${t} = call float @llvm.amdgcn.interp.p1(float ${t}i, i32 ${ch}, i32 ${attr}, i32 ${prim})\n` +
     `${sp}${dst} = call float @llvm.amdgcn.interp.p2(float ${t}, float ${t}j, i32 ${ch}, i32 ${attr}, i32 ${prim})`; });
@@ -67,12 +69,12 @@ for (const f of sources) {
     progs[name] = { code: code.toString('base64'), sgprs, vgprs, iface: iface(src), source: hash(src + common) };
     console.log(name, code.length, 'bytes', sgprs, 'SGPRs', vgprs, 'VGPRs');
   } else if (f.endsWith('.vert.ll')) {
-    const r = compile(macros(src) + common); const name = outputsOf(f)[0]; const code = Buffer.concat([SWAPPC, r.code]);
+    const r = compile(macros(src) + macros(common)); const name = outputsOf(f)[0]; const code = Buffer.concat([SWAPPC, r.code]);
     progs[name] = { code: code.toString('base64'), sgprs: r.sgprs, vgprs: r.vgprs, iface: iface(src), source: hash(src + common) };
     console.log(name, code.length, 'bytes', r.sgprs, 'SGPRs', r.vgprs, 'VGPRs');
   } else if (f.endsWith('.frag.ll')) {
     for (const [k, def] of Object.entries(EXPORT)) {
-      const r = compile(macros(src) + common + def); const name = f.replace(/\.frag\.ll$/, '.' + k);
+      const r = compile(macros(src) + macros(common) + def); const name = f.replace(/\.frag\.ll$/, '.' + k);
       progs[name] = { code: r.code.toString('base64'), sgprs: r.sgprs, vgprs: r.vgprs, iface: iface(src), source: hash(src + common) };
       console.log(name, r.code.length, 'bytes', r.sgprs, 'SGPRs', r.vgprs, 'VGPRs');
     }

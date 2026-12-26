@@ -5,6 +5,7 @@
 const crypto = require('crypto');
 const { gradientToParticles, redAsAlphaCopies, CUSTOM_PARTICLES } = require('./remap');
 const { pickMasked } = require('./variants');
+const { ownShaderFor } = require('./ownshaders');
 
 // Unity's default fallback format (RGBA32); every texture and cubemap of the PS4's environments has it.
 function textureFallback({ value }) { value.m_ForcedFallbackFormat = 4; value.m_DownscaleFallback = false; }
@@ -39,7 +40,15 @@ module.exports = {
   // Gradient emission, which the PS4's SimpleLit lacks too, moves to another shader, and CustomParticles slots that
   // read red as alpha get a copy with alpha = red (lib/remap.js). A CustomParticles material with masks but no PS4
   // variant then gets one that keeps its masks (lib/variants.js; Coldplay's runway).
-  Material({ value, pc, pcSf, derive, converter }) {
+  // Materials a shader of our own draws (lib/ownshaders.js, PLAN.md step 16) get it and keep all their properties; the
+  // step 14 rules below are the fallback for the rest.
+  Material({ value, pc, pcSf, derive, converter, ownShader }) {
+    const own = ownShader && ownShaderFor(pc);
+    if (own) {
+      value.m_Shader = ownShader(own); value.m_ValidKeywords = []; value.m_InvalidKeywords = [];
+      if (converter) (converter.report.ownShaders ||= {})[value.m_Name] = own;
+      return;
+    }
     const kw = new Set([...value.m_ValidKeywords, ...value.m_InvalidKeywords]);
     const sdf = kw.delete('_EMISSION_TEXTURE_SOURCE_SDF');
     if (sdf) {

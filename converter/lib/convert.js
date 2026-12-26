@@ -12,6 +12,8 @@ const { readObject, treeKids, fileCab, BYTE_TYPES } = require('./unityfs');
 const { writeObject } = require('./writer');
 const { convertTexture } = require('./textures');
 const { propertyRenames } = require('./remap');
+const { buildShader } = require('./ps4shader');
+const { SHADERS } = require('./ownshaders');
 const crypto = require('crypto');
 
 // Path id for an object the converter adds: from its name, so it is the same on every run (as in rules.js).
@@ -392,6 +394,17 @@ class Converter {
       return p;
     };
     const borrowed = new Map(); // 'cab:pathID' -> path id of the copy in this file
+    // Our own shaders (lib/ownshaders.js), one object per shader in each file that uses it.
+    const ownShaders = new Map();
+    const ownShader = name => {
+      if (!ownShaders.has(name)) {
+        const entry = L.classes['48']; const pathID = newPathID(cab + '/shader/' + name);
+        const data = buildShader({ name, ...SHADERS[name] }, layoutTree(entry), defaultValue);
+        ownShaders.set(name, { pathID, typeIndex: typeFor(48, 'Shader', entry), data });
+        count(this.report.addedObjects, 'Shader ' + name);
+      }
+      return { m_FileID: 0, m_PathID: ownShaders.get(name).pathID };
+    };
 
     const added = [];
     for (const o of pcSf.objects) {
@@ -430,7 +443,7 @@ class Converter {
           return id === null ? null : { m_FileID: 0, m_PathID: id };
         };
         rule({ pc: pcValue, value, pathID: o.pathID, cab, pcSf, out, converter: this, layouts: L, derive,
-          addObject: (scriptName, v, pathID) => added.push({ scriptName, v, pathID, owner: o.pathID }), externalIndex });
+          addObject: (scriptName, v, pathID) => added.push({ scriptName, v, pathID, owner: o.pathID }), externalIndex, ownShader });
       }
       const rename = this.renames && this.renames.get(cab + ':' + o.pathID);
       if (rename) { value[rename.field] = rename.to; count(this.report.rules, 'property ' + pcValue[rename.field] + ' -> ' + rename.to); }
@@ -446,6 +459,7 @@ class Converter {
       out.objects.push({ pathID: a.pathID, typeIndex: typeFor(114, a.scriptName, entry), data: writeObject(a.v, layoutTree(entry), true) });
     }
     out.objects.push(...[...borrowed.values()].map(b => b.object).filter(Boolean));
+    out.objects.push(...ownShaders.values());
     delete out._typeFor;
     out._added = added.map(a => ({ scriptName: a.scriptName, pathID: a.pathID, owner: a.owner }));
     return out;

@@ -64,3 +64,23 @@ Names are self-relative offsets.
   was right. Alpha is bloom in this game: alpha 1 over a large area washes it out white.
 
 Not yet: stereo instancing variants for the headset (only FPFC tested), keywords, the replacement shaders themselves.
+
+## Pitfalls found with the first real replacement (Coldplay's dome, 2026-12-26)
+
+- **Records must be 4-byte aligned.** Every one of the game's 87,870 program records is; the reflection's string table is
+  zero-padded. An odd-length record (the strings happened to make one) makes the game drop the shader, and something
+  else draws the object white with full bloom. `reflection()` pads.
+- **Pixel input semantics are 16-bit, two to a dword** (two interpolants: `0x0010000f`), like the vertex exports. One
+  dword per input only happened to work for a single input.
+- **Linear colour space.** The game renders in linear space, PC Beat Saber in gamma space (fog colour 0.1 shows as 92/255
+  on the PS4, about 25/255 on PC). A port computes in gamma space like the PC code: colour properties, which Unity
+  linearizes, go back with `@toGamma`, and the result goes to linear with `@toLinear` (`shaders/common.ll`). The textures
+  the ports read are flagged linear, so they arrive raw, as on PC.
+- **Bloom.** Alpha is the bloom amount, and the game's main effect blooms it about three times as strongly as PC's. An
+  alpha of 1 across the dome washes it out white, so the gradient port scales alpha by 0.3 (matched on the console).
+- **Values that read 0 may be the environment's own.** Coldplay drives the dome's `_EmissionBrightness` and
+  `_EmissionGradientPosition` with `FloatArrayMaterialPropertyEffectTarget`s (a PS4 class, run by the game). Early in a
+  song they are 0, so the dome is dark there on PC too. Material floats do reach the constant buffer (checked with a
+  made-up property).
+- Debugging: copy a fragment program, export the value to look at as the colour (alpha 0), and point the material at
+  a shader built from it. Bisect the program interface the same way (one change per run).

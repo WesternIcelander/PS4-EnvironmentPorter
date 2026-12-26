@@ -63,6 +63,7 @@ function gradientToParticles(value, { sdf = false } = {}) {
   return true;
 }
 
+const { ownShaderFor } = require('./ownshaders');
 module.exports = { gradientToParticles, isGradientSimpleLit, PROPERTY_RENAMES, CUSTOM_PARTICLES, SIMPLE_LIT };
 
 // Components that set material properties through a MaterialPropertyBlockController (or on a renderer) whose renderers
@@ -71,7 +72,8 @@ module.exports = { gradientToParticles, isGradientSimpleLit, PROPERTY_RENAMES, C
 function propertyRenames(pcFiles, read) {
   const moved = new Set();
   for (const { cab, sf } of pcFiles) for (const o of sf.objects) if (o.classID === 21) {
-    const v = read(sf, o); if (isGradientSimpleLit({ ...v, m_ValidKeywords: [...v.m_ValidKeywords, ...v.m_InvalidKeywords] })) moved.add(cab + ':' + o.pathID);
+    const v = read(sf, o); if (ownShaderFor(v)) continue; // keeps its properties (lib/ownshaders.js)
+    if (isGradientSimpleLit({ ...v, m_ValidKeywords: [...v.m_ValidKeywords, ...v.m_InvalidKeywords] })) moved.add(cab + ':' + o.pathID);
   }
   const renames = new Map(); if (!moved.size) return renames;
   for (const { cab, sf } of pcFiles) {

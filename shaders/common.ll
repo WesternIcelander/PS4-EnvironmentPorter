@@ -63,3 +63,71 @@ declare <4 x float> @llvm.amdgcn.image.sample.2d.v4f32.f32(i32, float, float, <8
 declare float @llvm.amdgcn.fract.f32(float)
 declare float @llvm.minnum.f32(float, float)
 declare float @llvm.maxnum.f32(float, float)
+
+; Descriptors in the extended user data table (s[12:13]) at a byte offset.
+define internal <8 x i32> @tableTex(ptr addrspace(4) %t, i32 %off) alwaysinline {
+  %p = getelementptr i8, ptr addrspace(4) %t, i32 %off
+  %r = load <8 x i32>, ptr addrspace(4) %p, align 16, !invariant.load !0
+  ret <8 x i32> %r
+}
+define internal <4 x i32> @table4(ptr addrspace(4) %t, i32 %off) alwaysinline {
+  %p = getelementptr i8, ptr addrspace(4) %t, i32 %off
+  %r = load <4 x i32>, ptr addrspace(4) %p, align 16, !invariant.load !0
+  ret <4 x i32> %r
+}
+!0 = !{}
+; one float / a float4 of a constant buffer at a byte offset
+define internal float @cbf(<4 x i32> %cb, i32 %off) alwaysinline {
+  %r = call float @llvm.amdgcn.s.buffer.load.f32(<4 x i32> %cb, i32 %off, i32 0)
+  ret float %r
+}
+declare float @llvm.amdgcn.s.buffer.load.f32(<4 x i32>, i32, i32)
+define internal float @saturate(float %x) alwaysinline {
+  %a = call float @llvm.maxnum.f32(float %x, float 0.0)
+  %b = call float @llvm.minnum.f32(float %a, float 1.0)
+  ret float %b
+}
+define internal float @frac(float %x) alwaysinline {
+  %f = call float @llvm.floor.f32(float %x)
+  %r = fsub float %x, %f
+  ret float %r
+}
+declare float @llvm.floor.f32(float)
+; Beat Saber's height fog: lerp(c, (0.1, 0.1, 0.1, 0), 1 - smoothstep(0, 1, (y * scale + offset - (startY + height)) / height))
+define internal <4 x float> @heightFog(<4 x float> %c, float %y, float %scale, float %offset, float %startY, float %height) alwaysinline {
+  %h = call float @llvm.fma.f32(float %y, float %scale, float %offset)
+  %s = fadd float %height, %startY
+  %d = fsub float %h, %s
+  %q = fdiv float %d, %height
+  %x = call float @saturate(float %q)
+  %x2 = fmul float %x, %x
+  %m = call float @llvm.fma.f32(float %x, float -2.0, float 3.0)
+  %nm = fneg float %x2
+  %f = call float @llvm.fma.f32(float %nm, float %m, float 1.0)
+  %fi = insertelement <4 x float> undef, float %f, i32 0
+  %fv = shufflevector <4 x float> %fi, <4 x float> undef, <4 x i32> zeroinitializer
+  %g = fsub <4 x float> <float f(0.1), float f(0.1), float f(0.1), float 0.0>, %c
+  %r = call <4 x float> @llvm.fma.v4f32(<4 x float> %fv, <4 x float> %g, <4 x float> %c)
+  ret <4 x float> %r
+}
+
+; The game renders in linear colour space; PC Beat Saber in gamma space, which the PC shaders we port compute in. So a
+; port computes in gamma space: colour properties (which Unity linearizes here) go back with @toGamma, and the result
+; goes to linear with @toLinear (Unity's LinearToGammaSpace and GammaToLinearSpace). Textures the ports read are
+; flagged linear, so they already come raw, as on PC.
+define internal float @toGamma(float %c) alwaysinline {
+  %p0 = call float @llvm.maxnum.f32(float %c, float 0.0)
+  %p = call float @llvm.pow.f32(float %p0, float f(0.416666667))
+  %g = call float @llvm.fma.f32(float %p, float f(1.055), float f(-0.055))
+  %r = call float @llvm.maxnum.f32(float %g, float 0.0)
+  ret float %r
+}
+define internal <4 x float> @toLinear(<4 x float> %c) alwaysinline {
+  %a = call <4 x float> @llvm.fma.v4f32(<4 x float> %c, <4 x float> <float f(0.305306011), float f(0.305306011), float f(0.305306011), float 0.0>, <4 x float> <float f(0.682171111), float f(0.682171111), float f(0.682171111), float 0.0>)
+  %b = call <4 x float> @llvm.fma.v4f32(<4 x float> %c, <4 x float> %a, <4 x float> <float f(0.012522878), float f(0.012522878), float f(0.012522878), float 1.0>)
+  %r = fmul <4 x float> %c, %b
+  %al = extractelement <4 x float> %c, i32 3
+  %o = insertelement <4 x float> %r, float %al, i32 3
+  ret <4 x float> %o
+}
+declare float @llvm.pow.f32(float, float)

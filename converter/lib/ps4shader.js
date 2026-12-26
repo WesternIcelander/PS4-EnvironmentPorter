@@ -45,7 +45,7 @@ function reflection({ textures = [], buffers = [], inputs = [], outputs = [] }) 
   for (const a of [...inputs, ...outputs]) { addStr(a.name); addStr(a.semantic); }
   const strOff = []; let so = 0; for (const x of strings) { strOff.push(so); so += Buffer.byteLength(x, 'latin1') + 1; }
   const tableStart = 28 + (texBufs.length + buffers.length) * 24 + elements.length * 36 + samplers.length * 16 + (inputs.length + outputs.length) * 16;
-  const out = Buffer.alloc(tableStart + so);
+  const out = Buffer.alloc((tableStart + so + 3) & ~3); // zero-padded to 4 bytes, as every record in the game is
   const rel = (at, str) => out.writeUInt32LE(tableStart + strOff[strIndex.get(str)] - at, at);
   [texBufs.length + buffers.length, 0, elements.length, samplers.length, inputs.length | (outputs.length << 8), 0, so].forEach((w, i) => out.writeUInt32LE(w, i * 4));
   let p = 28, first = 0;
@@ -115,6 +115,8 @@ function sonyProgram({ type, code, slots, regs, counts, semantics, hash, refl })
 // A vertex program. prog: { code, sgprs, vgprs } from data/ps4-shaders.json. Inputs come from the fetch shader the
 // graphics library makes from inputs: [{ channel (Unity's: 0 position, 1 normal, 2 tangent, 3 colour, 4.. texcoords),
 // vgpr, size (dwords) }]. cbs: constant buffer slots in order, at s4, s8, ... exports: parameter count.
+// Semantics are 16-bit values, two to a dword (as in the game's programs: two interpolants are 0x0010000f).
+const packHalves = h => { const w = []; for (let i = 0; i < h.length; i += 2) w.push((h[i] | ((h[i + 1] || 0) << 16)) >>> 0); return w; };
 const VERTEX_COMPONENT = ch => (ch < 4 ? ch : ch + 1);
 function vertexProgram(prog, { inputs, cbs, exports, cbParams, refl: withRefl = true }) {
   const { slots, userSgprs } = userData('vertex', { cbs: cbs.length });
@@ -128,7 +130,7 @@ function vertexProgram(prog, { inputs, cbs, exports, cbParams, refl: withRefl = 
   ];
   const inSem = inputs.map((x, i) => (i | (x.vgpr << 8) | (x.size << 16)) >>> 0);
   const exp = []; for (let i = 0; i < nParams; i++) exp.push(0x0f + i | (i << 8));
-  const expWords = []; for (let i = 0; i < exp.length; i += 2) expWords.push((exp[i] | ((exp[i + 1] || 0) << 16)) >>> 0);
+  const expWords = packHalves(exp);
   const SEMANTIC = ['POSITION', 'NORMAL', 'TANGENT', 'COLOR'];
   const refl = withRefl && reflection({
     buffers: (cbParams || []).map((c, i) => ({ slot: i, size: c.size, name: c.name, elements: c.members.map(m => ({ name: m.name, type: m.matrix ? 'float4x4' : m.cols === 1 ? (m.type === 1 ? 'int' : 'float') : 'float' + m.cols, offset: m.offset, size: m.matrix ? 64 : (m.cols || 1) * 4 })) })),
@@ -164,7 +166,7 @@ function pixelProgram(prog16, prog32, { cbs, textures = [], inputs = 0, refl: wi
       0x10,                                                                       // DB_SHADER_CONTROL: early then late Z
       0xf,                                                                        // CB_SHADER_MASK
     ],
-    counts: inputs, semantics: Array.from({ length: inputs }, (_, i) => 0x0f + i),
+    counts: inputs, semantics: packHalves(Array.from({ length: inputs }, (_, i) => 0x0f + i)),
   });
   return { records: [[3, one(prog16, 4)], [4, one(prog32, 9)]], tail: u32(0, 0) };
 }

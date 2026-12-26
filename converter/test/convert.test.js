@@ -145,11 +145,14 @@ test('gradient emission: SimpleLit material moved to CustomParticles', () => {
   assert.strictEqual(gradientToParticles(flat), false);
 });
 
-test('Coldplay: gradient materials moved, their property setters renamed', { skip: !havePc && 'no PC install (BS_PC)' }, () => {
+test('Coldplay: the dome gets our shader and keeps its properties; other gradient materials move, their setters renamed', { skip: !havePc && 'no PC install (BS_PC)' }, () => {
   const { convertEnvironment } = require('../convert'); const { PcGame } = require('../lib/pcgame');
   const r = convertEnvironment(new PcGame(PC), 'coldplayenvironment');
-  assert.strictEqual(r.report.rules['property _EmissionGradientPosition -> _GradientPosition'], 37);
-  assert.strictEqual(r.report.rules['property _EmissionTexColor -> _Color'], 1);
+  assert.deepStrictEqual(r.report.ownShaders, { Hemisphere: 'EnvironmentPorter/SimpleLit Gradient', HemisphereRBW: 'EnvironmentPorter/SimpleLit Gradient' });
+  assert.strictEqual(r.report.addedObjects['Shader EnvironmentPorter/SimpleLit Gradient'], 1);
+  // 37 before step 16: one setter drives only the dome, which keeps _EmissionGradientPosition; so does the dome's light.
+  assert.strictEqual(r.report.rules['property _EmissionGradientPosition -> _GradientPosition'], 36);
+  assert.strictEqual(r.report.rules['property _EmissionTexColor -> _Color'], undefined);
 });
 
 test('alpha from red: RGBA32 and RGB24 (all mips) become RGBA32 with alpha = red; others are left alone', () => {
