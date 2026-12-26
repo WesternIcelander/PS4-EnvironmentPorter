@@ -194,8 +194,12 @@ fence: Unity's own choice kept `MESH_PACKING` and the vertex white-boost, which 
   `_numberOfElements`, or there is none. The PS4 has no managed references at all.
 - **Built-in resources:** the environments use 4 objects of `unity default resources` (Soft, Cube, Quad, Plane):
   same ids and classes on the PS4.
+- **MaterialPropertyBlockColorSetter alpha:** PC's setter can also send the colour's alpha to a float property
+  (`_sendAlphaToProperty`, `_alphaProperty`). Only Coldplay uses it (72 setters, all `_EmissionGradientIntensity`: the
+  spheres' and ribbons' brightness, which the light events pulse). The converter appends the property to `_property`
+  (`"_EmissionColor|_EmissionGradientIntensity"`); the plugin's `SetColor` hook (`src/setters.c`) splits it again.
 - New fields dropped without a rule: mesh LOD, ray tracing, `Mirror._reflectionPlaneTransform`,
-  `TubeBloomPrePassLightCollisionEffect._useScale/_scaleTransform`, `MaterialPropertyBlockColorSetter` alpha,
+  `TubeBloomPrePassLightCollisionEffect._useScale/_scaleTransform`,
   `InstancedMaterialLightWithId._multiplyColorByAlpha`, `Animator.m_AnimatePhysics`, `Sprite.m_ScriptableObjects`.
 
 ## The 7 bundled environments (PC 1.44.2)

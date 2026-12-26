@@ -15,6 +15,7 @@
 #include "envs.h"
 #include "game.h"
 #include "lights.h"
+#include "setters.h"
 #include "loader.h"
 #include "unitylog.h"
 #include "log.h"
@@ -44,6 +45,8 @@ static void on_runtime_ready(void)
         lights_install(); // without it, environments with light ids above 500 crash the game
     if (g_lookups_failed == 0 && effects_install() != 0)
         LOG("effects: hooks failed (the environments run without their effects)");
+    if (g_lookups_failed == 0 && setters_install() != 0)
+        LOG("colour setters: hook failed (lights don't set the brightness of Coldplay's spheres and ribbons)");
     if (g_lookups_failed == 0 && loader_install() != 0) {
         LOG("hooking EnvironmentsListModel failed");
         g_lookups_failed = 1;

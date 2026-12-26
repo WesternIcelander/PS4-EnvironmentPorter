@@ -65,6 +65,7 @@ typedef struct {
     const MethodInfo *MaterialPropertyBlock_SetFloat;       // (int nameID, float value)
     const MethodInfo *MaterialPropertyBlockController_get_materialPropertyBlock; // () -> MaterialPropertyBlock
     const MethodInfo *MaterialPropertyBlockController_ApplyChanges;             // () sets the block on its renderers
+    const MethodInfo *MaterialPropertyBlockColorSetter_SetColor;                // (Color)
 } Game;
 
 extern Game g_game;

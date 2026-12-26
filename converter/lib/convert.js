@@ -553,6 +553,12 @@ class Converter {
       }
       const rename = this.renames && this.renames.get(cab + ':' + o.pathID);
       if (rename) { value[rename.field] = rename.to; count(this.report.rules, 'property ' + pcValue[rename.field] + ' -> ' + rename.to); }
+      // PC's MaterialPropertyBlockColorSetter can also send the colour's alpha to a float property (_sendAlphaToProperty,
+      // _alphaProperty: Coldplay's spheres and ribbons, _EmissionGradientIntensity). The PS4's class lacks both fields;
+      // the plugin reads them from the property name, "<colour>|<alpha>" (src/setters.c).
+      if (name === 'MaterialPropertyBlockColorSetter' && pcValue._sendAlphaToProperty && pcValue._alphaProperty && typeof value._property === 'string') {
+        value._property += '|' + pcValue._alphaProperty; count(this.report.rules, 'colour alpha -> ' + pcValue._alphaProperty);
+      }
       const deferred = o.classID === 142 || o.classID === 150;
       if (o.classID === 142) out._assetBundle = { index: out.objects.length, value: stripMarks(value), tree: st }; // finishAssetBundle
       if (o.classID === 150) out._preloadData = { index: out.objects.length, value: stripMarks(value), tree: st, externalIndex }; // finishPreloadData

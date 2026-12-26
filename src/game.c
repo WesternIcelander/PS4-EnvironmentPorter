@@ -102,6 +102,7 @@ static const MethodLookup METHODS[] = {
      "get_materialPropertyBlock", 0, 0x019AC240},
     {&g_game.MaterialPropertyBlockController_ApplyChanges, "", "MaterialPropertyBlockController", "ApplyChanges", 0,
      0x019AC010},
+    {&g_game.MaterialPropertyBlockColorSetter_SetColor, "", "MaterialPropertyBlockColorSetter", "SetColor", 1, 0x019A90C0},
 };
 
 int game_lookup(void)

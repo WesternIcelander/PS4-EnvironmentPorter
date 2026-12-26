@@ -220,3 +220,12 @@ against Custom/SimpleStencil and Custom/UnlitSpectrogram):
   buffers; the sources stay one per program.
 - **Not tested on a headset:** testing here runs in FPFC (mono). The stereo programs' code and register words were
   compared with the game's; the mono variant was checked on the console after the change.
+
+## Brightness from the lights (2026-12-26)
+
+Coldplay's spheres flash at Paradise 0:37 and its ribbons are brighter on PC because the light events set
+`_EmissionGradientIntensity` (it multiplies the gradient colour): PC's `MaterialPropertyBlockColorSetter` sends the
+light colour's alpha there (spheres 1.5, 2.5 at the flash; circle ribbons 4; spiral ribbons 0). The PS4's setter has no
+such field, so the material's 1 stayed. The shaders already read the property; the converter and the plugin now carry
+the field over (`docs/conversion.md`, `src/setters.c`). Found on PC by holding `_TimeOffset` and `_EmissionColor`
+constant, which didn't stop the flash, and then dumping the per-renderer block's other members.
