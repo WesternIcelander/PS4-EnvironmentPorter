@@ -49,6 +49,60 @@ define internal void @exportPos(<4 x float> %c) alwaysinline {
   call void @llvm.amdgcn.exp.f32(i32 12, i32 15, float %x, float %y, float %z, float %w, i1 true, i1 false)
   ret void
 }
+; Stereo instancing (STEREO_INSTANCING_ON, the variants the game draws both eyes with): the eye is the instance id's
+; low bit; it picks unity_StereoMatrixVP[eye] (UnityStereoGlobals 384, read per vertex as the game's programs do: 16-byte
+; elements 24 + 4 eye + column) and goes out as the render target layer (pos1 z). The build makes each program's stereo
+; variant by renaming the calls (tools/shaders/build.js).
+define internal <4 x float> @worldToClipStereo(<4 x i32> %sg, i32 %iid, <4 x float> %w) alwaysinline {
+  %eye = and i32 %iid, 1
+  %e4 = shl i32 %eye, 2
+  %i0 = add i32 %e4, 24
+  %i1 = add i32 %e4, 25
+  %i2 = add i32 %e4, 26
+  %i3 = add i32 %e4, 27
+  %c0 = call <4 x float> @llvm.amdgcn.struct.buffer.load.v4f32(<4 x i32> %sg, i32 %i0, i32 0, i32 0, i32 0)
+  %c1 = call <4 x float> @llvm.amdgcn.struct.buffer.load.v4f32(<4 x i32> %sg, i32 %i1, i32 0, i32 0, i32 0)
+  %c2 = call <4 x float> @llvm.amdgcn.struct.buffer.load.v4f32(<4 x i32> %sg, i32 %i2, i32 0, i32 0, i32 0)
+  %c3 = call <4 x float> @llvm.amdgcn.struct.buffer.load.v4f32(<4 x i32> %sg, i32 %i3, i32 0, i32 0, i32 0)
+  %x = extractelement <4 x float> %w, i32 0
+  %y = extractelement <4 x float> %w, i32 1
+  %z = extractelement <4 x float> %w, i32 2
+  %xs = insertelement <4 x float> undef, float %x, i32 0
+  %xv = shufflevector <4 x float> %xs, <4 x float> undef, <4 x i32> zeroinitializer
+  %ys = insertelement <4 x float> undef, float %y, i32 0
+  %yv = shufflevector <4 x float> %ys, <4 x float> undef, <4 x i32> zeroinitializer
+  %zs = insertelement <4 x float> undef, float %z, i32 0
+  %zv = shufflevector <4 x float> %zs, <4 x float> undef, <4 x i32> zeroinitializer
+  %a = call <4 x float> @llvm.fma.v4f32(<4 x float> %c0, <4 x float> %xv, <4 x float> %c3)
+  %b = call <4 x float> @llvm.fma.v4f32(<4 x float> %c1, <4 x float> %yv, <4 x float> %a)
+  %r = call <4 x float> @llvm.fma.v4f32(<4 x float> %c2, <4 x float> %zv, <4 x float> %b)
+  ret <4 x float> %r
+}
+declare <4 x float> @llvm.amdgcn.struct.buffer.load.v4f32(<4 x i32>, i32, i32, i32, i32)
+define internal void @exportPosStereo(<4 x float> %c, i32 %iid) alwaysinline {
+  %eye = and i32 %iid, 1
+  %ef = bitcast i32 %eye to float
+  call void @llvm.amdgcn.exp.f32(i32 13, i32 4, float undef, float undef, float %ef, float undef, i1 false, i1 false)
+  %x = extractelement <4 x float> %c, i32 0
+  %y = extractelement <4 x float> %c, i32 1
+  %z = extractelement <4 x float> %c, i32 2
+  %w = extractelement <4 x float> %c, i32 3
+  call void @llvm.amdgcn.exp.f32(i32 12, i32 15, float %x, float %y, float %z, float %w, i1 true, i1 false)
+  ret void
+}
+; the eye as a float: unity_StereoEyeIndex (UnityPerFrame 0x150, an int) in the mono programs, the instance id's low bit
+; in the stereo ones
+define internal float @eyeIndex(<4 x i32> %frame, i32 %iid) alwaysinline {
+  %e = call float @cbf(<4 x i32> %frame, i32 336)
+  %ei = bitcast float %e to i32
+  %r = sitofp i32 %ei to float
+  ret float %r
+}
+define internal float @eyeIndexStereo(<4 x i32> %sg, i32 %iid) alwaysinline {
+  %eye = and i32 %iid, 1
+  %r = uitofp i32 %eye to float
+  ret float %r
+}
 define internal <4 x float> @sample2d(<8 x i32> %t, <4 x i32> %s, float %u, float %v) alwaysinline {
   %r = call <4 x float> @llvm.amdgcn.image.sample.2d.v4f32.f32(i32 15, float %u, float %v, <8 x i32> %t, <4 x i32> %s, i1 false, i32 0, i32 0)
   ret <4 x float> %r
@@ -319,10 +373,22 @@ declare float @llvm.fabs.f32(float)
 ; s: the variant's emission alpha times _EmissionTexColor.a (0 where it has none). Members at fog: _FogStartOffset,
 ; _FogScale, _EmissionFogSuppression, _CustomFogAttenuation, _CustomFogOffset; at hf: _FogHeightScale, _FogHeightOffset,
 ; _CustomFogHeightFogStartY, _CustomFogHeightFogHeight (the last two and the attenuation and offset are globals).
+; cam: UnityPerCamera (_WorldSpaceCameraPos at 64); @fogAmountStereo: UnityStereoGlobals (unity_StereoWorldSpaceCameraPos[0]
+; at 1024, as the game's stereo programs read it).
 define internal float @fogAmount(<4 x i32> %cb, <4 x i32> %cam, i32 %fog, i32 %hf, float %s, float %wx, float %wy, float %wz) alwaysinline {
-  %cx = call float @cbf(<4 x i32> %cam, i32 64)
-  %cy = call float @cbf(<4 x i32> %cam, i32 68)
-  %cz = call float @cbf(<4 x i32> %cam, i32 72)
+  %r = call float @fogAmountAt(<4 x i32> %cb, <4 x i32> %cam, i32 64, i32 %fog, i32 %hf, float %s, float %wx, float %wy, float %wz)
+  ret float %r
+}
+define internal float @fogAmountStereo(<4 x i32> %cb, <4 x i32> %sg, i32 %fog, i32 %hf, float %s, float %wx, float %wy, float %wz) alwaysinline {
+  %r = call float @fogAmountAt(<4 x i32> %cb, <4 x i32> %sg, i32 1024, i32 %fog, i32 %hf, float %s, float %wx, float %wy, float %wz)
+  ret float %r
+}
+define internal float @fogAmountAt(<4 x i32> %cb, <4 x i32> %cam, i32 %co, i32 %fog, i32 %hf, float %s, float %wx, float %wy, float %wz) alwaysinline {
+  %co1 = add i32 %co, 4
+  %co2 = add i32 %co, 8
+  %cx = call float @cbf(<4 x i32> %cam, i32 %co)
+  %cy = call float @cbf(<4 x i32> %cam, i32 %co1)
+  %cz = call float @cbf(<4 x i32> %cam, i32 %co2)
   %dx = fsub float %wx, %cx
   %dy = fsub float %wy, %cy
   %dz = fsub float %wz, %cz
@@ -381,15 +447,29 @@ define internal <4 x float> @bloomFog(<4 x float> %c, float %t, <8 x i32> %bT, <
   %r = call <4 x float> @llvm.fma.v4f32(<4 x float> %tv, <4 x float> %d, <4 x float> %c)
   ret <4 x float> %r
 }
-; The fog param of the SimpleLit vertex programs: (clip.xy * 0.5 * (1, _ProjectionParams.x) * _CustomFogTextureToScreenRatio
-; + 0.5 clip.w, 0, clip.w), as PC's (the caller exports it).
-define internal <4 x float> @fogParam(<4 x float> %clip, <4 x i32> %cam, float %rx, float %ry) alwaysinline {
+; The fog param of the SimpleLit vertex programs, as PC's and the game's (the caller exports it):
+;   ((clip.x * 0.5 + (eye * 2 - 1) * _StereoCameraEyeOffset * clip.w) * ratio.x + 0.5 clip.w,
+;    clip.y * 0.5 * _ProjectionParams.x * ratio.y + 0.5 clip.w, 0, clip.w), ratio = _CustomFogTextureToScreenRatio.
+; The bloom pre-pass is rendered from between the eyes; eo shifts it per eye (eye: @eyeIndex). _ProjectionParams is at 80
+; in UnityPerCamera, at 64 in the stereo programs' UnityPerCamera (which has no _WorldSpaceCameraPos): @fogParamStereo.
+define internal <4 x float> @fogParam(<4 x float> %clip, <4 x i32> %cam, float %rx, float %ry, float %eye, float %eo) alwaysinline {
+  %r = call <4 x float> @fogParamAt(<4 x float> %clip, <4 x i32> %cam, i32 80, float %rx, float %ry, float %eye, float %eo)
+  ret <4 x float> %r
+}
+define internal <4 x float> @fogParamStereo(<4 x float> %clip, <4 x i32> %cam, float %rx, float %ry, float %eye, float %eo) alwaysinline {
+  %r = call <4 x float> @fogParamAt(<4 x float> %clip, <4 x i32> %cam, i32 64, float %rx, float %ry, float %eye, float %eo)
+  ret <4 x float> %r
+}
+define internal <4 x float> @fogParamAt(<4 x float> %clip, <4 x i32> %cam, i32 %ppo, float %rx, float %ry, float %eye, float %eo) alwaysinline {
   %x = extractelement <4 x float> %clip, i32 0
   %y = extractelement <4 x float> %clip, i32 1
   %w = extractelement <4 x float> %clip, i32 3
-  %pp = call float @cbf(<4 x i32> %cam, i32 80)
+  %pp = call float @cbf(<4 x i32> %cam, i32 %ppo)
   %hw = fmul float %w, 0.5
-  %x1 = fmul float %x, 0.5
+  %es = call float @llvm.fma.f32(float %eye, float 2.0, float -1.0)
+  %ew = fmul float %es, %eo
+  %x0 = fmul float %x, 0.5
+  %x1 = call float @llvm.fma.f32(float %ew, float %w, float %x0)
   %x2 = fmul float %x1, %rx
   %fx = fadd float %x2, %hw
   %y1 = fmul float %y, 0.5

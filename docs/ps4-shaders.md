@@ -152,3 +152,29 @@ Every SimpleLit and CustomParticles material of Coldplay now has a shader of our
   `_BaseColorBoost` are globals: in the programs' reflection but not properties (a material value would hide them).
 - Console (Paradise, 0:39 and 1:48 against PC): the blue and golden haze, the dome, spheres and ribbons match closely.
   Left: the runway is a harder white than PC's soft gradient.
+
+## Stereo instancing (VR)
+
+On the headset the game draws both eyes in one pass with `STEREO_INSTANCING_ON`: every draw is two instances, and the
+game's programs have that variant. A shader without it would draw both instances with the mono matrices into the first
+eye's layer. Each shader of ours therefore has two variants per stage, written as the game's shaders are (checked
+against Custom/SimpleStencil and Custom/UnlitSpectrogram):
+
+- **Shader object:** `m_KeywordNames` `['STEREO_INSTANCING_ON']`; per stage the mono sub-program (no keywords,
+  requirements 33) and the stereo one (keyword 0, requirements 4075); blobs: the parameters (mono vertex, mono pixel,
+  stereo vertex, stereo pixel), then the programs in the same order.
+- **Vertex program:** the eye is the instance id's low bit (v3, so `VGPR_COMP_CNT` 3); clip = `unity_StereoMatrixVP[eye]`
+  (`UnityStereoGlobals` 384, bound where the mono program binds `UnityPerFrame`, read per vertex as 16-byte elements
+  24 + 4 eye + column); the eye goes out as pos1 z, the render target layer (`SPI_SHADER_POS_FORMAT` 0x44,
+  `PA_CL_VS_OUT_CNTL` 0x01240000, an `S_RENDER_TARGET_INDEX` output in the reflection).
+- **Constant buffers:** in the stereo programs `UnityPerCamera` has no `_WorldSpaceCameraPos` (`_ProjectionParams` at 64,
+  size 128); the camera position for the fog is `unity_StereoWorldSpaceCameraPos[0]` (`UnityStereoGlobals` 1024), as
+  the game's stereo pixel programs read it.
+- **Bloom fog per eye:** the pre-pass is rendered from between the eyes; the fog's screen x moves by
+  `(eye * 2 - 1) * _StereoCameraEyeOffset` (the eye in mono: `unity_StereoEyeIndex`, UnityPerFrame 0x150), as PC's
+  and the game's programs.
+- **Build:** `tools/shaders/build.js` makes each IR program's stereo variant (`<name>/stereo`) by renaming its calls
+  (`@worldToClip` → `@worldToClipStereo`, `@exportPos`, `@fogParam`, `@eyeIndex`, `@fogAmount`) and its constant
+  buffers; the sources stay one per program.
+- **Not tested on a headset:** testing here runs in FPFC (mono). The stereo programs' code and register words were
+  compared with the game's; the mono variant was checked on the console after the change.

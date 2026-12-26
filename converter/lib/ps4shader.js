@@ -39,7 +39,8 @@ const texName = t => (typeof t === 'string' ? t : t.name); const texDim = t => (
 // The game's parameter bindings give a texture's dimension as 4 (2D), 6 (3D), 8 (cube).
 const BINDING_DIM = { 2: 4, 3: 6, 4: 8 };
 const ELEMENT_TYPE = { float: 0x00, float2: 0x01, float3: 0x02, float4: 0x03, float4x4: 0x23, int: 0x08 };
-const ATTR_CLASS = { generic: 0x24, position: 0x2e, target: 0x38 };
+const ATTR_CLASS = { generic: 0x24, position: 0x2e, target: 0x38, rtIndex: 0x36 };
+const ATTR_TYPE = { rtIndex: 0x0c }; // the low byte for the render target index (a uint), as the game's stereo programs
 function reflection({ textures = [], buffers = [], inputs = [], outputs = [] }) {
   const elements = buffers.flatMap(b => b.elements);
   const texBufs = textures.map((t, i) => ({ slot: i, name: texName(t) + '.t', dim: texDim(t) })); const samplers = textures.map((t, i) => ({ slot: i, name: texName(t) + '.s' }));
@@ -60,7 +61,7 @@ function reflection({ textures = [], buffers = [], inputs = [], outputs = [] }) 
     rel(p + 28, e.name); rel(p + 32, '(no_name)'); p += 36;
   }
   for (const x of samplers) { out.writeUInt32LE(x.slot, p); rel(p + 12, x.name); p += 16; }
-  for (const a of [...inputs, ...outputs]) { out.writeUInt32LE(((a.comps - 1) | (ATTR_CLASS[a.cls || 'generic'] << 8) | ((a.semIndex || 0) << 16) | (a.index << 24)) >>> 0, p); rel(p + 8, a.name); rel(p + 12, a.semantic); p += 16; }
+  for (const a of [...inputs, ...outputs]) { out.writeUInt32LE(((ATTR_TYPE[a.cls] ?? (a.comps - 1)) | (ATTR_CLASS[a.cls || 'generic'] << 8) | ((a.semIndex || 0) << 16) | (a.index << 24)) >>> 0, p); rel(p + 8, a.name); rel(p + 12, a.semantic); p += 16; }
   let t = tableStart; for (const x of strings) { out.write(x, t, 'latin1'); t += Buffer.byteLength(x, 'latin1') + 1; }
   return out;
 }
@@ -127,15 +128,17 @@ function sonyProgram({ type, code, slots, regs, counts, semantics, hash, refl })
 // Semantics are 16-bit values, two to a dword (as in the game's programs: two interpolants are 0x0010000f).
 const packHalves = h => { const w = []; for (let i = 0; i < h.length; i += 2) w.push((h[i] | ((h[i + 1] || 0) << 16)) >>> 0); return w; };
 const VERTEX_COMPONENT = ch => (ch < 4 ? ch : ch + 1);
-function vertexProgram(prog, { inputs, cbs, exports, cbParams, textures = [], refl: withRefl = true }) {
+// stereo: the STEREO_INSTANCING_ON variant (the instance id in v3, the render target layer exported as pos1): its
+// register words as the game's stereo programs.
+function vertexProgram(prog, { inputs, cbs, exports, cbParams, textures = [], refl: withRefl = true, stereo = false }) {
   const { slots, userSgprs } = userData('vertex', { cbs: cbs.length, textures: textures.length });
   const nParams = Math.max(1, exports);
   const regs = [
-    (RSRC1_MODES | (sgprField(prog.sgprs) << 6) | vgprField(prog.vgprs)) >>> 0, // SPI_SHADER_PGM_RSRC1_VS
+    (RSRC1_MODES | (stereo ? 3 << 24 : 0) | (sgprField(prog.sgprs) << 6) | vgprField(prog.vgprs)) >>> 0, // SPI_SHADER_PGM_RSRC1_VS (+ VGPR_COMP_CNT)
     (userSgprs << 1) >>> 0,                                                     // SPI_SHADER_PGM_RSRC2_VS
     ((nParams - 1) << 1) >>> 0,                                                 // SPI_VS_OUT_CONFIG
-    4,                                                                          // SPI_SHADER_POS_FORMAT: pos0 4 components
-    0,                                                                          // PA_CL_VS_OUT_CNTL
+    stereo ? 0x44 : 4,                                                          // SPI_SHADER_POS_FORMAT: pos0 (and pos1) 4 components
+    stereo ? 0x01240000 : 0,                                                    // PA_CL_VS_OUT_CNTL: render target index from pos1
   ];
   const inSem = inputs.map((x, i) => (i | (x.vgpr << 8) | (x.size << 16)) >>> 0);
   const exp = []; for (let i = 0; i < nParams; i++) exp.push(0x0f + i | (i << 8));
@@ -145,7 +148,8 @@ function vertexProgram(prog, { inputs, cbs, exports, cbParams, textures = [], re
     textures,
     buffers: (cbParams || []).map((c, i) => ({ slot: i, size: c.size, name: c.name, elements: c.members.map(m => ({ name: m.name, type: m.matrix ? 'float4x4' : m.cols === 1 ? (m.type === 1 ? 'int' : 'float') : 'float' + m.cols, offset: m.offset, size: m.matrix ? 64 : m.array ? 16 * m.array : (m.cols || 1) * 4 })) })),
     inputs: inputs.map((x, i) => ({ name: 'v.in' + i, semantic: SEMANTIC[x.channel] || 'TEXCOORD', semIndex: x.channel >= 4 ? x.channel - 4 : 0, comps: x.channel === 0 ? 4 : x.size, index: i })),
-    outputs: [...Array.from({ length: nParams }, (_, i) => ({ name: 'o.param' + i, semantic: 'TEXCOORD', semIndex: i, comps: 4, index: i })), { name: 'o.pos', semantic: 'S_POSITION', comps: 4, index: nParams, cls: 'position' }],
+    outputs: [...Array.from({ length: nParams }, (_, i) => ({ name: 'o.param' + i, semantic: 'TEXCOORD', semIndex: i, comps: 4, index: i })), { name: 'o.pos', semantic: 'S_POSITION', comps: 4, index: nParams, cls: 'position' },
+      ...(stereo ? [{ name: 'o.eye', semantic: 'S_RENDER_TARGET_INDEX', comps: 1, index: 1, cls: 'rtIndex' }] : [])],
   });
   const record = sonyProgram({ type: 1, code: prog.code, slots, regs, counts: inputs.length | (nParams << 8), semantics: [...inSem, ...expWords], hash: 'vs', refl });
   const mask = inputs.reduce((m, x) => m | (1 << x.channel), 0);
@@ -214,12 +218,15 @@ function packBlob(entries) {
 // Unity's builtin constant buffers as the PS4 player fills them (names and offsets, from the game's parameters).
 const UNITY_CB = {
   UnityPerDraw: { size: 0xb0, members: { unity_ObjectToWorld: { cols: 4, rows: 4, matrix: true, offset: 0 }, unity_WorldToObject: { cols: 4, rows: 4, matrix: true, offset: 0x40 } } },
-  UnityPerFrame: { size: 0x170, members: { unity_MatrixVP: { cols: 4, rows: 4, matrix: true, offset: 0x110 } } },
+  UnityPerFrame: { size: 0x170, members: { unity_MatrixVP: { cols: 4, rows: 4, matrix: true, offset: 0x110 }, unity_StereoEyeIndex: { cols: 1, type: 1, offset: 0x150 } } },
   UnityPerCamera: { size: 0x90, members: { _Time: { cols: 4, offset: 0 }, _WorldSpaceCameraPos: { cols: 3, offset: 0x40 }, _ProjectionParams: { cols: 4, offset: 0x50 } } },
+  // the stereo programs' (STEREO_INSTANCING_ON): UnityPerCamera without _WorldSpaceCameraPos, and the per-eye globals
+  'UnityPerCamera/stereo': { name: 'UnityPerCamera', size: 0x80, members: { _Time: { cols: 4, offset: 0 }, _ProjectionParams: { cols: 4, offset: 0x40 } } },
+  UnityStereoGlobals: { size: 0x440, members: { unity_StereoMatrixVP: { cols: 4, rows: 4, matrix: true, array: 2, offset: 0x180 }, unity_StereoWorldSpaceCameraPos: { cols: 3, array: 2, offset: 0x400 } } },
 };
 function unityCB(name) {
   const d = UNITY_CB[name]; if (!d) throw new Error('unknown builtin constant buffer ' + name);
-  return { name, size: d.size, members: Object.entries(d.members).map(([m, x]) => ({ name: m, ...x })) };
+  return { name: d.name || name, size: d.size, members: Object.entries(d.members).map(([m, x]) => ({ name: m, ...x })) };
 }
 
 // Our programs, as tools/shaders/build.js writes them: { name: { code (base64), sgprs, vgprs, iface } }.
@@ -266,37 +273,48 @@ function buildShader(desc, tree, defaultValue, programs) {
   const tags = Object.entries(desc.tags || { QUEUE: 'Geometry', RenderType: 'Opaque' }).map(([first, second]) => ({ first, second }));
   st.m_Tags = { tags };
 
-  // Blob entries: parameters first, then the programs.
-  const vp = program(desc.vertex + '.vert', programs), fp16 = program(desc.fragment + '.frag16', programs), fp32 = program(desc.fragment + '.frag32', programs);
-  const vi = vp.iface, fi = fp16.iface;
+  // Blob entries: parameters first, then the programs. Each stage has the mono program and, where the build made one,
+  // its STEREO_INSTANCING_ON variant (<name>/stereo), as the game's shaders: blobs [mono vs params, mono fs params,
+  // (stereo vs params, stereo fs params,) programs in the same order].
+  const names = []; const nameIndex = n => { let i = names.indexOf(n); if (i < 0) { i = names.length; names.push(n); } return i; };
   const cbOf = c => (typeof c === 'string' ? unityCB(c) : { name: c.name, size: c.size, members: c.members.map(m => ({ ...m, rows: 1 })) });
-  const vsParams = vi.cbs.map(cbOf), fsParams = fi.cbs.map(cbOf);
-  const textures = fi.textures || [], vsTextures = vi.textures || [];
   const texBindings = ts => ts.map((t, i) => [texName(t), { texture: i, dim: texDim(t) }]);
   // UnityPerDraw goes in the pass's common parameters, as in some of the game's shaders: the per-variant blob lists it
   // with no members and no binding.
   const COMMON = new Set(desc.perDrawCommon === false ? [] : ['UnityPerDraw']);
-  const names = []; const nameIndex = n => { let i = names.indexOf(n); if (i < 0) { i = names.length; names.push(n); } return i; };
   const common = { cbs: [], bindings: [] };
-  vsParams.forEach((c, i) => { if (!COMMON.has(c.name)) return;
-    common.cbs.push({ m_NameIndex: nameIndex(c.name), m_MatrixParams: c.members.filter(m => m.matrix).map(m => ({ m_NameIndex: nameIndex(m.name), m_Index: m.offset, m_ArraySize: m.array || 0, m_Type: 0, m_RowCount: 4 })),
-      m_VectorParams: c.members.filter(m => !m.matrix).map(m => ({ m_NameIndex: nameIndex(m.name), m_Index: m.offset, m_ArraySize: m.array || 0, m_Type: m.type || 0, m_Dim: m.cols })), m_StructParams: [], m_Size: c.size, m_IsPartialCB: true });
-    common.bindings.push({ m_NameIndex: nameIndex(c.name), m_Index: i, m_ArraySize: 1 }); });
-  const vsBlobCbs = vsParams.map(c => (COMMON.has(c.name) ? { ...c, members: [] } : c));
-  const entries = [
-    parameterEntry(vsBlobCbs, [...texBindings(vsTextures), ...vsParams.map((c, i) => [c.name, i]).filter(([n]) => !COMMON.has(n))]),
-    parameterEntry(fsParams, [...texBindings(textures), ...fsParams.map((c, i) => [c.name, i])]),
-    programEntry(26, [], vertexProgram(vp, { inputs: vi.inputs, cbs: vi.cbs, exports: vi.exports, cbParams: vsParams, textures: vsTextures, refl: desc.reflection !== false })),
-    programEntry(27, [], pixelProgram(fp16, fp32, { cbs: fsParams, textures, inputs: fi.inputs || 0, refl: desc.reflection !== false })),
-  ];
-  const sub = (blob, type) => ({ m_BlobIndex: blob, m_KeywordIndices: [], m_ShaderRequirements: 33n, m_GpuProgramType: type });
-  const prog = (blob, params, type) => { const p = kidsOf(['m_ParsedForm', 'm_SubShaders', '[]', 'm_Passes', '[]', 'progVertex']);
-    p.m_PlayerSubPrograms = [[], [], [], [sub(blob, type)]]; p.m_ParameterBlobIndices = [[], [], [], [params]]; return p; };
-  pass.progVertex = prog(2, 0, 26); pass.progFragment = prog(3, 1, 27);
+  const has = n => (programs || (shipped = shipped || require('../data/ps4-shaders.json')))[n] !== undefined;
+  const variants = [false, ...(desc.stereo !== false && has(desc.vertex + '.vert/stereo') && has(desc.fragment + '.frag16/stereo') ? [true] : [])];
+  const params = [], progs = [];
+  for (const st of variants) {
+    const sfx = st ? '/stereo' : '';
+    const vp = program(desc.vertex + '.vert' + sfx, programs), fp16 = program(desc.fragment + '.frag16' + sfx, programs), fp32 = program(desc.fragment + '.frag32' + sfx, programs);
+    const vi = vp.iface, fi = fp16.iface;
+    const vsParams = vi.cbs.map(cbOf), fsParams = fi.cbs.map(cbOf);
+    const textures = fi.textures || [], vsTextures = vi.textures || [];
+    if (!st) vsParams.forEach((c, i) => { if (!COMMON.has(c.name)) return;
+      common.cbs.push({ m_NameIndex: nameIndex(c.name), m_MatrixParams: c.members.filter(m => m.matrix).map(m => ({ m_NameIndex: nameIndex(m.name), m_Index: m.offset, m_ArraySize: m.array || 0, m_Type: 0, m_RowCount: 4 })),
+        m_VectorParams: c.members.filter(m => !m.matrix).map(m => ({ m_NameIndex: nameIndex(m.name), m_Index: m.offset, m_ArraySize: m.array || 0, m_Type: m.type || 0, m_Dim: m.cols })), m_StructParams: [], m_Size: c.size, m_IsPartialCB: true });
+      common.bindings.push({ m_NameIndex: nameIndex(c.name), m_Index: i, m_ArraySize: 1 }); });
+    const vsBlobCbs = vsParams.map(c => (COMMON.has(c.name) ? { ...c, members: [] } : c));
+    params.push(parameterEntry(vsBlobCbs, [...texBindings(vsTextures), ...vsParams.map((c, i) => [c.name, i]).filter(([n]) => !COMMON.has(n))]),
+      parameterEntry(fsParams, [...texBindings(textures), ...fsParams.map((c, i) => [c.name, i])]));
+    progs.push(programEntry(26, [], vertexProgram(vp, { inputs: vi.inputs, cbs: vi.cbs, exports: vi.exports, cbParams: vsParams, textures: vsTextures, refl: desc.reflection !== false, stereo: st })),
+      programEntry(27, [], pixelProgram(fp16, fp32, { cbs: fsParams, textures, inputs: fi.inputs || 0, refl: desc.reflection !== false })));
+  }
+  const entries = [...params, ...progs];
+  const nv = variants.length;
+  const sub = (blob, type, st) => ({ m_BlobIndex: blob, m_KeywordIndices: st ? [0] : [], m_ShaderRequirements: st ? 4075n : 33n, m_GpuProgramType: type });
+  const prog = (stage, type) => { const p = kidsOf(['m_ParsedForm', 'm_SubShaders', '[]', 'm_Passes', '[]', 'progVertex']);
+    p.m_PlayerSubPrograms = [[], [], [], variants.map((st, i) => sub(2 * nv + 2 * i + stage, type, st))];
+    p.m_ParameterBlobIndices = [[], [], [], variants.map((st, i) => 2 * i + stage)];
+    if (nv > 1) p.m_SerializedKeywordStateMask = [0];
+    return p; };
+  pass.progVertex = prog(0, 26); pass.progFragment = prog(1, 27);
   Object.assign(pass.progVertex.m_CommonParameters, { m_ConstantBuffers: common.cbs, m_ConstantBufferBindings: common.bindings });
   pass.m_NameIndices = names.map((first, second) => ({ first, second })).sort((a, b) => (a.first < b.first ? -1 : 1));
   pf.m_SubShaders = [{ m_Passes: [pass], m_Tags: { tags }, m_LOD: 0 }];
-  pf.m_KeywordNames = []; pf.m_KeywordFlags = Buffer.alloc(0);
+  pf.m_KeywordNames = nv > 1 ? ['STEREO_INSTANCING_ON'] : []; pf.m_KeywordFlags = Buffer.alloc(nv > 1 ? 1 : 0);
   Object.assign(v, { m_Name: '', platforms: [PS4], stageCounts: [2], m_Dependencies: [], m_NonModifiableTextures: [], m_ShaderIsBaked: true }, packBlob(entries));
   return writeObject(v, tree, true, []);
 }

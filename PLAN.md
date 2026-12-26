@@ -37,7 +37,7 @@ release; each user converts their own PC install. The plugin works without Custo
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md, PS4 lock hook |
 | Feasibility | ✅ `docs/recon/environments.md` |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
-| Work | Steps 1–9 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. 5580e plays in it (step 9, the proof of concept). Halloween2026 loads and plays too (step 10); the other 6 (step 11), so all 8. The desktop app for users (step 12). The effects of the missing classes the PS4 can run (step 13). Shared assets that differ under the same id, and materials the PS4's shader variants draw wrong (step 14). Custom PS4 shaders are possible (step 15, recon). Next: step 16 (custom PS4 shaders), step 17 (Cube's moving grid), then step 18 (release) |
+| Work | Steps 1–9 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. 5580e plays in it (step 9, the proof of concept). Halloween2026 loads and plays too (step 10); the other 6 (step 11), so all 8. The desktop app for users (step 12). The effects of the missing classes the PS4 can run (step 13). Shared assets that differ under the same id, and materials the PS4's shader variants draw wrong (step 14). Custom PS4 shaders are possible (step 15, recon). Our own PS4 shaders for Coldplay's SimpleLit and CustomParticles materials, with bloom fog and stereo (VR) variants (step 16). Next: step 17 (Cube's moving grid), then step 18 (release) |
 | Plugin | Skeleton, registration, scene loading and the proof of concept done (steps 6–9); light id limit raised and crash log added (step 10) |
 
 ## Approach
@@ -337,6 +337,9 @@ on, the tool version, and the components dropped.
     - Each is compared with 1.47.0 at the same song times on the console. The converter keeps step 14's rules as a
       fallback where a shader of ours isn't there.
     - Estimate: 2–4 weeks.
+    - **Done** (2026-12-26): all 13 SimpleLit/CustomParticles materials of Coldplay with our shaders (`docs/ps4-shaders.md`),
+      matching 1.47.0 closely at 0:39 and 1:48 of Paradise; stereo-instancing variants written as the game's (not tested
+      on a headset). Left: the runway's glow is harder-edged than PC's. No other environment needs them.
 17. **Cube's moving grid.** The compute shaders TextureProcessor3D runs (a 6×6×6 texture), as our own `ComputeShader`
     objects (a format not yet looked at), dispatched by the plugin, and a grid material that reads the texture
     (3D-texture lookups), built on step 16. Compared with 1.47.0 using "EP test Cube". Estimate: 2–3 weeks.
