@@ -131,6 +131,7 @@ Every SimpleLit and CustomParticles material of Coldplay now has a shader of our
 | Ribbons*Flat | SimpleLit SDF Masked | ribbondisp, sdfmaskflat |
 | BGBakedBloom (background) | SimpleLit Masked Distortion | simplelit, bgbloom |
 | RunwayNoise | CustomParticles Masked Distortion | particles, runway |
+| ParticleStars | CustomParticles Stars | stars, stars |
 
 - **Ribbons:** the SDF emission through two scrolling masks (the first added, the second `lerp(1, m, intensity)`, per
   channel: x scales the colour, y is the gradient position), displaced along their vertex colours (`* 2 - 1`) by a 2D
@@ -140,6 +141,12 @@ Every SimpleLit and CustomParticles material of Coldplay now has a shader of our
   vertex program.
 - **Background:** a distorted emission texture through a mask, animated by `_Time` (no `_CUSTOM_TIME_FREEZE`).
 - **Runway:** main texture and two masks read as red, all scrolling, the main texture distorted.
+- **Stars** (added after Siggi spotted them, 2026-12-26): each star is a quad of a sparkle sprite (the main texture's
+  alpha). Its two masks are read through the mesh's second UV set, whose `y` is a value per star, so each star twinkles on
+  its own row of the scrolling masks and mostly shows as a faint dot. The PS4's CustomParticles has no
+  `SECONDARY_UVS_MASK` variant: the nearest one dropped the masks and drew every star as its full sprite. A light event
+  (ID 350) drives `_Color`, so in bright sections (Paradise's intro) they show as sparkles, as on PC. The mesh has no
+  vertex colours (read as white), so `VERTEX_COLOR` is left out.
 - **Colour spaces:** our shaders compute in gamma space as PC does; the game decodes sRGB textures when sampling. Each
   texture slot declares how it is read (`srgb`: true, false or `'flag'`); for `'flag'` the converter writes
   `<slot>_SRGB` from the texture (the gradients: LutFire2D is linear, LutRBW sRGB, which made the RBW variants too
@@ -151,7 +158,7 @@ Every SimpleLit and CustomParticles material of Coldplay now has a shader of our
   `_BloomPrePassTexture`, `_CustomFogAttenuation`, `_CustomFogOffset`, `_CustomFogTextureToScreenRatio` and
   `_BaseColorBoost` are globals: in the programs' reflection but not properties (a material value would hide them).
 - Console (Paradise, 0:39 and 1:48 against PC): the blue and golden haze, the dome, spheres and ribbons match closely.
-  Left: the runway is a harder white than PC's soft gradient.
+  Left: the runway is a harder white than PC's soft gradient. Stars (Paradise, 0:09 and 0:44 against PC): match.
 
 ## Stereo instancing (VR)
 

@@ -41,23 +41,3 @@ define amdgpu_vs void @main(<2 x i32> inreg %fetch, <2 x i32> inreg %vb, <4 x i3
   call void @llvm.amdgcn.exp.f32(i32 34, i32 15, float %wx, float %wy, float %wz, float 1.0, i1 false, i1 false)
   ret void
 }
-; (u, v) * ST.xy + ST.zw + t * panning * ST.xy (ST at st, panning at pan)
-define internal <2 x float> @panUv(<4 x i32> %cb, i32 %st, i32 %pan, float %u, float %v, float %t) alwaysinline {
-  %sx = call float @cbf(<4 x i32> %cb, i32 %st)
-  %st1 = add i32 %st, 4
-  %sy = call float @cbf(<4 x i32> %cb, i32 %st1)
-  %st2 = add i32 %st, 8
-  %ox = call float @cbf(<4 x i32> %cb, i32 %st2)
-  %st3 = add i32 %st, 12
-  %oy = call float @cbf(<4 x i32> %cb, i32 %st3)
-  %px = call float @cbf(<4 x i32> %cb, i32 %pan)
-  %pan1 = add i32 %pan, 4
-  %py = call float @cbf(<4 x i32> %cb, i32 %pan1)
-  %uu = call float @llvm.fma.f32(float %px, float %t, float %u)
-  %vv = call float @llvm.fma.f32(float %py, float %t, float %v)
-  %ru = call float @llvm.fma.f32(float %uu, float %sx, float %ox)
-  %rv = call float @llvm.fma.f32(float %vv, float %sy, float %oy)
-  %r0 = insertelement <2 x float> undef, float %ru, i32 0
-  %r = insertelement <2 x float> %r0, float %rv, i32 1
-  ret <2 x float> %r
-}

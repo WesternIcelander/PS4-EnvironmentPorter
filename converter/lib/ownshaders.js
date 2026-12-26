@@ -22,7 +22,7 @@ const SIMPLE_LIT_STATE = { srcBlend: '_BlendSrcFactor', dstBlend: '_BlendDstFact
 // Defaults where a material lacks the property (PC SimpleLit's defaults; the render state's are an opaque draw).
 const DEFAULTS = { _Color: [1, 1, 1, 1], _EmissionTexColor: [1, 1, 1, 1], _InputUvMultiplier: [1, 1, 0, 0], _DistortionAxes: [1, 1, 0, 0],
   _AmbientMultiplier: [1], _EmissionTexBloomIntensity: [1], _EmissionBrightness: [1], _EmissionGradientIntensity: [1], _DistortionStrength: [1], _SDFPointIntensity: [1], _SDFNegativeIntensity: [1], _SDFNoiseIntensity: [1], _SDFNoiseScale: [1], _DisplacementAxisMultiplier: [1, 1, 1, 1], _VertexDisplacementMaskMultiplier: [1], _VertexDisplacement3DTexScale: [1], _EmissionMaskIntensity: [1], _SecondaryEmissionMaskIntensity: [1], _EmissionMask_ST: [1, 1, 0, 0],
-  _ZTest: [4], _ZWrite: [1], _Cull: [2], _CustomZWrite: [1], _CullMode: [2], _Intensity: [1], _AlphaMultiplier: [1], _MaskStrength: [1], _Mask2Strength: [1], _QuestWhiteboostMultiplier: [1], _FogScale: [1], _BlendSrcFactor: [1], _BlendSrcFactorA: [1], _StencilComp: [8] };
+  _ZTest: [4], _ZWrite: [1], _Cull: [2], _CustomZWrite: [1], _CullMode: [2], _Intensity: [1], _AlphaMultiplier: [1], _MaskStrength: [1], _Mask2Strength: [1], _QuestWhiteboostMultiplier: [1], _BloomMultiplier: [1], _FogScale: [1], _BlendSrcFactor: [1], _BlendSrcFactorA: [1], _StencilComp: [8] };
 const P = (type, ...names) => names.map(name => ({ name, type, default: type === 'Texture' ? 'white' : DEFAULTS[name] }));
 const P3D = (...names) => P('Texture', ...names).map(p => ({ ...p, dim: 3 }));
 // srgb: how a shader reads the texture (lib/rules.js Material): true (an sRGB texture, taken back to gamma), false (raw:
@@ -132,6 +132,25 @@ SHADERS['EnvironmentPorter/CustomParticles Masked Distortion'] = {
     ...P('Float', '_TimeOffset', '_MaskStrength', '_Mask2Strength', '_DistortionStrength', '_Intensity', '_FogHeightScale', '_FogHeightOffset',
       '_QuestWhiteboostMultiplier', '_AlphaMultiplier', '_FogStartOffset', '_FogScale', '_MainTex_SRGB', '_MaskTex_SRGB', '_Mask2Tex_SRGB'),
     ...SRGB('flag', P('Texture', '_MainTex', '_MaskTex', '_Mask2Tex')), ...SRGB(false, P('Texture', '_DistortionTex')),
+    ...P('Float', ...new Set(Object.values(CUSTOM_PARTICLES_STATE))),
+  ],
+};
+
+// Coldplay's stars: CustomParticles with its two masks on the mesh's second UVs (a value per star, so each twinkles on
+// its own row of the scrolling masks). The PS4's build has no secondary-UV variant: the nearest one drops the masks and
+// draws every star as its whole sparkle sprite.
+SHADERS['EnvironmentPorter/CustomParticles Stars'] = {
+  pcShader: CUSTOM_PARTICLES,
+  required: ['MAIN_TEXTURE', 'MASK', 'MASK2', 'MASK_RED_IS_ALPHA', 'MASK2_RED_IS_ALPHA', 'SECONDARY_UVS_MASK', 'SECONDARY_UVS_MASK2',
+    '_SECONDARY_UVS_IMPORT', 'SQUARE_ALPHA'],
+  allowed: ['VERTEX_COLOR', '_WHITEBOOSTTYPE_ALWAYS'],
+  vertex: 'stars', fragment: 'stars', state: CUSTOM_PARTICLES_STATE,
+  properties: [
+    ...P('Color', '_Color'),
+    ...P('Vector', '_UvPanning', '_MaskPanning', '_Mask2Panning', '_TimeHelperOffset'),
+    ...P('Float', '_TimeOffset', '_MaskStrength', '_Mask2Strength', '_Intensity', '_AlphaMultiplier', '_QuestWhiteboostMultiplier',
+      '_BloomMultiplier', '_MaskTex_SRGB', '_Mask2Tex_SRGB'),
+    ...P('Texture', '_MainTex'), ...SRGB('flag', P('Texture', '_MaskTex', '_Mask2Tex')),
     ...P('Float', ...new Set(Object.values(CUSTOM_PARTICLES_STATE))),
   ],
 };

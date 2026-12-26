@@ -482,3 +482,24 @@ define internal <4 x float> @fogParamAt(<4 x float> %clip, <4 x i32> %cam, i32 %
   %r3 = insertelement <4 x float> %r2, float %w, i32 3
   ret <4 x float> %r3
 }
+
+; (u, v) * ST.xy + ST.zw + t * panning * ST.xy (ST at st, panning at pan)
+define internal <2 x float> @panUv(<4 x i32> %cb, i32 %st, i32 %pan, float %u, float %v, float %t) alwaysinline {
+  %sx = call float @cbf(<4 x i32> %cb, i32 %st)
+  %st1 = add i32 %st, 4
+  %sy = call float @cbf(<4 x i32> %cb, i32 %st1)
+  %st2 = add i32 %st, 8
+  %ox = call float @cbf(<4 x i32> %cb, i32 %st2)
+  %st3 = add i32 %st, 12
+  %oy = call float @cbf(<4 x i32> %cb, i32 %st3)
+  %px = call float @cbf(<4 x i32> %cb, i32 %pan)
+  %pan1 = add i32 %pan, 4
+  %py = call float @cbf(<4 x i32> %cb, i32 %pan1)
+  %uu = call float @llvm.fma.f32(float %px, float %t, float %u)
+  %vv = call float @llvm.fma.f32(float %py, float %t, float %v)
+  %ru = call float @llvm.fma.f32(float %uu, float %sx, float %ox)
+  %rv = call float @llvm.fma.f32(float %vv, float %sy, float %oy)
+  %r0 = insertelement <2 x float> undef, float %ru, i32 0
+  %r = insertelement <2 x float> %r0, float %rv, i32 1
+  ret <2 x float> %r
+}

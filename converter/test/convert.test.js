@@ -153,7 +153,7 @@ test('Coldplay: the dome, the spheres and the ribbons get our shaders and keep t
   assert.deepStrictEqual(r.report.ownShaders, { Hemisphere: G, HemisphereRBW: G, SpheresWithNoise: SDFG, SpheresWithNoiseRBW: SDFG, SpheresFlat: SDF,
     RibbonsCircleWithNoise: RG, RibbonsCircleWithNoiseRBW: RG, RibbonsSpiralWithNoise: RG, RibbonsSpiralWithNoiseRBW: RG, RibbonsCircleFlat: RF, RibbonsSpiralFlat: RF,
     LasersSpheresFlat: 'EnvironmentPorter/SimpleLit SDF Static', BGBakedBloom: 'EnvironmentPorter/SimpleLit Masked Distortion',
-    RunwayNoise: 'EnvironmentPorter/CustomParticles Masked Distortion' });
+    RunwayNoise: 'EnvironmentPorter/CustomParticles Masked Distortion', ParticleStars: 'EnvironmentPorter/CustomParticles Stars' });
   for (const n of [G, SDFG, SDF, RG, RF, 'EnvironmentPorter/SimpleLit SDF Static', 'EnvironmentPorter/SimpleLit Masked Distortion',
     'EnvironmentPorter/CustomParticles Masked Distortion']) assert.strictEqual(r.report.addedObjects['Shader ' + n], 1);
   // 37 before step 16: the setters of the dome (1), the spheres (32) and the ribbons (4) all keep _EmissionGradientPosition.
