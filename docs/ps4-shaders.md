@@ -101,3 +101,18 @@ Not yet: stereo instancing variants for the headset (only FPFC tested), keywords
   1 normal, 2 tangent, 3 colour, 4+ uvs. The sphere mesh has no colours (PC reads white), so the program takes none.
 - On the console at 0:39 and 1:24: geometry right, the colours follow PC's (yellow/red, then magenta/teal), harder
   banded than PC's, and every sphere lit where PC dims some (the SDF points, still unset on the PS4).
+
+## SDF points and granularity multipliers (Coldplay, 2026-12-26)
+
+- **SDF points.** On PC, `SDFArrayManager.Update` sets the global `_SDFPointArray` every frame to
+  `(position, sqrtRadius)` of its three `SDFPoint`s, and `FloatSDFPointScaleEffect` sets a point's `sqrtRadius` to
+  `clamp(value, 0, 10)` (it starts at 1; the serialized `_radius` is unused). The PS4 has neither class. The converter
+  writes `sdfArray` (the points' places) and `sdfScale` (point, bounds) entries; the plugin does the manager's work after
+  `AudioTimeSyncController.Update` (hooked only when an environment has an `sdfArray`) with
+  `Shader.SetGlobalVectorArray`. The points sit under `LightGroupTranslation*Transform`s, so they move.
+- **Granularity.** PC's `FloatArrayMaterialPropertyEffectTarget` sets `clamp(value * _granularityMultiplier, bounds)`;
+  the PS4's class has no multiplier. Coldplay uses 0.25 on `_SDFNoiseScale` (32 targets), 10 on `_TimeOffset` (32) and
+  0.02 on `_DisplacementStrength` (4). Without it the spheres' noise was 4 times too fine (narrow hard bands). The
+  converter writes `granularity` entries (place, property, multiplier) for targets whose multiplier isn't 1; the plugin
+  hooks `SetValue`/`TriggerValue`, looks the target up once by instance id and multiplies the value.
+- Console (Paradise at 1:50): the spheres show PC's broad, smooth colour bands.

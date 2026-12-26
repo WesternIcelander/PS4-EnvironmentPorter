@@ -29,14 +29,24 @@ const ZERO_GUID = '0'.repeat(32);
 const STUB_CLASS = 'FloatFxGroupEffectCollectionTarget';
 
 // The stubbed effect targets the plugin runs (src/effects.c), as written into environment.json: (PC value, place of a
-// Transform reference, place of a GameObject reference) -> the effect's data. A place is null for a null reference.
+// Transform reference, of a GameObject reference, of a component reference's GameObject) -> the effect's data. A place
+// is null for a null reference. SDFArrayManager isn't a stub (nothing calls it; it is dropped) but the plugin does its
+// work too: Coldplay's SDF points (PLAN.md step 16).
 const f32 = x => Math.fround(x);
 const EFFECTS = {
   FloatLocalScaleEffect: (v, t) => ({ scale: { transforms: v._transforms.map(t), min: f32(v._valueBounds.x), max: f32(v._valueBounds.y) } }),
   SwitchGameObjectEffectTarget: (v, t, g) => ({ switch: [g(v._gameObject01), g(v._gameObject02)] }),
   SwitchGameObjectArrayEffectTarget: (v, t, g) => ({ switchArray: v.gameObjects.map(x => ({ threshold: f32(x.threshold), gameObject: g(x.gameObject) })) }),
   RotateToTargetEffect: (v, t) => ({ rotate: { transform: t(v._transform), euler: [v._targetLocalEulerAngles.x, v._targetLocalEulerAngles.y, v._targetLocalEulerAngles.z].map(f32) } }),
+  FloatSDFPointScaleEffect: (v, t, g, c) => ({ sdfScale: { point: c(v._colorPoints), min: f32(v._valueBounds.x), max: f32(v._valueBounds.y) } }),
+  SDFArrayManager: (v, t, g, c) => ({ sdfArray: { points: v._sdfPointArray.map(c) } }),
+  // Not a stub: the PS4 has the class, without PC's _granularityMultiplier (PC sets clamp(value * multiplier, bounds)).
+  // The plugin multiplies the value before the PS4's class clamps it. Only where the multiplier isn't 1.
+  FloatArrayMaterialPropertyEffectTarget: v => (v._granularityMultiplier === undefined || v._granularityMultiplier === 1 ? null
+    : { granularity: { property: v._propertyName, multiplier: f32(v._granularityMultiplier) } }),
 };
+const KEPT_EFFECTS = new Set(['FloatArrayMaterialPropertyEffectTarget']); // PS4 classes with an effect entry
+const DROPPED_EFFECTS = new Set(['SDFArrayManager']);
 
 // Layout entry (classes/scripts of the layouts file) -> type tree nodes as the reader makes them.
 function layoutTree(entry) {
@@ -205,7 +215,16 @@ class Converter {
       if (at === undefined) { missing++; return null; }
       return at;
     };
-    const effect = { at: places.gameObject.get(v.m_GameObject.m_PathID), ...make(v, ref('transform'), ref('gameObject')) };
+    const byId = new Map(sf.objects.map(x => [x.pathID, x]));
+    const component = p => { // the place of a component's GameObject
+      if (p.m_PathID === 0n) return null;
+      const x = p.m_FileID === 0 && byId.get(p.m_PathID);
+      const at = x ? places.gameObject.get(readObject(x, sf.le, sf.refTypes).value.m_GameObject.m_PathID) : undefined;
+      if (at === undefined) { missing++; return null; }
+      return at;
+    };
+    const data = make(v, ref('transform'), ref('gameObject'), component); if (!data) return;
+    const effect = { at: places.gameObject.get(v.m_GameObject.m_PathID), ...data };
     if (effect.at === undefined) { count(this.report.effectsSkipped, name + ' (GameObject not found)'); return; }
     if (missing) count(this.report.effectsSkipped, name + ' (references outside its scene: left out)', missing);
     count(this.report.effects, name);
@@ -225,10 +244,13 @@ class Converter {
         if (t.m_PathID !== 0n) groupTargets.add((t.m_FileID === 0 ? cab : sf.externals[t.m_FileID - 1].cab) + ':' + t.m_PathID);
     }
     this.droppedSet = new Set(); this.stubSet = new Set(); this.effects = [];
+    for (const { cab, sf } of files) for (const o of sf.objects) if (o.classID === 114 && this.layoutOf(sf, cab, o)) {
+      const name = this.className(sf, cab, o); if (KEPT_EFFECTS.has(name)) this.effectOf(cab, sf, o, name);
+    }
     for (const { cab, sf } of files) for (const o of sf.objects) if (!this.layoutOf(sf, cab, o)) {
       const key = cab + ':' + o.pathID; const name = this.className(sf, cab, o);
       if (groupTargets.has(key)) { this.stubSet.add(key); count(this.report.stubbed, name + ' -> ' + STUB_CLASS); this.effectOf(cab, sf, o, name); }
-      else { this.droppedSet.add(key); count(this.report.droppedObjects, name); }
+      else { this.droppedSet.add(key); count(this.report.droppedObjects, name); if (DROPPED_EFFECTS.has(name)) this.effectOf(cab, sf, o, name); }
     }
     // Property setters of renderers whose material moves to another shader (rules.js Material, lib/remap.js).
     this.renames = propertyRenames(files, (sf, o) => readObject(o, sf.le, sf.refTypes).value);

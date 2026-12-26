@@ -156,6 +156,18 @@ test('Coldplay: the dome and the spheres get our shaders and keep their properti
   assert.strictEqual(r.report.rules['property _EmissionTexColor -> _Color'], undefined);
 });
 
+test('Coldplay: SDF points, their scale effects and the granularity multipliers PS4 lacks become effect entries', { skip: !havePc && 'no PC install (BS_PC)' }, () => {
+  const { convertEnvironment } = require('../convert'); const { PcGame } = require('../lib/pcgame');
+  const fx = convertEnvironment(new PcGame(PC), 'coldplayenvironment').manifest.effects;
+  const arr = fx.filter(e => e.sdfArray);
+  assert.strictEqual(arr.length, 1); assert.strictEqual(arr[0].sdfArray.points.length, 3);
+  const scales = fx.filter(e => e.sdfScale);
+  assert.ok(scales.length > 0);
+  for (const e of scales) { assert.ok(arr[0].sdfArray.points.includes(e.sdfScale.point)); assert.deepStrictEqual([e.sdfScale.min, e.sdfScale.max], [0, 10]); }
+  const gran = {}; for (const e of fx.filter(e => e.granularity)) { const k = e.granularity.property + ' x' + e.granularity.multiplier; gran[k] = (gran[k] || 0) + 1; }
+  assert.deepStrictEqual(gran, { '_SDFNoiseScale x0.25': 32, '_TimeOffset x10': 32, '_DisplacementStrength x0.019999999552965164': 4 });
+});
+
 test('alpha from red: RGBA32 and RGB24 (all mips) become RGBA32 with alpha = red; others are left alone', () => {
   const { alphaFromRed } = require('../lib/remap');
   const t4 = { m_TextureFormat: 4 };

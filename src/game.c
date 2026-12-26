@@ -26,6 +26,7 @@ static const ClassLookup CLASSES[] = {
     {&g_game.AssetBundleCreateRequest, "UnityEngine", "AssetBundleCreateRequest"},
     {&g_game.AssetBundleRequest, "UnityEngine", "AssetBundleRequest"},
     {&g_game.Application, "UnityEngine", "Application"},
+    {&g_game.Vector4, "UnityEngine", "Vector4"},
     {&g_game.Addressables, "UnityEngine.AddressableAssets", "Addressables"},
     {&g_game.ResourceLocationMap, "UnityEngine.AddressableAssets.ResourceLocators", "ResourceLocationMap"},
     {&g_game.ResourceLocationBase, RL, "ResourceLocationBase"},
@@ -78,6 +79,14 @@ static const MethodLookup METHODS[] = {
      0x02E75A20},
     {&g_game.Transform_set_localRotation_Injected, "UnityEngine", "Transform", "set_localRotation_Injected", 1,
      0x02E75A80},
+    {&g_game.Transform_get_position_Injected, "UnityEngine", "Transform", "get_position_Injected", 1, 0x02E74420},
+    {&g_game.Shader_PropertyToID, "UnityEngine", "Shader", "PropertyToID", 1, 0x02E11C80},
+    {&g_game.Shader_SetGlobalVectorArray, "UnityEngine", "Shader", "SetGlobalVectorArray", -1, 0x02E189B0},
+    {&g_game.AudioTimeSyncController_Update, "", "AudioTimeSyncController", "Update", 0, 0x01B3E500},
+    {&g_game.FloatArrayMaterialPropertyEffectTarget_SetValue, "", "FloatArrayMaterialPropertyEffectTarget", "SetValue", 3,
+     0x01C7D5D0},
+    {&g_game.FloatArrayMaterialPropertyEffectTarget_TriggerValue, "", "FloatArrayMaterialPropertyEffectTarget",
+     "TriggerValue", 3, 0x01C7D990},
 };
 
 int game_lookup(void)

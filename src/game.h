@@ -9,6 +9,7 @@ typedef struct {
     Il2CppClass *EnvironmentsListModel, *EnvironmentInfoSO, *SceneInfo, *AssetBundle, *AssetBundleCreateRequest;
     Il2CppClass *AssetBundleRequest;
     Il2CppClass *Application;
+    Il2CppClass *Vector4;
     Il2CppClass *Addressables, *ResourceLocationMap, *ResourceLocationBase, *SceneInstance, *IResourceLocation;
     const MethodInfo *EnvironmentsListModel_ctor;                   // (IEnumerable<EnvironmentInfoSO>)
     const MethodInfo *EnvironmentsListModel_CreateFromAddressables; // ()
@@ -44,6 +45,14 @@ typedef struct {
     const MethodInfo *Transform_set_localScale_Injected;    // (ref Vector3)
     const MethodInfo *Transform_get_localRotation_Injected; // (out Quaternion)
     const MethodInfo *Transform_set_localRotation_Injected; // (ref Quaternion)
+    const MethodInfo *Transform_get_position_Injected;      // (out Vector3)
+    // Coldplay's SDF points (effects.c): what PC's SDFArrayManager does every frame.
+    const MethodInfo *Shader_PropertyToID;                  // static (string) -> int
+    const MethodInfo *Shader_SetGlobalVectorArray;          // static (int nameID, Vector4[] values)
+    const MethodInfo *AudioTimeSyncController_Update;       // () every frame of a level
+    // PC's _granularityMultiplier, which the PS4's class lacks (effects.c).
+    const MethodInfo *FloatArrayMaterialPropertyEffectTarget_SetValue;     // (int groupId, int elementId, float value)
+    const MethodInfo *FloatArrayMaterialPropertyEffectTarget_TriggerValue; // (int groupId, int elementId, float value)
 } Game;
 
 extern Game g_game;
@@ -58,6 +67,7 @@ extern Game g_game;
 #define LIST_SIZE  0x18 // List<T>._size: int
 #define OBJECT_CACHED_PTR 0x10 // UnityEngine.Object.m_CachedPtr: the native object, 0 once destroyed
 #define FFX_COLLECTION_TARGETS 0x20 // FloatFxGroupEffectCollectionTarget._floatFxGroupEffectTargets
+#define FAMPET_PROPERTY_NAME 0x28  // FloatArrayMaterialPropertyEffectTarget._propertyName: string
 
 // Looks everything up. Returns the number of lookups that failed or didn't match the dump (0 = all good).
 int game_lookup(void);
