@@ -1,0 +1,66 @@
+# Our own PS4 shaders (PLAN.md step 16)
+
+The converter can write Unity 2022.3 `Shader` objects for the PS4 player around GPU programs built from our own
+sources (`shaders/`). No program or data of either game goes in. The formats below were worked out from the PS4
+game's shaders (`docs/recon/custom-shaders.md` has the recon); the tools in `tools/shaders/` read the dump at run time
+and print only names and numbers.
+
+## Building programs
+
+`node tools/shaders/build.js` builds `shaders/` with LLVM 18 in the `ps4-goldhen-build` image (GFX7, `bonaire`) into
+`converter/data/ps4-shaders.json`, which the converter ships. `--check` fails when the JSON is older than a source; the
+converter tests check the same.
+
+- `*.vert.ll`, LLVM IR vertex programs. The function's VGPR arguments are what the fetch shader loads (position in
+  v[4:6] and so on); the build puts the call to the fetch shader, `s_swappc_b64 s[0:1], s[0:1]`, in front.
+- `*.frag.ll`, LLVM IR pixel programs. Each is built twice, `.frag16` (colour exported as 16-bit pairs) and `.frag32`
+  (32-bit); the game picks one by the render target's format.
+- `*.s`, GCN assembly (the first, solid-colour programs).
+- `common.ll` is appended to every IR program: matrix helpers, sampling, exports. The build expands
+  `%x = interp %ij, %prim, <attr>, <channel>` (LLVM wants those two as constants, so a function can't take them).
+- A `; ps4: {json}` line in each source describes what it binds: vertex inputs (Unity channel, VGPR, size), builtin
+  constant buffers, exports; pixel textures, constant buffers with their members, interpolants.
+
+## User data (where a program finds its resources)
+
+As the game's compiler lays it out (`userData()` in `converter/lib/ps4shader.js`):
+
+- **Vertex:** fetch shader s[0:1], vertex buffer table s[2:3], constant buffers at s4 and s8. More constant buffers
+  go in a table that an extended user data pointer at s[12:13] points to.
+- **Pixel, no textures:** constant buffers at s0, s4, ...
+- **Pixel with textures:** first texture s[0:7], its sampler s[8:11]; then either one constant buffer at s12, or the
+  pointer at s[12:13] with the other textures, their samplers and the constant buffers in its table. The primitive
+  mask (m0 for interpolation) comes in the SGPR after the user data.
+
+## The Shader object
+
+One pass, one subprogram per stage in tier 3 (`m_ShaderRequirements` 33, platform 11), `m_ShaderIsBaked`. The
+compressed blob has four entries: vertex parameters, pixel parameters, vertex program, pixel program.
+
+- **Parameter entry:** constant buffers (name, size, members: name, type, rows, columns, matrix flag, array size,
+  offset; then structs), then bindings: `name, 1, slot, 0` for a constant buffer, `name, 0, texture, sampler, 4` for
+  a texture.
+- **Program entry:** magic `0x0c0a75ba`, type (26 vertex, 27 pixel), keywords, then records: vertex tag 0 (plus empty
+  1 and 2) and a tail of the channel mask and (channel, vertex component) pairs; pixel tags 3 and 4 (fp16 and 32-bit
+  export) and 8 zero bytes.
+- **Sony program** (each record): prefix, `Shdr` header, stage registers (resource counts, export and input
+  semantics, the user data slots), the code, a footer, and the **reflection data**.
+
+## Reflection data: required
+
+Without it our vertex program drew garbage on the console (2026-12-26): Unity matches the mesh's channels to the
+inputs through it. Layout (`reflection()`): header (buffer count, 0, element count, sampler count, inputs | outputs
+<< 8, 0, string table size); buffers, textures first (`<name>.t`, kind `0x00030102`), then constant buffers (kind
+`0x006a0416`); elements; samplers (`<name>.s`); attributes (components - 1 | class << 8 | semantic index << 16 |
+position << 24; class 0x24 generic, 0x2e position, 0x38 render target), with their semantic names; then the strings.
+Names are self-relative offsets.
+
+## Console checks (Paradise in Coldplay, 2026-12-26)
+
+- Solid colour, our vertex and pixel programs, everything written by `ps4shader.js`: correct shapes and colour.
+  UnityPerDraw works in the per-variant blob or in the pass's common parameters.
+- Without reflection: garbage geometry.
+- Textured (LLVM IR): the dome showed its noise texture with its tiling; a constant-buffer colour in the same shader
+  was right. Alpha is bloom in this game: alpha 1 over a large area washes it out white.
+
+Not yet: stereo instancing variants for the headset (only FPFC tested), keywords, the replacement shaders themselves.

@@ -1,0 +1,157 @@
+{
+ "solid.frag16": {
+  "code": "AAGCwn8AjL8FAgB+BwICfgQAAF4GAgJeDxwA+AABAAAAAIG/",
+  "sgprs": 8,
+  "vgprs": 2,
+  "iface": {
+   "stage": "pixel",
+   "cbs": [
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 16,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      }
+     ]
+    }
+   ],
+   "inputs": 0
+  },
+  "source": "632fa153728b"
+ },
+ "solid.frag32": {
+  "code": "AAGCwn8AjL8EAgB+BQICfgYCBH4HAgZ+DxgA+AABAgMAAIG/",
+  "sgprs": 8,
+  "vgprs": 4,
+  "iface": {
+   "stage": "pixel",
+   "cbs": [
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 16,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      }
+     ]
+    }
+   ],
+   "inputs": 0
+  },
+  "source": "21b3431c914d"
+ },
+ "solid.vert": {
+  "code": "ACGAvgAFBsNECQ7DcACMvwwIEBAQChA+FAwQPhgQEAYNCBIQEQoSPhUMEj4ZEhIGDggUEBIKFD4WDBQ+GhQUBg8IFhATChY+FwwWPhsWFgYcEBgQIBIYPiQUGD4oFhg+HRAaECESGj4lFBo+KRYaPh4QHBAiEhw+JhQcPioWHD4fEB4QIxIePicUHj4rFh4+zwgA+AwNDg+AAgB+DwIA+AAAAAAAAIG/",
+  "sgprs": 44,
+  "vgprs": 16,
+  "iface": {
+   "stage": "vertex",
+   "inputs": [
+    {
+     "channel": 0,
+     "vgpr": 4,
+     "size": 3
+    }
+   ],
+   "cbs": [
+    "UnityPerDraw",
+    "UnityPerFrame"
+   ],
+   "exports": 1
+  },
+  "source": "fd2f8027fe70"
+ },
+ "texture.frag16": {
+  "code": "fgSUvn4K/r4QA/y+AA3GwgAACMgAAQzIAQAJyAEBDch/AIy/EgIAfhMCAn4AAJbSAiEABAEAltIDIwQEfhT+hwAPgPAAAEAAcA+Mvw8GBhAOBAQQDQICEAwAABAAAwBeAgcCXg8cAPgAAQAAAACBvw==",
+  "sgprs": 22,
+  "vgprs": 4,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_MainTex"
+   ],
+   "cbs": [
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 32,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_MainTex_ST",
+       "cols": 4,
+       "offset": 16
+      }
+     ]
+    }
+   ],
+   "inputs": 1
+  },
+  "source": "e71d168413b9"
+ },
+ "texture.frag32": {
+  "code": "fgSUvn4K/r4QA/y+AA3GwgAACMgAAQzIAQAJyAEBDch/AIy/EgIAfhMCAn4AAJbSAiEABAEAltIDIwQEfhT+hwAPgPAAAEAAcA+Mvw8GBhAOBAQQDQICEAwAABAPGAD4AAECAwAAgb8=",
+  "sgprs": 22,
+  "vgprs": 4,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_MainTex"
+   ],
+   "cbs": [
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 32,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_MainTex_ST",
+       "cols": 4,
+       "offset": 16
+      }
+     ]
+    }
+   ],
+   "inputs": 1
+  },
+  "source": "e71d168413b9"
+ },
+ "texture.vert": {
+  "code": "ACGAvggFxsIABcDCfwCMvxICAH4RAgJ+EAIEfgAAltICCAIEAQCW0gEIBgQCAJbSAAgKBAIAltIECgoEAQCW0gUKBgQAAJbSBgoCBEwJwMJECcjCAACW0g4MAgQBAJbSDQwGBAIAltIMDAoEfwCMvwcCBn4GAgh+BQIKfgQCDH4DAJbSEwQOBAQAltISBBIEBQCW0hEEFgQCAJbSEAQaBAIAltIUAgoEBQCW0hUCFgQEAJbSFgISBAEAltIXAg4EAQCW0gMABgQDAJbSAgASBAQAltIBABYEAACW0gAACgTPCAD4AAQDAYACBH4PAgD4CAkCAgAAgb8=",
+  "sgprs": 24,
+  "vgprs": 10,
+  "iface": {
+   "stage": "vertex",
+   "inputs": [
+    {
+     "channel": 0,
+     "vgpr": 4,
+     "size": 3
+    },
+    {
+     "channel": 4,
+     "vgpr": 8,
+     "size": 2
+    }
+   ],
+   "cbs": [
+    "UnityPerDraw",
+    "UnityPerFrame"
+   ],
+   "exports": 1
+  },
+  "source": "e521f5d6da25"
+ }
+}

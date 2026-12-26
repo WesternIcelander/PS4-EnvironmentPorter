@@ -82,8 +82,15 @@ CustomMaps (`../CustomMaps`, submodule `external/CustomMaps`) loads custom level
   - Edit and commit in `../Shared`, then move the submodule (`git submodule update --remote`) and commit that here.
   - Keep it free of project-specific code, and run its host test (`tests/host/run.sh`) after changing `hook.c`.
 - **The plugin must not depend on FPFCMode** (`../FPFCMode`, a first-person testing aid).
-- **Commits:** commit when a step of the plan is complete, with a message naming the step, then push (Siggi,
-  2026-12-17: push after commits). Push `../Shared` first if the submodule moved.
+- **Commits** (Siggi, 2026-12-26):
+  - Each step of the plan gets at least one commit, and may get more: commit whenever a piece of it works and
+    makes sense on its own.
+  - Name the step in the message, then push (Siggi, 2026-12-17: push after commits).
+  - Push `../Shared` first if the submodule moved.
+- **Keep going** (Siggi, 2026-12-26): continue with the plan's next piece of work without waiting for Siggi to say
+  "continue". Stop only for decisions that are his to make.
+  - **Never start the release step** (step 18 now, or whichever step releases) or any part of it without Siggi's
+    okay. That includes tags, GitHub releases, packages and anything published.
 - **Testing on the console** (PS4 MCP tools; the shared rules in `../CLAUDE.md` cover the PS4 lock and crashes):
   quit test levels once checked; don't play them to the end.
 - Custom scores must never be uploaded to PSN.
