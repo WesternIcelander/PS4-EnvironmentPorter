@@ -42,7 +42,9 @@ test('HipHopMixtape2 and Halloween2026 convert completely, with their textures',
     const c = new Converter({ layouts: L, pc, rules: RULES }); const out = c.convert(cabs);
     assert.deepStrictEqual(c.report.unresolved, {}, env + ': unresolved references');
     assert.deepStrictEqual(c.report.nulledRefs, {}, env + ': nulled references');
-    assert.deepStrictEqual(c.report.addedObjects, { SceneInfo: 1 }, env);
+    // Our own shaders (lib/ownshaders.js) are the only other objects a conversion adds.
+    const own = { hiphopmixtape2environment: ['SimpleLit Fence', 'SimpleLit Dice'], halloween2026environment: [] }[env];
+    assert.deepStrictEqual(c.report.addedObjects, { SceneInfo: 1, ...Object.fromEntries(own.map(n => ['Shader EnvironmentPorter/' + n, 1])) }, env);
     assert.deepStrictEqual(Object.keys(c.report.droppedObjects), ['MonoScript (copy; the PS4 has its own)'], env);
     let objects = 0;
     for (const { sf } of out) {
