@@ -263,5 +263,12 @@ constant, which didn't stop the flash, and then dumping the per-renderer block's
 - The waterfalls' transparent layer (CustomParticles): the main texture on the mesh's second UVs, distorted, with two
   scrolling red masks added to its alpha, and fog that lerps the colour to the bloom pre-pass (`_FOGTYPE_LERP`).
   `shaders/particlesuv2.vert.ll` and `waterfall.frag.ll`. The PS4's nearest variant multiplied the masks and dropped
-  the distortion and second UVs (a flat pink sheet). Their opaque layer (SimpleLit with a normal map, specular, point
-  lights and box-projected reflections) still uses the PS4's nearest variant.
+  the distortion and second UVs (a flat pink sheet).
+- Their opaque layer (SimpleLit): `shaders/waterfallopaque.vert.ll` exports a world tangent frame (bitangent from
+  `unity_WorldTransformParams.w` at UnityPerDraw 0x9c); `waterfallopaque.frag.ll` does the normal map, specular from the
+  five directional lights, the box-projected probe and the distorted emission with mask and white boost. The lights are
+  the globals the game's `LightManager` sets: `_DirectionalLightDirections`/`Positions`/`Colors` (float4[5]) and
+  `_DirectionalLightRadii` (float[5], padded to 16 bytes); the PS4's constructor allocates 5 of each, as PC does.
+- llc spilled SGPRs to scratch (which our programs can't have) at 102 SGPRs; full-precision divisions take an SGPR pair
+  each, so `waterfallopaque.frag.ll` divides with `fdiv afn` (reciprocal and multiply). `tools/shaders/asm.js` now
+  keeps llc's listing when a program needs scratch.

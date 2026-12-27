@@ -192,6 +192,25 @@ SHADERS['EnvironmentPorter/CustomParticles Stars'] = {
     allowed: [...SIMPLE_LIT_ALLOWED, 'LIGHT_FALLOFF', '_DISTORTION_TARGET_EMISSIONTEX'],
     vertex: 'probelit', fragment: 'flashlight', state: SIMPLE_LIT_STATE,
     properties: properties.filter(p => !/Mask|Whiteboost|Grayscale|ColoredMetal|WhiteOffset/.test(p.name)) };
+  // Rock Mixtape 2's opaque waterfalls: a normal-mapped diffuse texture with specular highlights from the five directional
+  // lights (the LightManager's globals), the box-projected probe, and a distorted, scrolling emission with an added mask
+  // and white boost. The PS4's nearest variant has none of the normal map, distortion or mask. _SECONDARY_UVS_IMPORT only
+  // passes uv1 on, which this variant doesn't read.
+  SHADERS['EnvironmentPorter/SimpleLit Waterfall'] = { pcShader: SIMPLE_LIT,
+    required: ['DIFFUSE_TEXTURE', 'NORMAL_MAP', 'SPECULAR', 'LIGHT_FALLOFF', 'REFLECTION_PROBE', 'REFLECTION_PROBE_BOX_PROJECTION', 'MULTIPLY_REFLECTIONS',
+      'EMISSION_MASK', '_MASKBLEND_ADD', '_EMISSIONTEXTURE_SIMPLE', '_EMISSIONCOLORTYPE_WHITEBOOST', 'DISTORTION_SIMPLE', '_DISTORTION_TARGET_EMISSIONTEX',
+      'FOG', 'HEIGHT_FOG'],
+    allowed: [...SIMPLE_LIT_ALLOWED, '_SECONDARY_UVS_IMPORT'],
+    vertex: 'waterfallopaque', fragment: 'waterfallopaque', state: SIMPLE_LIT_STATE,
+    properties: [
+      ...P('Color', '_Color', '_EmissionTexColor', '_NominalDiffuseLevel'),
+      ...P('Vector', '_InputUvMultiplier', '_EmissionTexSpeed', '_EmissionMaskSpeed', '_DistortionPanning', '_DistortionAxes', '_TimeHelperOffset'),
+      ...P('Float', '_TimeOffset', '_Smoothness', '_Metallic', '_AmbientMultiplier', '_AmbientMinimalValue', '_EmissionBrightness',
+        '_EmissionTexBloomIntensity', '_EmissionTexWhiteboostMultiplier', '_EmissionMaskIntensity', '_ReflectionProbeIntensity',
+        '_SpecularIntensity', '_NormalScale', '_DistortionStrength', '_FogHeightScale', '_FogHeightOffset', ...FOG),
+      ...P('Texture', '_EmissionTex', '_EmissionMask', '_DistortionTex', '_DiffuseTexture', '_NormalTexture'),
+      ...P('Float', ...Object.values(SIMPLE_LIT_STATE)),
+    ] };
 }
 
 // Rock Mixtape 2's transparent waterfalls: the main texture on the second UVs, distorted, plus two scrolling red masks,

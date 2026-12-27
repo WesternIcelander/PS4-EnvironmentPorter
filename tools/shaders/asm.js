@@ -21,7 +21,10 @@ function compile(ir) {
   const llc = 'llc-18 -march=amdgcn -mcpu=bonaire -O2';
   const r = inDocker({ 'a.ll': ir }, `${llc} /w/a.ll -o /w/a.lst && ${llc} -filetype=obj /w/a.ll -o /w/a.o && ` + TEXT);
   const lst = r['a.lst'].toString(); const num = k => Number((lst.match(new RegExp('; ' + k + ': (\\d+)')) || [])[1]);
-  if (num('ScratchSize') !== 0) throw new Error('program needs scratch memory');
+  if (num('ScratchSize') !== 0) {
+    const keep = path.join(os.tmpdir(), 'gcn-scratch.lst'); fs.writeFileSync(keep, lst);
+    throw new Error('program needs scratch memory (listing: ' + keep + ')');
+  }
   return { code: r['a.bin'], sgprs: num('NumSgprs'), vgprs: num('NumVgprs'), listing: lst };
 }
 module.exports = { assemble, compile };
