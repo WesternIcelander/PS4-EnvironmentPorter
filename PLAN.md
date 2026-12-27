@@ -37,7 +37,7 @@ release; each user converts their own PC install. The plugin works without Custo
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md, PS4 lock hook |
 | Feasibility | ✅ `docs/recon/environments.md` |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
-| Work | Steps 1–9 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. 5580e plays in it (step 9, the proof of concept). Halloween2026 loads and plays too (step 10); the other 6 (step 11), so all 8. The desktop app for users (step 12). The effects of the missing classes the PS4 can run (step 13). Shared assets that differ under the same id, and materials the PS4's shader variants draw wrong (step 14). Custom PS4 shaders are possible (step 15, recon). Our own PS4 shaders for Coldplay's SimpleLit and CustomParticles materials, with bloom fog and stereo (VR) variants (step 16). Cube's moving grid, computed by the plugin (step 17). Next: step 18 (release), with Siggi's okay |
+| Work | Steps 1–9 done: converter (layouts, reader and writer, objects, textures, `converter/convert.js`), plugin skeleton, environment registered, its scene loads and renders in a level on the console. 5580e plays in it (step 9, the proof of concept). Halloween2026 loads and plays too (step 10); the other 6 (step 11), so all 8. The desktop app for users (step 12). The effects of the missing classes the PS4 can run (step 13). Shared assets that differ under the same id, and materials the PS4's shader variants draw wrong (step 14). Custom PS4 shaders are possible (step 15, recon). Our own PS4 shaders for Coldplay's SimpleLit and CustomParticles materials, with bloom fog and stereo (VR) variants (step 16). Cube's moving grid, computed by the plugin (step 17). Now: fixes from the side-by-side PC/PS4 comparison (step 18). Then step 19 (release), with Siggi's okay |
 | Plugin | Skeleton, registration, scene loading and the proof of concept done (steps 6–9); light id limit raised and crash log added (step 10) |
 
 ## Approach
@@ -348,7 +348,18 @@ on, the tool version, and the components dropped.
       are no ComputeShader objects and no 3D-lookup material (`docs/grid.md`). On the console the wave matches
       1.47.0's test-map shots. Left: the cubes' own shading (chevron instead of bar) comes from the PS4's SimpleLit
       variant, not from the grid.
-18. **Release.** README (what it does, requirements: PC copy of Beat Saber, GoldHEN, CustomMaps), the supported
+18. **Side-by-side fixes.** (Siggi, 2026-12-27.) All 7 newer environments were recorded on PC 1.47.0 and on the console
+    with the same maps (`clips/`, git-ignored; synced by audio) and compared. Fixes, in Siggi's order:
+    - **Halloween2:** trees, pumpkins and house drew flat grey (the nearest PS4 variant adds directional diffuse light and
+      drops the emission mask), the pumpkins' glowing faces cyan. Our own probe-lit shaders for its 7 SimpleLit materials
+      (`shaders/probelit*`, `docs/ps4-shaders.md`). **Done** (2026-12-27): matches PC at 0:36 of 556e8, except the orange
+      sky glow and ground haze, which every environment shows weaker on the console.
+    - Prodigy: the smoke haze (BigSmokePS) doesn't show, so the crowd and the orange glow are missing; side blocks flat red.
+    - Rock Mixtape 2: the waterfalls are flat pink cutouts; the floating red particles are missing.
+    - Hip Hop Mixtape 2: floor rails and dice cubes bright white where PC has them dark.
+    - Later, if Siggi wants them: Grid's red glow, Prism's white lasers and frame, Halloween2026's ghosts, the weaker fog
+      and bloom everywhere.
+19. **Release.** README (what it does, requirements: PC copy of Beat Saber, GoldHEN, CustomMaps), the supported
     PC versions, packaging (prx + tool), licence, a check that no game content is in the release. What happens when
     PC updates: the app warns that a version is untested and suggests a tested one; add new versions to
     `converter/data/pc-versions.json` once checked on the console.

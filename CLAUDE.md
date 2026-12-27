@@ -89,7 +89,7 @@ CustomMaps (`../CustomMaps`, submodule `external/CustomMaps`) loads custom level
   - Push `../Shared` first if the submodule moved.
 - **Keep going** (Siggi, 2026-12-26): continue with the plan's next piece of work without waiting for Siggi to say
   "continue". Stop only for decisions that are his to make.
-  - **Never start the release step** (step 18 now, or whichever step releases) or any part of it without Siggi's
+  - **Never start the release step** (step 19 now, or whichever step releases) or any part of it without Siggi's
     okay. That includes tags, GitHub releases, packages and anything published.
 - **Testing on the console** (PS4 MCP tools; the shared rules in `../CLAUDE.md` cover the PS4 lock and crashes):
   quit test levels once checked; don't play them to the end.
