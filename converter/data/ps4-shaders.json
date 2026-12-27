@@ -477,6 +477,2019 @@
   },
   "source": "72436868a2be"
  },
+ "dice.frag16": {
+  "code": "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",
+  "sgprs": 86,
+  "vgprs": 41,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_DiffuseTexture",
+    "_EmissionTex",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityPerCamera",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 480,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_EmissionTexColor",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionBrightness",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_RimScale",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_RimOffset",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_RimCameraDistanceOffset",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_RimCameraDistanceScale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_RimSmoothness",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_RimDarkening",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_BothSidesDiffuseMultiplier",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_EmissionTexBloomIntensity",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_EmissionTexWhiteboostMultiplier",
+       "cols": 1,
+       "offset": 100
+      },
+      {
+       "name": "_InputUvMultiplier",
+       "cols": 2,
+       "offset": 104
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_BaseColorBoost",
+       "cols": 1,
+       "offset": 244
+      },
+      {
+       "name": "_BaseColorBoostThreshold",
+       "cols": 1,
+       "offset": 248
+      },
+      {
+       "name": "_EmissionTexSpeed",
+       "cols": 2,
+       "offset": 256
+      },
+      {
+       "name": "_TimeOffset",
+       "cols": 1,
+       "offset": 264
+      },
+      {
+       "name": "_TimeHelperOffset",
+       "cols": 4,
+       "offset": 272
+      },
+      {
+       "name": "_DiffuseTexture_ST",
+       "cols": 4,
+       "offset": 288
+      },
+      {
+       "name": "_EmissionTex_ST",
+       "cols": 4,
+       "offset": 304
+      },
+      {
+       "name": "_DirectionalLightDirections",
+       "cols": 4,
+       "array": 5,
+       "offset": 320
+      },
+      {
+       "name": "_DirectionalLightColors",
+       "cols": 4,
+       "array": 5,
+       "offset": 400
+      }
+     ]
+    }
+   ]
+  },
+  "source": "7549a3640b85"
+ },
+ "dice.frag32": {
+  "code": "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",
+  "sgprs": 86,
+  "vgprs": 41,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_DiffuseTexture",
+    "_EmissionTex",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityPerCamera",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 480,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_EmissionTexColor",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionBrightness",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_RimScale",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_RimOffset",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_RimCameraDistanceOffset",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_RimCameraDistanceScale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_RimSmoothness",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_RimDarkening",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_BothSidesDiffuseMultiplier",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_EmissionTexBloomIntensity",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_EmissionTexWhiteboostMultiplier",
+       "cols": 1,
+       "offset": 100
+      },
+      {
+       "name": "_InputUvMultiplier",
+       "cols": 2,
+       "offset": 104
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_BaseColorBoost",
+       "cols": 1,
+       "offset": 244
+      },
+      {
+       "name": "_BaseColorBoostThreshold",
+       "cols": 1,
+       "offset": 248
+      },
+      {
+       "name": "_EmissionTexSpeed",
+       "cols": 2,
+       "offset": 256
+      },
+      {
+       "name": "_TimeOffset",
+       "cols": 1,
+       "offset": 264
+      },
+      {
+       "name": "_TimeHelperOffset",
+       "cols": 4,
+       "offset": 272
+      },
+      {
+       "name": "_DiffuseTexture_ST",
+       "cols": 4,
+       "offset": 288
+      },
+      {
+       "name": "_EmissionTex_ST",
+       "cols": 4,
+       "offset": 304
+      },
+      {
+       "name": "_DirectionalLightDirections",
+       "cols": 4,
+       "array": 5,
+       "offset": 320
+      },
+      {
+       "name": "_DirectionalLightColors",
+       "cols": 4,
+       "array": 5,
+       "offset": 400
+      }
+     ]
+    }
+   ]
+  },
+  "source": "7549a3640b85"
+ },
+ "dice.frag16/stereo": {
+  "code": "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",
+  "sgprs": 86,
+  "vgprs": 41,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_DiffuseTexture",
+    "_EmissionTex",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityStereoGlobals",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 480,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_EmissionTexColor",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionBrightness",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_RimScale",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_RimOffset",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_RimCameraDistanceOffset",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_RimCameraDistanceScale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_RimSmoothness",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_RimDarkening",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_BothSidesDiffuseMultiplier",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_EmissionTexBloomIntensity",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_EmissionTexWhiteboostMultiplier",
+       "cols": 1,
+       "offset": 100
+      },
+      {
+       "name": "_InputUvMultiplier",
+       "cols": 2,
+       "offset": 104
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_BaseColorBoost",
+       "cols": 1,
+       "offset": 244
+      },
+      {
+       "name": "_BaseColorBoostThreshold",
+       "cols": 1,
+       "offset": 248
+      },
+      {
+       "name": "_EmissionTexSpeed",
+       "cols": 2,
+       "offset": 256
+      },
+      {
+       "name": "_TimeOffset",
+       "cols": 1,
+       "offset": 264
+      },
+      {
+       "name": "_TimeHelperOffset",
+       "cols": 4,
+       "offset": 272
+      },
+      {
+       "name": "_DiffuseTexture_ST",
+       "cols": 4,
+       "offset": 288
+      },
+      {
+       "name": "_EmissionTex_ST",
+       "cols": 4,
+       "offset": 304
+      },
+      {
+       "name": "_DirectionalLightDirections",
+       "cols": 4,
+       "array": 5,
+       "offset": 320
+      },
+      {
+       "name": "_DirectionalLightColors",
+       "cols": 4,
+       "array": 5,
+       "offset": 400
+      }
+     ]
+    }
+   ],
+   "stereo": true
+  },
+  "source": "7549a3640b85"
+ },
+ "dice.frag32/stereo": {
+  "code": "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",
+  "sgprs": 86,
+  "vgprs": 41,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_DiffuseTexture",
+    "_EmissionTex",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityStereoGlobals",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 480,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_EmissionTexColor",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionBrightness",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_RimScale",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_RimOffset",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_RimCameraDistanceOffset",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_RimCameraDistanceScale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_RimSmoothness",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_RimDarkening",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_BothSidesDiffuseMultiplier",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_EmissionTexBloomIntensity",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_EmissionTexWhiteboostMultiplier",
+       "cols": 1,
+       "offset": 100
+      },
+      {
+       "name": "_InputUvMultiplier",
+       "cols": 2,
+       "offset": 104
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_BaseColorBoost",
+       "cols": 1,
+       "offset": 244
+      },
+      {
+       "name": "_BaseColorBoostThreshold",
+       "cols": 1,
+       "offset": 248
+      },
+      {
+       "name": "_EmissionTexSpeed",
+       "cols": 2,
+       "offset": 256
+      },
+      {
+       "name": "_TimeOffset",
+       "cols": 1,
+       "offset": 264
+      },
+      {
+       "name": "_TimeHelperOffset",
+       "cols": 4,
+       "offset": 272
+      },
+      {
+       "name": "_DiffuseTexture_ST",
+       "cols": 4,
+       "offset": 288
+      },
+      {
+       "name": "_EmissionTex_ST",
+       "cols": 4,
+       "offset": 304
+      },
+      {
+       "name": "_DirectionalLightDirections",
+       "cols": 4,
+       "array": 5,
+       "offset": 320
+      },
+      {
+       "name": "_DirectionalLightColors",
+       "cols": 4,
+       "array": 5,
+       "offset": 400
+      }
+     ]
+    }
+   ],
+   "stereo": true
+  },
+  "source": "7549a3640b85"
+ },
+ "fence.frag16": {
+  "code": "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",
+  "sgprs": 82,
+  "vgprs": 38,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_DiffuseTexture",
+    "_DirtTex",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityPerCamera",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 480,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_OcclusionIntensity",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_RimScale",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_RimOffset",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_RimCameraDistanceOffset",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_RimCameraDistanceScale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_RimSmoothness",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_RimDarkening",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_DarkeningScale",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_DarkeningIntensity",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_InputUvMultiplier",
+       "cols": 2,
+       "offset": 104
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_DarkeningCenter",
+       "cols": 3,
+       "offset": 256
+      },
+      {
+       "name": "_DarkeningDirection",
+       "cols": 4,
+       "offset": 272
+      },
+      {
+       "name": "_DiffuseTexture_ST",
+       "cols": 4,
+       "offset": 288
+      },
+      {
+       "name": "_DirtTex_ST",
+       "cols": 4,
+       "offset": 304
+      },
+      {
+       "name": "_DirectionalLightDirections",
+       "cols": 4,
+       "array": 5,
+       "offset": 320
+      },
+      {
+       "name": "_DirectionalLightColors",
+       "cols": 4,
+       "array": 5,
+       "offset": 400
+      }
+     ]
+    }
+   ]
+  },
+  "source": "7b45ca60c504"
+ },
+ "fence.frag32": {
+  "code": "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",
+  "sgprs": 82,
+  "vgprs": 38,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_DiffuseTexture",
+    "_DirtTex",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityPerCamera",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 480,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_OcclusionIntensity",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_RimScale",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_RimOffset",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_RimCameraDistanceOffset",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_RimCameraDistanceScale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_RimSmoothness",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_RimDarkening",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_DarkeningScale",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_DarkeningIntensity",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_InputUvMultiplier",
+       "cols": 2,
+       "offset": 104
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_DarkeningCenter",
+       "cols": 3,
+       "offset": 256
+      },
+      {
+       "name": "_DarkeningDirection",
+       "cols": 4,
+       "offset": 272
+      },
+      {
+       "name": "_DiffuseTexture_ST",
+       "cols": 4,
+       "offset": 288
+      },
+      {
+       "name": "_DirtTex_ST",
+       "cols": 4,
+       "offset": 304
+      },
+      {
+       "name": "_DirectionalLightDirections",
+       "cols": 4,
+       "array": 5,
+       "offset": 320
+      },
+      {
+       "name": "_DirectionalLightColors",
+       "cols": 4,
+       "array": 5,
+       "offset": 400
+      }
+     ]
+    }
+   ]
+  },
+  "source": "7b45ca60c504"
+ },
+ "fence.frag16/stereo": {
+  "code": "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",
+  "sgprs": 82,
+  "vgprs": 38,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_DiffuseTexture",
+    "_DirtTex",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityStereoGlobals",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 480,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_OcclusionIntensity",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_RimScale",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_RimOffset",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_RimCameraDistanceOffset",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_RimCameraDistanceScale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_RimSmoothness",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_RimDarkening",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_DarkeningScale",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_DarkeningIntensity",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_InputUvMultiplier",
+       "cols": 2,
+       "offset": 104
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_DarkeningCenter",
+       "cols": 3,
+       "offset": 256
+      },
+      {
+       "name": "_DarkeningDirection",
+       "cols": 4,
+       "offset": 272
+      },
+      {
+       "name": "_DiffuseTexture_ST",
+       "cols": 4,
+       "offset": 288
+      },
+      {
+       "name": "_DirtTex_ST",
+       "cols": 4,
+       "offset": 304
+      },
+      {
+       "name": "_DirectionalLightDirections",
+       "cols": 4,
+       "array": 5,
+       "offset": 320
+      },
+      {
+       "name": "_DirectionalLightColors",
+       "cols": 4,
+       "array": 5,
+       "offset": 400
+      }
+     ]
+    }
+   ],
+   "stereo": true
+  },
+  "source": "7b45ca60c504"
+ },
+ "fence.frag32/stereo": {
+  "code": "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",
+  "sgprs": 82,
+  "vgprs": 38,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_DiffuseTexture",
+    "_DirtTex",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityStereoGlobals",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 480,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_OcclusionIntensity",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_RimScale",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_RimOffset",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_RimCameraDistanceOffset",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_RimCameraDistanceScale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_RimSmoothness",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_RimDarkening",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_DarkeningScale",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_DarkeningIntensity",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_InputUvMultiplier",
+       "cols": 2,
+       "offset": 104
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_DarkeningCenter",
+       "cols": 3,
+       "offset": 256
+      },
+      {
+       "name": "_DarkeningDirection",
+       "cols": 4,
+       "offset": 272
+      },
+      {
+       "name": "_DiffuseTexture_ST",
+       "cols": 4,
+       "offset": 288
+      },
+      {
+       "name": "_DirtTex_ST",
+       "cols": 4,
+       "offset": 304
+      },
+      {
+       "name": "_DirectionalLightDirections",
+       "cols": 4,
+       "array": 5,
+       "offset": 320
+      },
+      {
+       "name": "_DirectionalLightColors",
+       "cols": 4,
+       "array": 5,
+       "offset": 400
+      }
+     ]
+    }
+   ],
+   "stereo": true
+  },
+  "source": "7b45ca60c504"
+ },
+ "fence.vert": {
+  "code": "ACGAvgANxsCAAgJ+fwCMvwQRAMIAEVHCApEQwgAFyMIIBczCfwCMvwAaAAr/A4C+zczMPQABCNAAAQAAAAAA0gQBAQACAADSBQEBAAMAANIGAQEAHgIIfh0CCn4cAgx+BACW0hIAEgQFAJbSEQAWBAAAltIQABoEAACW0hQEAgQFAJbSFQQWBAIAltIWBBIETAnIwkQJ0sICAJbSGgYKBAQAltIZBhYEAACW0hgGAgR/AIy/FwIGfhYCCn4VAgx+FAIOfhAFysIYBYDCBwCW0iQAHgQDAJbSJwAOBAUAltImABYEfwCMvxQQFhALAJbSFRIuBBgQGBALAJbSFhQuBAwAltIZEjIEABAQEAwAltIaFDIECACW0gESIgQLFxIQCACW0gIUIgQJAJbSDBkmBAkAltIIESYEgBISIFQJAMIJXRJ+BgCW0iUAGgQHAJbSKAgeBAYAltIpCBoECxMUEAwTFhAIExAQfwCMvwAKEn4UDQDCBQCW0ioIFgQDAJbSKwgOBAcAltIQBB4ECQCW0gnpzQMDAJbSEwQOBAUAltISBBYEBgCW0hEEGgQhEhIQ8A4cEAkAltIJBzoE8AwcEM8IAPgHBgUD8AYaEH8AjL8AHBwQ8gIYfgkAgtIiEjYEIxwaPg8CAPgQEQEBHwIA+AAEAgwvAgD4CQ0BAz8CAPgKCwgBAACBvw==",
+  "sgprs": 44,
+  "vgprs": 18,
+  "iface": {
+   "stage": "vertex",
+   "inputs": [
+    {
+     "channel": 0,
+     "vgpr": 4,
+     "size": 3
+    },
+    {
+     "channel": 1,
+     "vgpr": 8,
+     "size": 3
+    },
+    {
+     "channel": 3,
+     "vgpr": 12,
+     "size": 4
+    },
+    {
+     "channel": 4,
+     "vgpr": 16,
+     "size": 2
+    }
+   ],
+   "cbs": [
+    "UnityPerDraw",
+    "UnityPerFrame",
+    "UnityPerCamera",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 32,
+     "members": [
+      {
+       "name": "_CustomFogTextureToScreenRatio",
+       "cols": 2,
+       "offset": 0
+      },
+      {
+       "name": "_StereoCameraEyeOffset",
+       "cols": 1,
+       "offset": 8
+      },
+      {
+       "name": "_MeshPackingId",
+       "cols": 1,
+       "offset": 16
+      }
+     ]
+    }
+   ],
+   "exports": 4
+  },
+  "source": "74fb0e274560"
+ },
+ "fence.vert/stereo": {
+  "code": "ACGAvgANxsAIBdLCAAXKwoEGHjaCHiQ0fwCMvwQRAMICEQ7CmCQAOJskFjh/AIy/ABoOCv8DgL7NzMw9AAEI0AcBAAAAIDjgAAACgAAgOOALCwKAEwAA0gQBAQAoAgh+FAAA0gUBAQAEAJbSFCYSBBUAANIGAQEABACW0hgoEgQWAJbSJCoSBJkkCDgAIDjgBAQCgBAF1sIYBYDCcQ+MvwEAltIBLTIEKQIYfgwAltIVJjIEDACW0hkoMgQCAJbSAi02BAAAltIALS4EDACW0iUqMgQDAJbSAy06BJokFjhwD4y/BACW0gQZAgQFAJbSBRkGBAYAltIGGQoEfwCMvywQABAwEAIQABAEEAcAltIHGQ4ECACW0i0SAgQNAJbSMRIGBAkAltIBEgoEACA44AsAAoAIAJbSLhQiBAsAltIyFDYECQCW0gIUJgQqAhR+CgCW0hYmKgQIERoQDQCW0gsXNgQKAJbSGigqBA0AltIJEzYECgCW0iYqKgQQDQHCABFAwoAaGiANXRp+gAIcfvICJH4IGxAQCxsWEAkbEhBwD4y/AACW0gAVEgQPIwh+BACW0gTpzQMDAJbSAxUeBAIAltICFRoEAQCW0gEVFgQcCAgQ8AAMENQAAPgAAA8ABACW0gQHGgTwAgwQzwgA+AABAgPwBgoQfwCMvwIMDBAEAILSAAgWBAEMCj4PAgD4EBEODh8CAPgWDAoSLwIA+AQFDgM/AgD4CAsJDgAAgb8=",
+  "sgprs": 52,
+  "vgprs": 23,
+  "iface": {
+   "stage": "vertex",
+   "inputs": [
+    {
+     "channel": 0,
+     "vgpr": 4,
+     "size": 3
+    },
+    {
+     "channel": 1,
+     "vgpr": 8,
+     "size": 3
+    },
+    {
+     "channel": 3,
+     "vgpr": 12,
+     "size": 4
+    },
+    {
+     "channel": 4,
+     "vgpr": 16,
+     "size": 2
+    }
+   ],
+   "cbs": [
+    "UnityPerDraw",
+    "UnityStereoGlobals",
+    "UnityPerCamera/stereo",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 32,
+     "members": [
+      {
+       "name": "_CustomFogTextureToScreenRatio",
+       "cols": 2,
+       "offset": 0
+      },
+      {
+       "name": "_StereoCameraEyeOffset",
+       "cols": 1,
+       "offset": 8
+      },
+      {
+       "name": "_MeshPackingId",
+       "cols": 1,
+       "offset": 16
+      }
+     ]
+    }
+   ],
+   "exports": 4,
+   "stereo": true
+  },
+  "source": "74fb0e274560"
+ },
  "flashlight.frag16": {
   "code": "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",
   "sgprs": 66,

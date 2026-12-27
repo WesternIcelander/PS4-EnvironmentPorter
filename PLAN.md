@@ -359,7 +359,11 @@ on, the tool version, and the components dropped.
       crowd's 300 flashlights, which drew black (no emission texture on the PS4): our own shader
       (`shaders/flashlight.frag.ll`). The waterfalls: our own shaders for both layers (`waterfall*`). **Done**
       (2026-12-27): grey-blue water with red streaks as on PC; the white streaks are a little stronger on the console.
-    - Hip Hop Mixtape 2: floor rails and dice cubes bright white where PC has them dark.
+    - Hip Hop Mixtape 2: floor rails and dice cubes bright white where PC has them dark. The fence's nearest PS4 variant
+      adds an emission texture the material doesn't have (the default white); the dice lost MESH_PACKING. Our own shaders
+      (`shaders/fence*`, `dice.frag.ll`, written by `tools/shaders/fence.js`). **Done** (2026-12-27): dark rails lit
+      by the lights, dark dice with glowing symbols, as on PC (No One Knows, 1:25-1:34). The glass walls with wavy
+      outlines on PC are the map's obstacles, drawn by the PS4 game's own obstacle shader.
     - Later, if Siggi wants them: Grid's red glow, Prism's white lasers and frame, Halloween2026's ghosts, the weaker fog
       and bloom everywhere.
 19. **Release.** README (what it does, requirements: PC copy of Beat Saber, GoldHEN, CustomMaps), the supported

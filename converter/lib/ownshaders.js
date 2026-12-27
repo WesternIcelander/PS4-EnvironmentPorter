@@ -211,6 +211,44 @@ SHADERS['EnvironmentPorter/CustomParticles Stars'] = {
       ...P('Texture', '_EmissionTex', '_EmissionMask', '_DistortionTex', '_DiffuseTexture', '_NormalTexture'),
       ...P('Float', ...Object.values(SIMPLE_LIT_STATE)),
     ] };
+  // Hip Hop Mixtape 2's fence: diffuse from the directional lights, the (not box-projected) probe dimmed by a distance-scaled
+  // rim, dirt occlusion and distance darkening, no emission. The PS4's nearest variant adds _EMISSIONTEXTURE_SIMPLE, which
+  // the material has no texture for (the default white): the fence glowed white. The point-light, dithering and emission
+  // colour keywords change nothing in PC's compiled variant (NOISE_DITHERING's +-0.5/255 is left out).
+  SHADERS['EnvironmentPorter/SimpleLit Fence'] = { pcShader: SIMPLE_LIT,
+    required: ['DIFFUSE', 'DIFFUSE_TEXTURE', 'OCCLUSION', 'REFLECTION_PROBE', 'MULTIPLY_REFLECTIONS', 'DIRECTIONAL_RIM', 'ENABLE_RIM_DIM',
+      'DISTANCE_DARKENING', 'MESH_PACKING', 'FOG', 'HEIGHT_FOG'],
+    allowed: [...SIMPLE_LIT_ALLOWED.filter(k => k !== 'REFLECTION_PROBE_BOX_PROJECTION'), 'NOISE_DITHERING', 'INSTANCED_PRIVATE_POINT_LIGHT',
+      'POINT_LIGHT_IS_LOCAL', '_EMISSIONCOLORTYPE_WHITEBOOST', '_EMISSION_ALPHA_SOURCE_COPY_EMISSION', '_MASKBLEND_ADD'],
+    vertex: 'fence', fragment: 'fence', state: SIMPLE_LIT_STATE,
+    properties: [
+      ...P('Color', '_Color', '_NominalDiffuseLevel'),
+      ...P('Vector', '_InputUvMultiplier', '_DarkeningCenter', '_DarkeningDirection'),
+      ...P('Float', '_MeshPackingId', '_Smoothness', '_Metallic', '_AmbientMultiplier', '_AmbientMinimalValue', '_OcclusionIntensity', '_RimScale',
+        '_RimOffset', '_RimCameraDistanceOffset', '_RimCameraDistanceScale', '_RimSmoothness', '_RimDarkening', '_DarkeningScale',
+        '_DarkeningIntensity', '_ReflectionProbeIntensity', '_FogHeightScale', '_FogHeightOffset', ...FOG),
+      ...P('Texture', '_DiffuseTexture', '_DirtTex'),
+      ...P('Float', ...Object.values(SIMPLE_LIT_STATE)),
+    ] };
+  // Its floating dice: as the fence without occlusion or darkening, lit on both sides, with an emission texture (the
+  // symbols) and white boost. The PS4's nearest variant has no MESH_PACKING and reads occlusion from a texture the material
+  // doesn't have: white dice. _OCCLUSION_SOURCE_MPM_B samples nothing in PC's compiled variant.
+  SHADERS['EnvironmentPorter/SimpleLit Dice'] = { pcShader: SIMPLE_LIT,
+    required: ['DIFFUSE', 'DIFFUSE_TEXTURE', 'BOTH_SIDES_DIFFUSE', '_EMISSIONTEXTURE_SIMPLE', '_EMISSIONCOLORTYPE_WHITEBOOST', 'REFLECTION_PROBE',
+      'MULTIPLY_REFLECTIONS', 'DIRECTIONAL_RIM', 'ENABLE_RIM_DIM', 'MESH_PACKING', 'FOG', 'HEIGHT_FOG'],
+    allowed: [...SIMPLE_LIT_ALLOWED.filter(k => k !== 'REFLECTION_PROBE_BOX_PROJECTION'), 'NOISE_DITHERING', 'INSTANCED_PRIVATE_POINT_LIGHT',
+      'POINT_LIGHT_IS_LOCAL', '_MASKBLEND_ADD', '_OCCLUSION_SOURCE_MPM_B'],
+    vertex: 'fence', fragment: 'dice', state: SIMPLE_LIT_STATE,
+    properties: [
+      ...P('Color', '_Color', '_NominalDiffuseLevel', '_EmissionTexColor'),
+      ...P('Vector', '_InputUvMultiplier', '_EmissionTexSpeed', '_TimeHelperOffset'),
+      ...P('Float', '_MeshPackingId', '_TimeOffset', '_Smoothness', '_Metallic', '_AmbientMultiplier', '_AmbientMinimalValue', '_RimScale',
+        '_RimOffset', '_RimCameraDistanceOffset', '_RimCameraDistanceScale', '_RimSmoothness', '_RimDarkening', '_BothSidesDiffuseMultiplier',
+        '_EmissionBrightness', '_EmissionTexBloomIntensity', '_EmissionTexWhiteboostMultiplier', '_ReflectionProbeIntensity',
+        '_FogHeightScale', '_FogHeightOffset', ...FOG),
+      ...P('Texture', '_DiffuseTexture', '_EmissionTex'),
+      ...P('Float', ...Object.values(SIMPLE_LIT_STATE)),
+    ] };
 }
 
 // Rock Mixtape 2's transparent waterfalls: the main texture on the second UVs, distorted, plus two scrolling red masks,

@@ -272,3 +272,16 @@ constant, which didn't stop the flash, and then dumping the per-renderer block's
 - llc spilled SGPRs to scratch (which our programs can't have) at 102 SGPRs; full-precision divisions take an SGPR pair
   each, so `waterfallopaque.frag.ll` divides with `fdiv afn` (reciprocal and multiply). `tools/shaders/asm.js` now
   keeps llc's listing when a program needs scratch.
+
+## Hip Hop Mixtape 2: fence and dice (PLAN.md step 18, 2026-12-27)
+
+- The fence (`SpectogramFence`) glowed white: the PS4's nearest SimpleLit variant adds `_EMISSIONTEXTURE_SIMPLE`, and the
+  material has no `_EmissionTex`, so the default white texture lit it. PC's variant has no emission at all: directional
+  diffuse, the probe (not box-projected) dimmed by a rim term scaled with camera distance (DIRECTIONAL_RIM ENABLE_RIM_DIM),
+  dirt occlusion and distance darkening, on a packed mesh.
+- The floating dice (`Cube`) drew white: no MESH_PACKING on the PS4 (every packed part drawn with this material) and
+  occlusion from a texture the material doesn't have. PC's variant: as the fence without occlusion or darkening, lit on
+  both sides (`_BothSidesDiffuseMultiplier` where the light is behind), plus the emission texture with white boost.
+- `tools/shaders/fence.js` writes `fence.frag.ll` and `dice.frag.ll` from one template; both use `fence.vert.ll`.
+  PC computes the rim per vertex; ours does it per pixel, where the build gives stereo programs the camera position
+  (`@camPos` is only renamed in pixel programs). NOISE_DITHERING's +-0.5/255 blue noise is left out.
