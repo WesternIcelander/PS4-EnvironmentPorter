@@ -230,6 +230,21 @@ SHADERS['EnvironmentPorter/CustomParticles Stars'] = {
       ...P('Texture', '_DiffuseTexture', '_DirtTex'),
       ...P('Float', ...Object.values(SIMPLE_LIT_STATE)),
     ] };
+  // Prodigy's floating side blocks: a normal-mapped diffuse from the directional lights, ambient and fog, nothing else
+  // (no probe keyword, no emission texture). The PS4's nearest variant drops the normal map and adds specular and an
+  // emission texture: flat red faces.
+  SHADERS['EnvironmentPorter/SimpleLit Normal Diffuse'] = { pcShader: SIMPLE_LIT,
+    required: ['DIFFUSE', 'NORMAL_MAP', 'FOG', 'HEIGHT_FOG'],
+    allowed: [...SIMPLE_LIT_ALLOWED, 'METAL_SMOOTHNESS_TEXTURE', 'NOISE_DITHERING', 'SECONDARY_UVS_EMISSION_MASK', '_EMISSIONCOLORTYPE_MAINEFFECT',
+      '_EMISSION_ALPHA_SOURCE_COPY_EMISSION', '_SECONDARY_UVS_IMPORT', '_SMOOTHNESS_TEXTURE_MPM_A'],
+    vertex: 'waterfallopaque', fragment: 'normaldiffuse', state: SIMPLE_LIT_STATE,
+    properties: [
+      ...P('Color', '_Color', '_NominalDiffuseLevel'),
+      ...P('Vector', '_InputUvMultiplier'),
+      ...P('Float', '_Metallic', '_AmbientMultiplier', '_AmbientMinimalValue', '_NormalScale', '_FogHeightScale', '_FogHeightOffset', ...FOG),
+      ...P('Texture', '_NormalTexture'),
+      ...P('Float', ...Object.values(SIMPLE_LIT_STATE)),
+    ] };
   // Its floating dice: as the fence without occlusion or darkening, lit on both sides, with an emission texture (the
   // symbols) and white boost. The PS4's nearest variant has no MESH_PACKING and reads occlusion from a texture the material
   // doesn't have: white dice. _OCCLUSION_SOURCE_MPM_B samples nothing in PC's compiled variant.

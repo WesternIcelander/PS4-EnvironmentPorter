@@ -358,7 +358,12 @@ on, the tool version, and the components dropped.
       The haze stays off (Siggi, 2026-12-27): its GraphicSettingsConditionalActivator (type smoke) follows the PS4's
       quality setting, which has smoke graphics off, as in the PS4's own environments. Disabling the activator alone
       didn't show it either (likely the material's soft-particle fade without the camera depth texture, also off on the
-      PS4). Still open: the side structures and the speaker rings (grey discs where PC has glowing rings).
+      PS4). The floating side blocks (PillarFloatProdigy) get a shader of their own (`normaldiffuse.frag.ll`: PC's
+      normal-mapped diffuse; the PS4's nearest variant dropped the normal map and added specular and a default-white
+      emission). Their red where the PC clip has orange is the map's own colours: Millionaire sets envColorLeft/Right in
+      customData, which CustomMaps applies (as SongCore does on modded PC) and vanilla PC ignores; with $100 Bills
+      the console shows Prodigy's default orange and yellow as on PC. Still open: the speaker rings (grey discs where
+      PC has glowing rings).
     - Rock Mixtape 2: the waterfalls are flat pink cutouts; the floating red particles are missing. The "particles" are the
       crowd's 300 flashlights, which drew black (no emission texture on the PS4): our own shader
       (`shaders/flashlight.frag.ll`). The waterfalls: our own shaders for both layers (`waterfall*`). **Done**
