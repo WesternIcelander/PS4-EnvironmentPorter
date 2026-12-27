@@ -355,6 +355,10 @@ on, the tool version, and the components dropped.
       (`shaders/probelit*`, `docs/ps4-shaders.md`). **Done** (2026-12-27): matches PC at 0:36 of 556e8, except the orange
       sky glow and ground haze, which every environment shows weaker on the console.
     - Prodigy: the smoke haze (BigSmokePS) doesn't show, so the crowd and the orange glow are missing; side blocks flat red.
+      The haze stays off (Siggi, 2026-12-27): its GraphicSettingsConditionalActivator (type smoke) follows the PS4's
+      quality setting, which has smoke graphics off, as in the PS4's own environments. Disabling the activator alone
+      didn't show it either (likely the material's soft-particle fade without the camera depth texture, also off on the
+      PS4). Still open: the side structures and the speaker rings (grey discs where PC has glowing rings).
     - Rock Mixtape 2: the waterfalls are flat pink cutouts; the floating red particles are missing. The "particles" are the
       crowd's 300 flashlights, which drew black (no emission texture on the PS4): our own shader
       (`shaders/flashlight.frag.ll`). The waterfalls: our own shaders for both layers (`waterfall*`). **Done**
