@@ -116,7 +116,7 @@
     }
    ]
   },
-  "source": "515b12ac028f"
+  "source": "72436868a2be"
  },
  "bgbloom.frag32": {
   "code": "fgSivn4K/r4QDQjBDgP8vgAACMgAAQDIAQAJyH8AjL8oHUfCABlMwhQd1sIcHdLCDB3awgEBAch/AIy/DwICfhkCAgYvAgIGJgQIECcAChD/AgAQzczMPQEAltIyABIEAgCW0jMAFgQ6AgB+AACW0gFxAAQ7AgJ+AQCW0gJzBAQAA4DwAABAAA4CBH4ADQDBGAQEBv8CBn7NzEw9CACW0i8GCgQ2Agx+NwIOfgIAltIoEBIEAwCW0ikQFgQCAJbSAmkYBAMAltIDaxwEfwCMvwADgPACAqIAJB2Mwv8CDH7NzMw9BB3awn8AjL8bDAwQOgIOfjsCEn5xD4y/BgEAEAYDAhAwAAAQMQICEAAAltIA6REEAQCW0gHpFQTyAAAK8gICCgAAltIkEAIEAQCW0iUQBgQAAJbSAHEcBAEAltIBcyQEfiL+hwADgPAAAIAABAAI0vI0AABxD4y/AwCW0gM1EAQCHQHCAB1AwgIAltICNRAELAIKfi0CDH4uAg5+KgoKECoMDBAqDg4QKwoKICsMDCArDg4gcA+MvwEHAhAABQAQGAICEBgAABABAwIQNwAAEDcCAhA0AAQQNQAGEDYAABD/AgIQAABgQH8AjL8CAJbSAAoKBAMAltIBDA4EAACW0gIOAgQZAgIQDxgA+AIDAAEAAIG/",
@@ -235,7 +235,7 @@
     }
    ]
   },
-  "source": "515b12ac028f"
+  "source": "72436868a2be"
  },
  "bgbloom.frag16/stereo": {
   "code": "fgSivn4K/r4QDQjBDgP8vgAACMgAAQDIAQAJyH8AjL8oHUfCABlMwhQd1sIcHdLCDB3awgEBAch/AIy/DwICfhkCAgYvAgIGJgQIECcAChD/AgAQzczMPQEAltIyABIEAgCW0jMAFgQ6AgB+AACW0gFxAAQ7AgJ+AQCW0gJzBAQAA4DwAABAAA4CBH4ADQDBGAQEBv8CBn7NzEw9CACW0i8GCgQ2Agx+NwIOfgIAltIoEBIEAwCW0ikQFgQCAJbSAmkYBAMAltIDaxwEfwCMvwADgPACAqIAJB2Mwv8CDH7NzMw9BB3awn8AjL8bDAwQOgIOfjsCEn5xD4y/BgEAEAYDAhAwAAAQMQICEAAAltIA6REEAQCW0gHpFQTyAAAK8gICCgAAltIkEAIEAQCW0iUQBgQAAJbSAHEcBAEAltIBcyQEfiL+hwADgPAAAIAABAAI0vI0AABxD4y/AwCW0gM1EAQCHQHCAB1AwgIAltICNRAELAIKfi0CDH4uAg5+KgoKECoMDBAqDg4QKwoKICsMDCArDg4gcA+MvwEHAhAABQAQGAICEBgAABABAwIQNwAAEDcCAhA0AAQQNQAGEDYAABD/AgIQAABgQH8AjL8CAJbSAAoKBAMAltIBDA4EAACW0gIOAgQZAgIQAgcEXgADAF4PHAD4AgAAAAAAgb8=",
@@ -355,7 +355,7 @@
    ],
    "stereo": true
   },
-  "source": "515b12ac028f"
+  "source": "72436868a2be"
  },
  "bgbloom.frag32/stereo": {
   "code": "fgSivn4K/r4QDQjBDgP8vgAACMgAAQDIAQAJyH8AjL8oHUfCABlMwhQd1sIcHdLCDB3awgEBAch/AIy/DwICfhkCAgYvAgIGJgQIECcAChD/AgAQzczMPQEAltIyABIEAgCW0jMAFgQ6AgB+AACW0gFxAAQ7AgJ+AQCW0gJzBAQAA4DwAABAAA4CBH4ADQDBGAQEBv8CBn7NzEw9CACW0i8GCgQ2Agx+NwIOfgIAltIoEBIEAwCW0ikQFgQCAJbSAmkYBAMAltIDaxwEfwCMvwADgPACAqIAJB2Mwv8CDH7NzMw9BB3awn8AjL8bDAwQOgIOfjsCEn5xD4y/BgEAEAYDAhAwAAAQMQICEAAAltIA6REEAQCW0gHpFQTyAAAK8gICCgAAltIkEAIEAQCW0iUQBgQAAJbSAHEcBAEAltIBcyQEfiL+hwADgPAAAIAABAAI0vI0AABxD4y/AwCW0gM1EAQCHQHCAB1AwgIAltICNRAELAIKfi0CDH4uAg5+KgoKECoMDBAqDg4QKwoKICsMDCArDg4gcA+MvwEHAhAABQAQGAICEBgAABABAwIQNwAAEDcCAhA0AAQQNQAGEDYAABD/AgIQAABgQH8AjL8CAJbSAAoKBAMAltIBDA4EAACW0gIOAgQZAgIQDxgA+AIDAAEAAIG/",
@@ -475,7 +475,7 @@
    ],
    "stereo": true
   },
-  "source": "515b12ac028f"
+  "source": "72436868a2be"
  },
  "gradient.frag16": {
   "code": "fgSivn4K/r4oDaDADgP8vgAACMgAAQzIAQAJyH8AjL8YQdzCEEHYwgEBDcj/A46+zczMPX8AjL86Agx+OwIOfj4ECBA/BgoQMgIEfjMCBn43DAwQNw4OEAIAltIEYQgEAwCW0gVjDAQwDAwQMQ4OEAANEsEQDQjBAgCW0gYdCAQDAJbSBx0MBP8CDH7NzEw9/wIOfs3MzD1/AIy/AAOA8AIC6wAswRDCKEGiwgRB1sI3DBAQPRASEAxBR8J/AIy/RA4MEDMCFH48EA4QNQIWfjYCGH5GAh5+IQIgfnAPjL8GBQQQBgcGEDgEBBA5BgYQAgCW0gLpEQQDAJbSA+kVBDICDH7zBAQG8wYGBgIAltICYRgEAwCW0gNjKAQCAJbSB2EIBAMAltIJYwwEAAOA8AIGyQAgQczCAAYkyAEGJcg0AhR+fwCMvx8CBH4CAJbSHBAKBAJJBn4CBwQIDwQGEAAFIMgBBSHIagAI0B3gAQAYFBQQGRQUIBgWFhAYGBgQHgIcfhkWFiAZGBggGxwiEHAPjL8aDgQQDgQEEAAPgPACAkAAIA3AwH8AjL8QBUTCEgUGwgAEHMgBBB3IGgwMEH8AjL8IDg4KCRAaCgcPDhAuQYLCMsEGwgBBRcICQQfCDBISCgcAltINGx4EBwCW0gkTHgR/AIy/BA4OCoAODiBwD4y/BgsKAC8KDBAGAILSBg3IIwUMDBAGAILSBw02gIAMDCAGAJbSBg/IAwcE2tIGDcoDAggQ0gUFAgADCBDSBQcCAAQIENIFCQIABWra0vIMygMeBAQQLAQEEC8EBBAeBgYQHggIEAkAltIKFAoELQYGEC4ICBAvBgYQB1UEfi8ICBADAJbSCxYOBAQAltIOGBIEAQmAugMAAAAKAJbSBwXKIwIAltIKBQoEBQUUEAsAltIHFRYkCgCW0gsFKgQFAJbSBxUWJAEJgLoAAAAABwCW0giLPARHIBAGBxEOCAgE2tIhQhwEAgDe0gUFKgQFatrSB0McBP8CGH4AAEBACFUUfgIAvtICDcoDAQmAugMAAAAGAJbSCBXKIwYAltIGFSoEBQ0UEAsAltIIFRYkCgCW0gsNKgQFAJbSCBUWJAEJgLoAAAAABQDe0gUNKgQACBjIAAsgyAEIGcgBCyHICgTa0ggRGgQLatrSBhEaBAAJNMgBCTXIAAi+0gVDHAQAAQIQAACW0gDrMQQBAQAQAACW0gAFAgIKVQJ+8gAKCAEJgLoDAAAAAACW0goDyiMAAJbSAAMGBAsBAhACAJbSCgMuJAEAltICAQYEAgCW0goDLiQBCYC6AAAAAAcE2tIIETYEAADe0gIBBgQBatrSDRE2BAdVBH4AAL7SABEaBAEJgLoDAAAABgCW0gcFyiMCAJbSBgUKBAEFDBAKAJbSBw0GJAYAltIKBRoEAQCW0gcNBiQBCYC6AAAAAAEA3tIBBRoEAQC+0gERNgR+Iv6HAAeA8AAABAAGAILSGxwCIgYAltIFDUYEcA+MvwATAAgBBwIIAgkECAIAltIFBRIEAQCW0gUDDgQAAJbSBQEmBAADAF4CDQJeDxwA+AABAAAAAIG/",
@@ -645,7 +645,7 @@
     }
    ]
   },
-  "source": "ea563262f563"
+  "source": "1dfc9a84d17c"
  },
  "gradient.frag32": {
   "code": "fgSivn4K/r4oDaDADgP8vgAACMgAAQzIAQAJyH8AjL8YQdzCEEHYwgEBDcj/A46+zczMPX8AjL86Agx+OwIOfj4ECBA/BgoQMgIEfjMCBn43DAwQNw4OEAIAltIEYQgEAwCW0gVjDAQwDAwQMQ4OEAANEsEQDQjBAgCW0gYdCAQDAJbSBx0MBP8CDH7NzEw9/wIOfs3MzD1/AIy/AAOA8AIC6wAswRDCKEGiwgRB1sI3DBAQPRASEAxBR8J/AIy/RA4MEDMCFH48EA4QNQIWfjYCGH5GAh5+IQIgfnAPjL8GBQQQBgcGEDgEBBA5BgYQAgCW0gLpEQQDAJbSA+kVBDICDH7zBAQG8wYGBgIAltICYRgEAwCW0gNjKAQCAJbSB2EIBAMAltIJYwwEAAOA8AIGyQAgQczCAAYkyAEGJcg0AhR+fwCMvx8CBH4CAJbSHBAKBAJJBn4CBwQIDwQGEAAFIMgBBSHIagAI0B3gAQAYFBQQGRQUIBgWFhAYGBgQHgIcfhkWFiAZGBggGxwiEHAPjL8aDgQQDgQEEAAPgPACAkAAIA3AwH8AjL8QBUTCEgUGwgAEHMgBBB3IGgwMEH8AjL8IDg4KCRAaCgcPDhAuQYLCMsEGwgBBRcICQQfCDBISCgcAltINGx4EBwCW0gkTHgR/AIy/BA4OCoAODiBwD4y/BgsKAC8KDBAGAILSBg3IIwUMDBAGAILSBw02gIAMDCAGAJbSBg/IAwcE2tIGDcoDAggQ0gUFAgADCBDSBQcCAAQIENIFCQIABWra0vIMygMeBAQQLAQEEC8EBBAeBgYQHggIEAkAltIKFAoELQYGEC4ICBAvBgYQB1UEfi8ICBADAJbSCxYOBAQAltIOGBIEAQmAugMAAAAKAJbSBwXKIwIAltIKBQoEBQUUEAsAltIHFRYkCgCW0gsFKgQFAJbSBxUWJAEJgLoAAAAABwCW0giLPARHIBAGBxEOCAgE2tIhQhwEAgDe0gUFKgQFatrSB0McBP8CGH4AAEBACFUUfgIAvtICDcoDAQmAugMAAAAGAJbSCBXKIwYAltIGFSoEBQ0UEAsAltIIFRYkCgCW0gsNKgQFAJbSCBUWJAEJgLoAAAAABQDe0gUNKgQACBjIAAsgyAEIGcgBCyHICgTa0ggRGgQLatrSBhEaBAAJNMgBCTXIAAi+0gVDHAQAAQIQAACW0gDrMQQBAQAQAACW0gAFAgIKVQJ+8gAKCAEJgLoDAAAAAACW0goDyiMAAJbSAAMGBAsBAhACAJbSCgMuJAEAltICAQYEAgCW0goDLiQBCYC6AAAAAAcE2tIIETYEAADe0gIBBgQBatrSDRE2BAdVBH4AAL7SABEaBAEJgLoDAAAABgCW0gcFyiMCAJbSBgUKBAEFDBAKAJbSBw0GJAYAltIKBRoEAQCW0gcNBiQBCYC6AAAAAAEA3tIBBRoEAQC+0gERNgR+Iv6HAAeA8AAABAAGAILSGxwCIgYAltIFDUYEcA+MvwATAAgBBwIIAgkECAIAltIFBRIEAQCW0gUDDgQAAJbSBQEmBA8YAPgAAQIGAACBvw==",
@@ -815,7 +815,7 @@
     }
    ]
   },
-  "source": "ea563262f563"
+  "source": "1dfc9a84d17c"
  },
  "gradient.frag16/stereo": {
   "code": "fgSivn4K/r4oDaDADgP8vgAACMgAAQzIAQAJyH8AjL8YQdzCEEHYwgEBDcj/A46+zczMPX8AjL86Agx+OwIOfj4ECBA/BgoQMgIEfjMCBn43DAwQNw4OEAIAltIEYQgEAwCW0gVjDAQwDAwQMQ4OEAANEsEQDQjBAgCW0gYdCAQDAJbSBx0MBP8CDH7NzEw9/wIOfs3MzD1/AIy/AAOA8AIC6wAswRDCKEGiwgRB1sI3DBAQPRASEAxBR8J/AIy/RA4MEDMCFH48EA4QNQIWfjYCGH5GAh5+IQIgfnAPjL8GBQQQBgcGEDgEBBA5BgYQAgCW0gLpEQQDAJbSA+kVBDICDH7zBAQG8wYGBgIAltICYRgEAwCW0gNjKAQCAJbSB2EIBAMAltIJYwwEAAOA8AIGyQAgQczCAAYkyAEGJcg0AhR+fwCMvx8CBH4CAJbSHBAKBAJJBn4CBwQIDwQGEAAFIMgBBSHIagAI0B3gAQAYFBQQGRQUIBgWFhAYGBgQHgIcfhkWFiAZGBggGxwiEHAPjL8aDgQQDgQEEAAPgPACAkAAIA3AwH8AjL//BAXCAAEAAP+EBcIBAQAA/wQGwgIBAAAABBzIAQQdyH8AjL8KDg4KCxAaCgcPDhAaDAwQLkGCwjLBBsIAQUTCAkEHwgwSEgoHAJbSDRseBAcAltIJEx4EfwCMvwQODgqADg4gcA+MvwYLCgAvCgwQBgCC0gYNyCMFDAwQBgCC0gcNNoCADAwgBgCW0gYPyAMHBNrSBg3KAwIIENIFBQIAAwgQ0gUHAgAECBDSBQkCAAVq2tLyDMoDHgQEECwEBBAvBAQQHgYGEB4ICBAJAJbSCBQKBC0GBhAuCAgQLwYGEAdVBH4vCAgQAwCW0gkWDgQEAJbSDhgSBAEJgLoDAAAACgCW0gcFyiMCAJbSCgUKBAUFFBALAJbSBxUWJAoAltILBSoEBQCW0gcVFiQBCYC6AAAAAAcAltIIizwERyAQBgcRDggIBNrSIUIcBAIA3tIFBSoEBWra0gdDHAT/Ahh+AABAQAhVFH4CAL7SAg3KAwEJgLoDAAAABgCW0ggVyiMGAJbSBhUqBAUNFBALAJbSCBUWJAoAltILDSoEBQCW0ggVFiQBCYC6AAAAAAUA3tIFDSoEAAgYyAALIMgBCBnIAQshyAoE2tIIERoEC2ra0gYRGgQACTTIAQk1yAAIvtIFQxwEAAECEAAAltIA6zEEAQEAEAAAltIABQICClUCfvIACggBCYC6AwAAAAAAltIKA8ojAACW0gADBgQLAQIQAgCW0goDLiQBAJbSAgEGBAIAltIKAy4kAQmAugAAAAAHBNrSCBE2BAAA3tICAQYEAWra0g0RNgQHVQR+AAC+0gARGgQBCYC6AwAAAAYAltIHBcojAgCW0gYFCgQBBQwQCgCW0gcNBiQGAJbSCgUaBAEAltIHDQYkAQmAugAAAAABAN7SAQUaBAEAvtIBETYEfiL+hwAHgPAAAAQABgCC0hscAiIGAJbSBQ1GBHAPjL8AEwAIAQcCCAIJBAgCAJbSBQUSBAEAltIFAw4EAACW0gUBJgQAAwBeAg0CXg8cAPgAAQAAAACBvw==",
@@ -986,7 +986,7 @@
    ],
    "stereo": true
   },
-  "source": "ea563262f563"
+  "source": "1dfc9a84d17c"
  },
  "gradient.frag32/stereo": {
   "code": "fgSivn4K/r4oDaDADgP8vgAACMgAAQzIAQAJyH8AjL8YQdzCEEHYwgEBDcj/A46+zczMPX8AjL86Agx+OwIOfj4ECBA/BgoQMgIEfjMCBn43DAwQNw4OEAIAltIEYQgEAwCW0gVjDAQwDAwQMQ4OEAANEsEQDQjBAgCW0gYdCAQDAJbSBx0MBP8CDH7NzEw9/wIOfs3MzD1/AIy/AAOA8AIC6wAswRDCKEGiwgRB1sI3DBAQPRASEAxBR8J/AIy/RA4MEDMCFH48EA4QNQIWfjYCGH5GAh5+IQIgfnAPjL8GBQQQBgcGEDgEBBA5BgYQAgCW0gLpEQQDAJbSA+kVBDICDH7zBAQG8wYGBgIAltICYRgEAwCW0gNjKAQCAJbSB2EIBAMAltIJYwwEAAOA8AIGyQAgQczCAAYkyAEGJcg0AhR+fwCMvx8CBH4CAJbSHBAKBAJJBn4CBwQIDwQGEAAFIMgBBSHIagAI0B3gAQAYFBQQGRQUIBgWFhAYGBgQHgIcfhkWFiAZGBggGxwiEHAPjL8aDgQQDgQEEAAPgPACAkAAIA3AwH8AjL//BAXCAAEAAP+EBcIBAQAA/wQGwgIBAAAABBzIAQQdyH8AjL8KDg4KCxAaCgcPDhAaDAwQLkGCwjLBBsIAQUTCAkEHwgwSEgoHAJbSDRseBAcAltIJEx4EfwCMvwQODgqADg4gcA+MvwYLCgAvCgwQBgCC0gYNyCMFDAwQBgCC0gcNNoCADAwgBgCW0gYPyAMHBNrSBg3KAwIIENIFBQIAAwgQ0gUHAgAECBDSBQkCAAVq2tLyDMoDHgQEECwEBBAvBAQQHgYGEB4ICBAJAJbSCBQKBC0GBhAuCAgQLwYGEAdVBH4vCAgQAwCW0gkWDgQEAJbSDhgSBAEJgLoDAAAACgCW0gcFyiMCAJbSCgUKBAUFFBALAJbSBxUWJAoAltILBSoEBQCW0gcVFiQBCYC6AAAAAAcAltIIizwERyAQBgcRDggIBNrSIUIcBAIA3tIFBSoEBWra0gdDHAT/Ahh+AABAQAhVFH4CAL7SAg3KAwEJgLoDAAAABgCW0ggVyiMGAJbSBhUqBAUNFBALAJbSCBUWJAoAltILDSoEBQCW0ggVFiQBCYC6AAAAAAUA3tIFDSoEAAgYyAALIMgBCBnIAQshyAoE2tIIERoEC2ra0gYRGgQACTTIAQk1yAAIvtIFQxwEAAECEAAAltIA6zEEAQEAEAAAltIABQICClUCfvIACggBCYC6AwAAAAAAltIKA8ojAACW0gADBgQLAQIQAgCW0goDLiQBAJbSAgEGBAIAltIKAy4kAQmAugAAAAAHBNrSCBE2BAAA3tICAQYEAWra0g0RNgQHVQR+AAC+0gARGgQBCYC6AwAAAAYAltIHBcojAgCW0gYFCgQBBQwQCgCW0gcNBiQGAJbSCgUaBAEAltIHDQYkAQmAugAAAAABAN7SAQUaBAEAvtIBETYEfiL+hwAHgPAAAAQABgCC0hscAiIGAJbSBQ1GBHAPjL8AEwAIAQcCCAIJBAgCAJbSBQUSBAEAltIFAw4EAACW0gUBJgQPGAD4AAECBgAAgb8=",
@@ -1157,7 +1157,7 @@
    ],
    "stereo": true
   },
-  "source": "ea563262f563"
+  "source": "1dfc9a84d17c"
  },
  "particles.vert": {
   "code": "ACGAvggFyMIABczCAA3AwH8AjL8WAgB+FQICfhQCBH4AAJbSGggCBAEAltIZCAYEAgCW0hgICgRMCcrCRAnEwgIAltIcCgoEAQCW0h0KBgQAAJbSHgoCBAAAltISDAIEAQCW0hEMBgQCAJbSEAwKBH8AjL8YAgx+BgCW0ggEGgQZBQTCGwIGfhoCCH4ZAgp+AwCW0gsEDgQEAJbSCgQSBAUAltIJBBYEAQEAwhyFAMIGAJbSDAIaBAUAltINAhYEBACW0g4CEgQDAJbSDwIOBAMAltIXAA4EBACW0hYAEgQFAJbSFQAWBAYAltIUABoEfwCMvwgCDn4QBcTCAAXIwgAODgYBDg4GCAXAwn8AjL8LAJbSCA4iBBICGn4MAJbSCQ4mBAsAltILITQEEwIafgwAltIMIzQEDQCW0goOIgQWAh5+/w4UEM3MzD0OAJbSCw4mBA0AltINKTwEFwIefg4AltIOKzwEDwCW0gwOIgQHAJbSDQ4mBAICIH4IAJbSDhQiBAkAltIPFCYEBgIUfs8IAPgGBQQDDwCW0g8BQAQDAiB+CACW0ggJKAQHAhR+BwCW0gcDQAQJAJbSCQsoBPICFH4PAgD4CwwICR8CAPgNDg8HLwIA+AIBAAoAAIG/",
@@ -1240,7 +1240,7 @@
    ],
    "exports": 3
   },
-  "source": "bfea006eb703"
+  "source": "8ff6f2360dc2"
  },
  "particles.vert/stereo": {
   "code": "ACGAvoEGDjaCDiQ0mCQUOJskADgAIDjgAAACgAAgOOAKCgKAmSQcOAAgOOAODgKACAXKwgAF1sIADdLAfwCMvxgCJn4TAJbSLAhOBBMAltIwCk4EEwCW0hQMTgQBJQrCGakLwhypEMIAKcDCcQ+MvwIAltIMJwoEAQCW0gsnBgQaAhZ+GQIYfgsAltIuCC4EBACW0i0IMgQEAJbSMQoSBAUAltIyCi4EECnGwggpzMIDAJbSDScOBAUAltIWDBYEBACW0hUMEgR/AIy/FwIMfnAPjL8RAJbSEQkOBBQMBgYhBgYGAgIWfgYAltIMBiIEAwIYfgYAltIGASwECwCW0g0GJgQGAhp+CwCW0gsDMAQMAJbSDgYiBAAAltIKJwIEmiQUOAcCJH4MAJbSDAk0BA0AltIPBiYEDgCW0g4JAgQaAgB+DQCW0g0LSAQSAJbSEAYiBA8AltIPCQYEGwICfhIAltISMQAEAACW0hEGJgQUAJbSADMEBP8GAhDNzMw9EACW0hAJCgQeAgR+HwIAfgMAltISAiIEAQCW0hMCJgQIAJbSAzkIBAkAltIBOwAEACA44AoAAoDyAhR+cA+MvwAAltIACzoEAwCW0gMLRgQCAJbSAgtCBAEAltIBCz4E1AAA+AAABwDPCAD4AAECAw8CAPgGCwgJHwIA+AwNEhQvAgD4EwQFCgAAgb8=",
@@ -1324,7 +1324,3593 @@
    "exports": 3,
    "stereo": true
   },
-  "source": "bfea006eb703"
+  "source": "8ff6f2360dc2"
+ },
+ "probelit.frag16": {
+  "code": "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",
+  "sgprs": 66,
+  "vgprs": 29,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_EmissionTex",
+    "_EmissionMask",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityPerCamera",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 256,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_EmissionTexColor",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionBrightness",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_EmissionTexBloomIntensity",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_EmissionTexWhiteboostMultiplier",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_EmissionMaskIntensity",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_ReflectionProbeGrayscale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_ColoredMetalMultiplier",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_WhiteOffset",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_BaseColorBoost",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_BaseColorBoostThreshold",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_FogSoften",
+       "cols": 1,
+       "offset": 244
+      },
+      {
+       "name": "_FogSoftenOffset",
+       "cols": 1,
+       "offset": 248
+      }
+     ]
+    }
+   ]
+  },
+  "source": "9617bc294cbc"
+ },
+ "probelit.frag32": {
+  "code": "fgSivn4K/r4wDdjADgP8vgAECMgBBAnIAAUMyH8AjL8QMYjCAQUNyAAGEMgBBhHI/wOOvgAAgA9/AIy/EAQMChEGDgoGDQQQEggQCgIAltIHDwoEBQCW0ggRCgT/CgQQAACATw4KCHwFBQQAAl0IfgAANMgAATjIAAI8yAIJEhDwCAgQCgCW0gQTwiMJAJbSCRUmBAsAltIJEwokBACW0gQVEgQEAJbSCwkmBP8IEhAAAIA3BBMIAP8CEn5gAgAAAhMQfQQFEgAKDtrSCRMaBAxq2tIGExoEAANAyAAMLMgADUTIAA5IyAAIEMgACQjIAAsAyAEANcgBATnIAQI9yAEDQcgBDC3IClUmfgENRcgBDknIAQgRyAEJCcgBCwHIAQmAugMAAAABAJbSCifKIwEAltIBJ04EDAMmEBQAltIKJzIkEwCW0hQDTgQKAJbSCicyJAEJgLoAAAAADA7a0gkTHgQBAN7SCgNOBApq2tIHEx4EBDXcwgANEsEgDQjBDFUmfgEAvtIBExoEAQmAugMAAAAGAJbSDCfKIwYAltIGJ04ECg0mEBQAltIMJyokEwCW0hQNTgQKAJbSDCcqJAEJgLoAAAAADA7a0gkTIgQGAN7SCg1OBApq2tIIEyIEDFUmfgYAvtIGEx4EAQmAugMAAAAHAJbSDCfKIwcAltIHJ04ECg8mEBQAltIMJyokEwCW0hQPTgQKAJbSDCcqJAEJgLoAAAAABwDe0goPTgQBFxQQCgCW0gYjKgQHAL7SBxMiBAgAltIHJSoECBEQBgEAltILEQZEBgCW0hERGkQHAJbSEhEeRAoAjtIBDR4E/xQQNv///38LDtrSCBHKAwxq2tLyEMoD/wOOvjMzM7//AhB+mpnZP38AjL8JAAjS8n4AAAgAltIJHSAECREQEP8QEhAAAMBAEQCK0gENHgQTAIzSAQ0eBAgAiNIBDR4E/wOOvgAAwD8LVSR+AQmAugMAAAABAJbSCyXKIwEAltIBJUoEDAMMEAcAltILDTIkBgCW0gcDGgQHAJbSCw0yJAEJgLoAAAAAAQDe0gcDGgQBAr7SARXKAwYAltIRAzoABwCW0hMDOgAAR5DwBgqrAAADgPAPD4kAEA0SwX8AjL8AR5DwBgbJAAABgPANAUAAHDXAwv8DiL4AACBAcw+Mv/AUEh7xFBQG8RYaBoAUFCCAGhogfwCMvwMUFBAHGhoQ8BYWHgoVFBANGxoQDgCW0gkFKAQRAJbSCQMoBAkAltIJASgECgCW0gsJNAQSAJbSCws0BAsAltILDTQEJDXAwgA1SMICNQnC8BgaHnEPjL/xDCYG8RgYBoAYGCCAJiYgfwCMvwMYGBAHJiYQ8AwMHgwZGBATJyYQFACW0g0FMAQVAJbSDQMwBAwAltINATAEDQCW0gYJTAQWAJbSBgtMBAYAltIGDUwELDXAwhECJn4QAi5+GACo0hImXgQTAKLSEiZeBPEOLgaALi4gfwCMvwMuLhDwDg4eFy8uEBgnJgiAHBwGGgCW0gcFXAQbAJbSBwNcBAcAltIHAVwEDhcWBg4A2tIYMU4EgCIiBoASEgYRJSIGCRUSBvEQMgYJGRIGESsYBhFq2tITMU4EgDIyIAcyMhDwEBAeGTMyEBcAltIICWQEHACW0ggLZAQIAJbSCA1kBAw1wMILKRYGCw0MBgwtFgYJGxIGCQ8OBgs3EgYGNQwGBhEMBgk5EAYHLw4GCAgG0ggRAgAHCAbSBw8CAH8AjL8HEBYQDlUUfgYIBtIGDQIADQCC0gcOLgQSABDSAAAAAAcMGj4SAJbSEhHIA/8aGhDD9ag+Bw4SEAcMGBANJRoQAQmAugMAAAASAJbSDhXKIwoAltISFSoEERUkEBQAltIOJUYkEgCW0hQVSgQOAJbSDiVGJAEJgLoAAAAACgDe0g4VSgRwD4y/EACW0gYgBgQYNQbCFDWEwgMgIBAQISAQOyAgEAUgJBB/AIy/DAIcfhIlJBAOAJbSEhc4hBEAINIJ5AEAAQCW0gYeBgQDAgIQOwICEA0bLBAHAILSBw80JAoAvtIKMU4EABQkEPIUJggIJCggEgCW0hITyAMKJiYQNDXEwggAgtIIDzQkBgCC0gYPNCQNCJbSAXE4BA8IltIBczgEDgiW0gF1OAR/AIy/AQCC0gEVyCMICgoKCQICEIAKCiABAILSBQMygIACAiABAJbSARfIAwUG2tIBA84D/wOFvs3MzL0AAip+FQiW0hYLVAT/FCwgMzNzPxUtKhATIyIQBwCW0hQPJgQJAJbSECTOAwgAltIUES4ECwCW0hEkzgMGAJbSFA0yBAwAltISJM4DACIiEAkAltIVE8oDCwCW0hUXygMMAJbSFRnKAwcTDhAQIhIQCBcQEBEiFhAGGQwQEiIYEBFq2tLzAs4D8hISIAcTDhA8AhJ+8hYWIPIYGCABEhIQCBcQED0CFn4GGQwQPgIYfgISEiDyFBQGEgAI0vIAAAA/Dg4QEBISEAEWFhABGBgQCiUUEAIWFiACGBggBwCW0gkVHgQFVRJ+PxAQED8MDBARFhYQEhgYEAgAltILFSIEBgCW0gwVGgT/IBQQAABgQAcbDgYIHxAGBh0MBgQUFhABCYC6AwAAAAwAltIFE8ojPDUBwgkAltIMEyYEERMYEA0AltIFGUYkDACW0g0TMgQFAJbSBRlGJAEJgLoAAAAADgIafgMAltIDGzQEfwCMvwICGn4PGhoGAxsGCA0A2tICBAwEBQDe0gUTMgQJatrSAwUMBA1VGH4BAL7SBQPOAwEJgLoDAAAABQCW0g0ZyiMFAJbSBRkyBAkLGBAOAJbSDRkmJAwAltIOCzIECQCW0g0ZJiQBCYC6AAAAAAUA3tIJCzIECQDa0gABEgQMatrSBAESBP8CGn4AAEBAAwi+0gUFDAQDBwoQAwCW0gPrNQQJVRp+BQcGEAMAgtIDA8oDAQmAugMAAAABAJbSCRvKIwEAltIBGzYEDAMKEA0AltIJCzIkBQCW0g0DFgQJAJbSCQsyJAEJgLoAAAAADADa0gABCgQBAN7SCQMWBAVq2tICAQoEDFUSfgEAvtIBARIEAQmAugMAAAAEAJbSDBPKIwQAltIEEyYEBQkSEA0AltIMExYkCQCW0g0JJgQFAJbSDBMWJAEJgLoAAAAABADe0gUJJgQCAL7SBAEKBH4i/ocAB4DwAQDrAAQAgtIKCQAicA+MvwAPAAgBEQIIAg0ECAIAltIDBRoEAQCW0gMDIgQAAJbSAwEeBAMAltIDCS4EDxgA+AABAgMAAIG/",
+  "sgprs": 66,
+  "vgprs": 29,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_EmissionTex",
+    "_EmissionMask",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityPerCamera",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 256,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_EmissionTexColor",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionBrightness",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_EmissionTexBloomIntensity",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_EmissionTexWhiteboostMultiplier",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_EmissionMaskIntensity",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_ReflectionProbeGrayscale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_ColoredMetalMultiplier",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_WhiteOffset",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_BaseColorBoost",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_BaseColorBoostThreshold",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_FogSoften",
+       "cols": 1,
+       "offset": 244
+      },
+      {
+       "name": "_FogSoftenOffset",
+       "cols": 1,
+       "offset": 248
+      }
+     ]
+    }
+   ]
+  },
+  "source": "9617bc294cbc"
+ },
+ "probelit.frag16/stereo": {
+  "code": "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",
+  "sgprs": 66,
+  "vgprs": 29,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_EmissionTex",
+    "_EmissionMask",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityStereoGlobals",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 256,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_EmissionTexColor",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionBrightness",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_EmissionTexBloomIntensity",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_EmissionTexWhiteboostMultiplier",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_EmissionMaskIntensity",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_ReflectionProbeGrayscale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_ColoredMetalMultiplier",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_WhiteOffset",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_BaseColorBoost",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_BaseColorBoostThreshold",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_FogSoften",
+       "cols": 1,
+       "offset": 244
+      },
+      {
+       "name": "_FogSoftenOffset",
+       "cols": 1,
+       "offset": 248
+      }
+     ]
+    }
+   ],
+   "stereo": true
+  },
+  "source": "9617bc294cbc"
+ },
+ "probelit.frag32/stereo": {
+  "code": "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",
+  "sgprs": 66,
+  "vgprs": 29,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_EmissionTex",
+    "_EmissionMask",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityStereoGlobals",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 256,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_EmissionTexColor",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionBrightness",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_EmissionTexBloomIntensity",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_EmissionTexWhiteboostMultiplier",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_EmissionMaskIntensity",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_ReflectionProbeGrayscale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_ColoredMetalMultiplier",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_WhiteOffset",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_BaseColorBoost",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_BaseColorBoostThreshold",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_FogSoften",
+       "cols": 1,
+       "offset": 244
+      },
+      {
+       "name": "_FogSoftenOffset",
+       "cols": 1,
+       "offset": 248
+      }
+     ]
+    }
+   ],
+   "stereo": true
+  },
+  "source": "9617bc294cbc"
+ },
+ "probelit.vert": {
+  "code": "ACGAvggFysIABdLCAA3GwP8CFn7NzEw9gAIgfn8AjL8aAgB+GQICfhgCBH4AAJbSJggCBAEAltIlCAYEAgCW0iQICgQCAJbSKAoKBAEAltIpCgYEAACW0ioKAgRMCczCRAnSwgAAltIWDAIEAQCW0hUMBgQCAJbSFAwKBH8AjL8fAgZ+HgIIfh0CCn4cAgx+FBEAwgMAltInBA4EBACW0iYEEgQFAJbSJQQWBAYAltIkBBoEBgCW0igCGgQFAJbSKQIWBAQAltIqAhIEAwCW0isCDgQDAJbSGwAOBAQAltIaABIEBQCW0hkAFgQGAJbSGAAaBAANDsIDEcrCEREPwn8AjL8AAg5+CxGAwhwODgYPEU7CBwCW0hQWHgQQBdLCfwCMvwEYFhACGhgQDQCW0gMOLgQOAJbSHA4yBAsAltIdDi4EBwCW0h4OMgQbAhh+CwCW0gszMAQAAhh+GAWAwhcCHn4NAJbSDSs8BBgCHn4OAJbSDi08BAcAltIHNTAEJBAYECgQHhB/AIy/ABAQEAgAltIBEiIECACW0gIUIgRUCQHCDACW0iUSMgQMAJbSJhQyBA8AltIpEj4EDwCW0ioUPgQMGRIQCQCW0g8fJgQAEUDCApEBwn8AjL8CCiJ+CQCW0ggRJgSAEhIgFA0BwgldEn4RAJbSEenNAwMiIhDwDCQQEQCW0hEHSgTwCiQQzwgA+AYFBAMMExgQDxMeEAgTEBDwBhIQfwCMvwIkJBDyAhR+EQCC0gAiJgQBJBI+DwIA+A0OCwcfAgD4AgEACj8CAPgMDwgQLwIA+BEJEAMAAIG/",
+  "sgprs": 44,
+  "vgprs": 19,
+  "iface": {
+   "stage": "vertex",
+   "inputs": [
+    {
+     "channel": 0,
+     "vgpr": 4,
+     "size": 3
+    },
+    {
+     "channel": 1,
+     "vgpr": 8,
+     "size": 3
+    },
+    {
+     "channel": 4,
+     "vgpr": 12,
+     "size": 2
+    }
+   ],
+   "cbs": [
+    "UnityPerDraw",
+    "UnityPerFrame",
+    "UnityPerCamera",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 96,
+     "members": [
+      {
+       "name": "_CustomFogTextureToScreenRatio",
+       "cols": 2,
+       "offset": 0
+      },
+      {
+       "name": "_StereoCameraEyeOffset",
+       "cols": 1,
+       "offset": 8
+      },
+      {
+       "name": "_TimeOffset",
+       "cols": 1,
+       "offset": 12
+      },
+      {
+       "name": "_EmissionTex_ST",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_EmissionMask_ST",
+       "cols": 4,
+       "offset": 32
+      },
+      {
+       "name": "_InputUvMultiplier",
+       "cols": 2,
+       "offset": 48
+      },
+      {
+       "name": "_EmissionTexSpeed",
+       "cols": 2,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionMaskSpeed",
+       "cols": 2,
+       "offset": 64
+      },
+      {
+       "name": "_TimeHelperOffset",
+       "cols": 4,
+       "offset": 80
+      }
+     ]
+    }
+   ],
+   "exports": 4
+  },
+  "source": "a66f39d74011"
+ },
+ "probelit.vert/stereo": {
+  "code": "ACGAvgAFzMIIBcjCgQYONoIOFjSYFhw4mxYAOAAgOOAAAAKAACA44A4OAoB/AIy/FAIkfhIAltIYCEoEEgCW0hwKSgQWAJbSEAxKBJkWJDgAIDjgEhICgJoWFjhxD4y/AACW0g4tAgQVAhx+DgCW0hkIOgQOAJbSHQo6BAMAltIRLQ4EAgCW0hAtCgQBAJbSDy0GBA4AltIRDDoEcA+Mvw8AltISHQIEEACW0hMdBgQRAJbSFB0KBBIAltIVHQ4EACA44AsAAoAADcTAFgIWfgQAltIaCC4EEAXKwhgFksJ/AIy/AIkJwgQAltIeChIEAw3AwgsNjsIPDUjCBACW0hIMEgQUDQnCEY0LwhQQChAYEAwQBQCW0hUSFgQGAJbSGRIaBAUAltIWFBYEJBAQEAYAltIaFBoECACW0iUSIgQFCxIQCACW0iYUIgQJAJbSBg0mBP8CFn7NzEw9CQCW0ggRJgR/AIy/HRgYEB4aGhCAEhIgCV0SfgUTChAGEwwQCBMQEAcjEn4JAJbSCenNA3APjL8AAJbSAAk+BBICHn4THh4GCwCW0gAWPgQDAJbSAwlKBAIAltICCUYEAQCW0gEJQgQDAiB+BAIifg8AltIfFjIEEgCW0hAWNgQPAJbSDwNABBEAltISBUQEAA1AwgINAcIQiQHC8AAkENQAAPgAAAcADACW0hEWMgR/AIy/AhISEAsAltIXFjYEHAIgfgkAltIJB0oE8AIkEM8IAPgAAQIDBwIafgoAltILDUAE8AYgEAMkJBAMAJbSDAs0BPICFn6AAhp+CQCC0gASQgQBJCA+DwIA+A8RDAofAgD4Fg4ECz8CAPgFBggNLwIA+AkQDQMAAIG/",
+  "sgprs": 40,
+  "vgprs": 23,
+  "iface": {
+   "stage": "vertex",
+   "inputs": [
+    {
+     "channel": 0,
+     "vgpr": 4,
+     "size": 3
+    },
+    {
+     "channel": 1,
+     "vgpr": 8,
+     "size": 3
+    },
+    {
+     "channel": 4,
+     "vgpr": 12,
+     "size": 2
+    }
+   ],
+   "cbs": [
+    "UnityPerDraw",
+    "UnityStereoGlobals",
+    "UnityPerCamera/stereo",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 96,
+     "members": [
+      {
+       "name": "_CustomFogTextureToScreenRatio",
+       "cols": 2,
+       "offset": 0
+      },
+      {
+       "name": "_StereoCameraEyeOffset",
+       "cols": 1,
+       "offset": 8
+      },
+      {
+       "name": "_TimeOffset",
+       "cols": 1,
+       "offset": 12
+      },
+      {
+       "name": "_EmissionTex_ST",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_EmissionMask_ST",
+       "cols": 4,
+       "offset": 32
+      },
+      {
+       "name": "_InputUvMultiplier",
+       "cols": 2,
+       "offset": 48
+      },
+      {
+       "name": "_EmissionTexSpeed",
+       "cols": 2,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionMaskSpeed",
+       "cols": 2,
+       "offset": 64
+      },
+      {
+       "name": "_TimeHelperOffset",
+       "cols": 4,
+       "offset": 80
+      }
+     ]
+    }
+   ],
+   "exports": 4,
+   "stereo": true
+  },
+  "source": "a66f39d74011"
+ },
+ "probelitflat.frag16": {
+  "code": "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",
+  "sgprs": 66,
+  "vgprs": 28,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_EmissionTex",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityPerCamera",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 256,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_EmissionTexColor",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionBrightness",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_EmissionTexBloomIntensity",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_EmissionTexWhiteboostMultiplier",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_EmissionMaskIntensity",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_ReflectionProbeGrayscale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_ColoredMetalMultiplier",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_WhiteOffset",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_BaseColorBoost",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_BaseColorBoostThreshold",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_FogSoften",
+       "cols": 1,
+       "offset": 244
+      },
+      {
+       "name": "_FogSoftenOffset",
+       "cols": 1,
+       "offset": 248
+      }
+     ]
+    }
+   ]
+  },
+  "source": "688d74056255"
+ },
+ "probelitflat.frag32": {
+  "code": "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",
+  "sgprs": 66,
+  "vgprs": 28,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_EmissionTex",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityPerCamera",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 256,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_EmissionTexColor",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionBrightness",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_EmissionTexBloomIntensity",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_EmissionTexWhiteboostMultiplier",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_EmissionMaskIntensity",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_ReflectionProbeGrayscale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_ColoredMetalMultiplier",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_WhiteOffset",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_BaseColorBoost",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_BaseColorBoostThreshold",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_FogSoften",
+       "cols": 1,
+       "offset": 244
+      },
+      {
+       "name": "_FogSoftenOffset",
+       "cols": 1,
+       "offset": 248
+      }
+     ]
+    }
+   ]
+  },
+  "source": "688d74056255"
+ },
+ "probelitflat.frag16/stereo": {
+  "code": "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",
+  "sgprs": 66,
+  "vgprs": 28,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_EmissionTex",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityStereoGlobals",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 256,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_EmissionTexColor",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionBrightness",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_EmissionTexBloomIntensity",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_EmissionTexWhiteboostMultiplier",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_EmissionMaskIntensity",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_ReflectionProbeGrayscale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_ColoredMetalMultiplier",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_WhiteOffset",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_BaseColorBoost",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_BaseColorBoostThreshold",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_FogSoften",
+       "cols": 1,
+       "offset": 244
+      },
+      {
+       "name": "_FogSoftenOffset",
+       "cols": 1,
+       "offset": 248
+      }
+     ]
+    }
+   ],
+   "stereo": true
+  },
+  "source": "688d74056255"
+ },
+ "probelitflat.frag32/stereo": {
+  "code": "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",
+  "sgprs": 66,
+  "vgprs": 28,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_EmissionTex",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityStereoGlobals",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 256,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_EmissionTexColor",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionBrightness",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_EmissionTexBloomIntensity",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_EmissionTexWhiteboostMultiplier",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_EmissionMaskIntensity",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_ReflectionProbeGrayscale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_ColoredMetalMultiplier",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_WhiteOffset",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_BaseColorBoost",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_BaseColorBoostThreshold",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_FogSoften",
+       "cols": 1,
+       "offset": 244
+      },
+      {
+       "name": "_FogSoftenOffset",
+       "cols": 1,
+       "offset": 248
+      }
+     ]
+    }
+   ],
+   "stereo": true
+  },
+  "source": "688d74056255"
+ },
+ "probelitflatsoft.frag16": {
+  "code": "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",
+  "sgprs": 66,
+  "vgprs": 28,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_EmissionTex",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityPerCamera",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 256,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_EmissionTexColor",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionBrightness",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_EmissionTexBloomIntensity",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_EmissionTexWhiteboostMultiplier",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_EmissionMaskIntensity",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_ReflectionProbeGrayscale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_ColoredMetalMultiplier",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_WhiteOffset",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_BaseColorBoost",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_BaseColorBoostThreshold",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_FogSoften",
+       "cols": 1,
+       "offset": 244
+      },
+      {
+       "name": "_FogSoftenOffset",
+       "cols": 1,
+       "offset": 248
+      }
+     ]
+    }
+   ]
+  },
+  "source": "7b6de7909fe6"
+ },
+ "probelitflatsoft.frag32": {
+  "code": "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",
+  "sgprs": 66,
+  "vgprs": 28,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_EmissionTex",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityPerCamera",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 256,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_EmissionTexColor",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionBrightness",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_EmissionTexBloomIntensity",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_EmissionTexWhiteboostMultiplier",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_EmissionMaskIntensity",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_ReflectionProbeGrayscale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_ColoredMetalMultiplier",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_WhiteOffset",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_BaseColorBoost",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_BaseColorBoostThreshold",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_FogSoften",
+       "cols": 1,
+       "offset": 244
+      },
+      {
+       "name": "_FogSoftenOffset",
+       "cols": 1,
+       "offset": 248
+      }
+     ]
+    }
+   ]
+  },
+  "source": "7b6de7909fe6"
+ },
+ "probelitflatsoft.frag16/stereo": {
+  "code": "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",
+  "sgprs": 66,
+  "vgprs": 28,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_EmissionTex",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityStereoGlobals",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 256,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_EmissionTexColor",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionBrightness",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_EmissionTexBloomIntensity",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_EmissionTexWhiteboostMultiplier",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_EmissionMaskIntensity",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_ReflectionProbeGrayscale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_ColoredMetalMultiplier",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_WhiteOffset",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_BaseColorBoost",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_BaseColorBoostThreshold",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_FogSoften",
+       "cols": 1,
+       "offset": 244
+      },
+      {
+       "name": "_FogSoftenOffset",
+       "cols": 1,
+       "offset": 248
+      }
+     ]
+    }
+   ],
+   "stereo": true
+  },
+  "source": "7b6de7909fe6"
+ },
+ "probelitflatsoft.frag32/stereo": {
+  "code": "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",
+  "sgprs": 66,
+  "vgprs": 28,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_EmissionTex",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityStereoGlobals",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 256,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_EmissionTexColor",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionBrightness",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_EmissionTexBloomIntensity",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_EmissionTexWhiteboostMultiplier",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_EmissionMaskIntensity",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_ReflectionProbeGrayscale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_ColoredMetalMultiplier",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_WhiteOffset",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_BaseColorBoost",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_BaseColorBoostThreshold",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_FogSoften",
+       "cols": 1,
+       "offset": 244
+      },
+      {
+       "name": "_FogSoftenOffset",
+       "cols": 1,
+       "offset": 248
+      }
+     ]
+    }
+   ],
+   "stereo": true
+  },
+  "source": "7b6de7909fe6"
+ },
+ "probelitlight.frag16": {
+  "code": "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",
+  "sgprs": 66,
+  "vgprs": 30,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_EmissionTex",
+    "_EmissionMask",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityPerCamera",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 256,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_EmissionTexColor",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionBrightness",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_EmissionTexBloomIntensity",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_EmissionTexWhiteboostMultiplier",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_EmissionMaskIntensity",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_ReflectionProbeGrayscale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_ColoredMetalMultiplier",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_WhiteOffset",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_BaseColorBoost",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_BaseColorBoostThreshold",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_FogSoften",
+       "cols": 1,
+       "offset": 244
+      },
+      {
+       "name": "_FogSoftenOffset",
+       "cols": 1,
+       "offset": 248
+      }
+     ]
+    }
+   ]
+  },
+  "source": "e218e0fac1f1"
+ },
+ "probelitlight.frag32": {
+  "code": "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",
+  "sgprs": 66,
+  "vgprs": 30,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_EmissionTex",
+    "_EmissionMask",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityPerCamera",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 256,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_EmissionTexColor",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionBrightness",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_EmissionTexBloomIntensity",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_EmissionTexWhiteboostMultiplier",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_EmissionMaskIntensity",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_ReflectionProbeGrayscale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_ColoredMetalMultiplier",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_WhiteOffset",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_BaseColorBoost",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_BaseColorBoostThreshold",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_FogSoften",
+       "cols": 1,
+       "offset": 244
+      },
+      {
+       "name": "_FogSoftenOffset",
+       "cols": 1,
+       "offset": 248
+      }
+     ]
+    }
+   ]
+  },
+  "source": "e218e0fac1f1"
+ },
+ "probelitlight.frag16/stereo": {
+  "code": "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",
+  "sgprs": 66,
+  "vgprs": 30,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_EmissionTex",
+    "_EmissionMask",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityStereoGlobals",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 256,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_EmissionTexColor",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionBrightness",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_EmissionTexBloomIntensity",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_EmissionTexWhiteboostMultiplier",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_EmissionMaskIntensity",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_ReflectionProbeGrayscale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_ColoredMetalMultiplier",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_WhiteOffset",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_BaseColorBoost",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_BaseColorBoostThreshold",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_FogSoften",
+       "cols": 1,
+       "offset": 244
+      },
+      {
+       "name": "_FogSoftenOffset",
+       "cols": 1,
+       "offset": 248
+      }
+     ]
+    }
+   ],
+   "stereo": true
+  },
+  "source": "e218e0fac1f1"
+ },
+ "probelitlight.frag32/stereo": {
+  "code": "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",
+  "sgprs": 66,
+  "vgprs": 30,
+  "iface": {
+   "stage": "pixel",
+   "textures": [
+    "_EmissionTex",
+    "_EmissionMask",
+    {
+     "name": "_ReflectionProbeTexture1",
+     "dim": 4
+    },
+    {
+     "name": "_ReflectionProbeTexture2",
+     "dim": 4
+    },
+    "_BloomPrePassTexture"
+   ],
+   "inputs": 4,
+   "cbs": [
+    "UnityStereoGlobals",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 256,
+     "members": [
+      {
+       "name": "_Color",
+       "cols": 4,
+       "offset": 0
+      },
+      {
+       "name": "_EmissionTexColor",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_NominalDiffuseLevel",
+       "cols": 3,
+       "offset": 32
+      },
+      {
+       "name": "_Smoothness",
+       "cols": 1,
+       "offset": 44
+      },
+      {
+       "name": "_Metallic",
+       "cols": 1,
+       "offset": 48
+      },
+      {
+       "name": "_AmbientMultiplier",
+       "cols": 1,
+       "offset": 52
+      },
+      {
+       "name": "_AmbientMinimalValue",
+       "cols": 1,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionBrightness",
+       "cols": 1,
+       "offset": 60
+      },
+      {
+       "name": "_EmissionTexBloomIntensity",
+       "cols": 1,
+       "offset": 64
+      },
+      {
+       "name": "_EmissionTexWhiteboostMultiplier",
+       "cols": 1,
+       "offset": 68
+      },
+      {
+       "name": "_EmissionMaskIntensity",
+       "cols": 1,
+       "offset": 72
+      },
+      {
+       "name": "_ReflectionProbeIntensity",
+       "cols": 1,
+       "offset": 76
+      },
+      {
+       "name": "_ReflectionProbeGrayscale",
+       "cols": 1,
+       "offset": 80
+      },
+      {
+       "name": "_ColoredMetalMultiplier",
+       "cols": 1,
+       "offset": 84
+      },
+      {
+       "name": "_WhiteOffset",
+       "cols": 1,
+       "offset": 88
+      },
+      {
+       "name": "_BaseColorBoost",
+       "cols": 1,
+       "offset": 92
+      },
+      {
+       "name": "_BaseColorBoostThreshold",
+       "cols": 1,
+       "offset": 96
+      },
+      {
+       "name": "_LightProbeLightBakeIdA",
+       "cols": 4,
+       "offset": 112
+      },
+      {
+       "name": "_LightProbeLightBakeIdB",
+       "cols": 4,
+       "offset": 128
+      },
+      {
+       "name": "_LightProbeLightBakeIdC",
+       "cols": 4,
+       "offset": 144
+      },
+      {
+       "name": "_LightProbeLightBakeIdD",
+       "cols": 4,
+       "offset": 160
+      },
+      {
+       "name": "_LightProbeLightBakeIdE",
+       "cols": 4,
+       "offset": 176
+      },
+      {
+       "name": "_LightProbeLightBakeIdF",
+       "cols": 4,
+       "offset": 192
+      },
+      {
+       "name": "_FogStartOffset",
+       "cols": 1,
+       "offset": 208
+      },
+      {
+       "name": "_FogScale",
+       "cols": 1,
+       "offset": 212
+      },
+      {
+       "name": "_EmissionFogSuppression",
+       "cols": 1,
+       "offset": 216
+      },
+      {
+       "name": "_CustomFogAttenuation",
+       "cols": 1,
+       "offset": 220
+      },
+      {
+       "name": "_CustomFogOffset",
+       "cols": 1,
+       "offset": 224
+      },
+      {
+       "name": "_FogHeightScale",
+       "cols": 1,
+       "offset": 228
+      },
+      {
+       "name": "_FogHeightOffset",
+       "cols": 1,
+       "offset": 232
+      },
+      {
+       "name": "_CustomFogHeightFogStartY",
+       "cols": 1,
+       "offset": 236
+      },
+      {
+       "name": "_CustomFogHeightFogHeight",
+       "cols": 1,
+       "offset": 240
+      },
+      {
+       "name": "_FogSoften",
+       "cols": 1,
+       "offset": 244
+      },
+      {
+       "name": "_FogSoftenOffset",
+       "cols": 1,
+       "offset": 248
+      }
+     ]
+    }
+   ],
+   "stereo": true
+  },
+  "source": "e218e0fac1f1"
+ },
+ "probelitpacked.vert": {
+  "code": "ACGAvgANxsAABcrCCAXSwv8CGH7NzEw9gAICfn8AjL8YEQDCfwCMvwAaAAr/A4C+zczMPQABCNAAAQAAAAAA0gQBAQACAADSBQEBAAMAANIGAQEAKgIIfikCCn4oAgx+BACW0hYAEgQFAJbSFQAWBAAAltIUABoEAACW0hgEAgQFAJbSGQQWBAIAltIaBBIETAnKwkQJ1MICAJbSJgYKBAQAltIlBhYEAACW0iQGAgR/AIy/GwIGfhoCCn4ZAgx+GAIOfhQRAMIDAJbSKwAOBAUAltIqABYEBgCW0ikAGgQHAJbSKAAeBAcAltIsCB4EBgCW0i0IGgQFAJbSLggWBAMAltIvCA4EAwCW0hcEDgQFAJbSFgQWBAYAltIVBBoEBwCW0hQEHgQADQ7CAxHKwhERD8J/AIy/AAIWfgsRgMIcFhYGDxFOwgsAltIUGC4EEAXSwn8AjL8BIBgQAiIaEA4AltIDFjIEDwCW0hwWNgQMAJbSHRYyBAsAltIeFjYEGwIafgwAltIMMzQEAAIafhgFgMIXAiB+DgCW0g4rQAQYAiB+DwCW0g8tQAQkECAQEACW0iUSQgQoECIQEACW0iYUQgQRAJbSKRJGBH8AjL8AEBAQEQCW0ioURgQIAJbSARIiBBAhEhAIAJbSAhQiBAkAltIRIyYECQCW0ggRJgSAEhIgVAkBwgldEn4KAJbSCzU0BAARQMICkQHC8A4kEBATGhAREyAQfwCMvwIKIn4UDQHCzwgA+AcGBQMIExAQEQCW0hHpzQMDIiIQEQCW0hEHSgTwDCQQ8AYSEH8AjL8CJCQQ8gIWfhEAgtIAIiYEASQSPg8CAPgODwwKHwIA+AAEAgs/AgD4DRAIAS8CAPgRCQEDAACBvw==",
+  "sgprs": 48,
+  "vgprs": 19,
+  "iface": {
+   "stage": "vertex",
+   "inputs": [
+    {
+     "channel": 0,
+     "vgpr": 4,
+     "size": 3
+    },
+    {
+     "channel": 1,
+     "vgpr": 8,
+     "size": 3
+    },
+    {
+     "channel": 3,
+     "vgpr": 12,
+     "size": 4
+    },
+    {
+     "channel": 4,
+     "vgpr": 16,
+     "size": 2
+    }
+   ],
+   "cbs": [
+    "UnityPerDraw",
+    "UnityPerFrame",
+    "UnityPerCamera",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 112,
+     "members": [
+      {
+       "name": "_CustomFogTextureToScreenRatio",
+       "cols": 2,
+       "offset": 0
+      },
+      {
+       "name": "_StereoCameraEyeOffset",
+       "cols": 1,
+       "offset": 8
+      },
+      {
+       "name": "_TimeOffset",
+       "cols": 1,
+       "offset": 12
+      },
+      {
+       "name": "_EmissionTex_ST",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_EmissionMask_ST",
+       "cols": 4,
+       "offset": 32
+      },
+      {
+       "name": "_InputUvMultiplier",
+       "cols": 2,
+       "offset": 48
+      },
+      {
+       "name": "_EmissionTexSpeed",
+       "cols": 2,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionMaskSpeed",
+       "cols": 2,
+       "offset": 64
+      },
+      {
+       "name": "_TimeHelperOffset",
+       "cols": 4,
+       "offset": 80
+      },
+      {
+       "name": "_MeshPackingId",
+       "cols": 1,
+       "offset": 96
+      }
+     ]
+    }
+   ],
+   "exports": 4
+  },
+  "source": "ff39663c5a2b"
+ },
+ "probelitpacked.vert/stereo": {
+  "code": "ACGAvgANxsCBBh42gh4kNJgkADibJBY4fwCMvxgRAMIUkRDCAAXSwggFysJ/AIy/ABoOCv8DgL7NzMw9AAEI0AcBAAAAIDjgAAACgAAgOOALCwKAEwAA0gQBAQAYAgh+FAAA0gUBAQAEAJbSJCYSBBUAANIGAQEABACW0igoEgQWAJbSFCoSBJkkCDgAIDjgBAQCgHEPjL8BAJbSAS0yBBkCGH4MAJbSJSYyBAwAltIpKDIEAwCW0gMtOgQCAJbSAi02BAAAltIALS4EmiQWOAwAltIVKjIEcA+MvwQAltIEGQIEBQCW0gUZBgQGAJbSBhkKBAcAltIHGQ4EACA44AsAAoAaAhZ+CwCW0iYmLgQLAJbSKiguBBAFzMIADQXCAxHSwgsRgMIPEUTCCwCW0hYqLgQhAiR+/wIcfs3MTD0YBYLCfwCMvwEgIBACIiIQEZEFwoACGn5wD4y/AwCW0gMXHgQKJA4GBwCW0iQcHgQAAJbSABcSBCcCCH4OAJbSAw5CBAIAltICFxoEKwIMfhAAltIJDkIEBACW0g5LEAQYEBwQBgCW0hBTGAQOAJbSGRI6BBwQIBAOAJbSGhQ6BBAAltIdEkIEBBAQEBAAltIeFEIECACW0gUSIgQOHRIQCACW0gYUIgQJAJbSECEmBAkAltIIESYEgBISIAldEn4AAhR+ABFAwgIRAcIQjQHCDhMcEBATIBAIExAQDyMSfgEAltIBFxYEKAIKfhIAltIIDkYECQCW0gnpzQMFAJbSEk0UBH8AjL8CEhIQ8AAkENQAAPgAAA8ACQCW0gkHSgTwAiQQzwgA+AABAgMHAJbSCw5GBPAGIhADJCQQBwCW0gdVKATyAhR+CQCC0gASRgQBJCI+DwIA+AQFBgcfAgD4FgwLCj8CAPgOEAgNLwIA+AkRDQMAAIG/",
+  "sgprs": 44,
+  "vgprs": 23,
+  "iface": {
+   "stage": "vertex",
+   "inputs": [
+    {
+     "channel": 0,
+     "vgpr": 4,
+     "size": 3
+    },
+    {
+     "channel": 1,
+     "vgpr": 8,
+     "size": 3
+    },
+    {
+     "channel": 3,
+     "vgpr": 12,
+     "size": 4
+    },
+    {
+     "channel": 4,
+     "vgpr": 16,
+     "size": 2
+    }
+   ],
+   "cbs": [
+    "UnityPerDraw",
+    "UnityStereoGlobals",
+    "UnityPerCamera/stereo",
+    {
+     "name": "__GLOBAL_CB__",
+     "size": 112,
+     "members": [
+      {
+       "name": "_CustomFogTextureToScreenRatio",
+       "cols": 2,
+       "offset": 0
+      },
+      {
+       "name": "_StereoCameraEyeOffset",
+       "cols": 1,
+       "offset": 8
+      },
+      {
+       "name": "_TimeOffset",
+       "cols": 1,
+       "offset": 12
+      },
+      {
+       "name": "_EmissionTex_ST",
+       "cols": 4,
+       "offset": 16
+      },
+      {
+       "name": "_EmissionMask_ST",
+       "cols": 4,
+       "offset": 32
+      },
+      {
+       "name": "_InputUvMultiplier",
+       "cols": 2,
+       "offset": 48
+      },
+      {
+       "name": "_EmissionTexSpeed",
+       "cols": 2,
+       "offset": 56
+      },
+      {
+       "name": "_EmissionMaskSpeed",
+       "cols": 2,
+       "offset": 64
+      },
+      {
+       "name": "_TimeHelperOffset",
+       "cols": 4,
+       "offset": 80
+      },
+      {
+       "name": "_MeshPackingId",
+       "cols": 1,
+       "offset": 96
+      }
+     ]
+    }
+   ],
+   "exports": 4,
+   "stereo": true
+  },
+  "source": "ff39663c5a2b"
  },
  "ribbondisp.vert": {
   "code": "ACGAvhANjsAADQbB/wIAfs3MTD0IAJbSCOnNAwkAltIJ6c0DfwCMvwwdAMIAHdLCDZ0QwggdnsIKAJbSCunNA/ICDn5/AIy/AAAAECgAAhApAAQQJgIAfgAAltIBSQAEJwICfgEAltICSwQEgAIEfgAHkPAADmEAKwIAfgAR1sJUFRHCFBkMwggR2sJEFcTCTBXAwg4dSMJ/AIy/OgIWfgYCIn5wD4y/AQCW0g5VAAQDAJbSD1UABAAAltIQVQAEPwICEDwCAhA/BgYQPwAAEDkCHH44Ah5+AQCW0gEREgQ9BgYQPgAAEAMAltIDExYEAACW0gAVGgQGAJbSLgIuBAkAltItAjoEAQCW0iwCPgQiChB+AQCW0jAGBgQJAJbSMQYmBAMAltIyBhoEBwIgfgUCCH4EAgp+AwCW0jYADgQGAJbSNQAmBAAAltI0AAYEAQCW0gsAQgQJAJbSCgBGBAQAltIJABIEBQCW0ggAFgQFAJbSDAwWBAQAltINDBIECQCW0g4MJgQBAJbSDwwGBAgAltII6c0DAQCW0gMGBgQJAJbSAgYmBAQAltIBBhIEBQCW0gAGFgQhEBAQ8AoWEPAIHBDPCAD4BQQJAfACFBAIAJbSCAMuBBgcFhAIAILSEBAqBBEWFD4PAgD4DA0CAh8CAPgABgMHLwIA+AgKAgEAAIG/",
@@ -1410,7 +4996,7 @@
    ],
    "exports": 3
   },
-  "source": "875e394a2bba"
+  "source": "ee618353554e"
  },
  "ribbondisp.vert/stereo": {
   "code": "ACGAvhANjsAADQbB/wIAfs3MTD2AAiR+gQYmNn8AjL8MHQDCAB3Swg2dEMIIHZbCBwCW0gjpzQMLAJbSCunNA38AjL8AAAAQKAACECYCBH4pAAAQEACW0gFJCAQnAgJ+EQCW0gBLBAQAB5DwEABhACsCBn4AEcTCCBHAwoImKDQIAJbSCenNA5goEjh/AIy/EJkBwnAPjL8AAJbSAFUMBC8AABAKAJbSAVUMBCwAABAOAJbSAlUMBAQAltIADxIELxQOEJsoAjgtDg4QLxwcEAAgOOABAAWABQCW0gcRFgQAIDjgCQcFgC4cHBAGAJbSDhcaBAQCHH4OAJbSCAg6BJkoFjgOAJbSDAo6BBUAltIADDoEACA44AsOBYBxD4y/AQCW0ggrBgQFAhB+CACW0gkIIgQIAJbSDQoiBAMAltIKKw4EAgCW0gkrCgQAAJbSBysCBJooDjgIAJbSAQwiBHAPjL8JAJbSDhECBAoAltIPEQYECwCW0hARCgQOAJbSEREOBAAgOOAHAAWABgIOfgQAltIKCB4EBACW0g4KEgQOHUDCBACW0gIMEgQTIwp+BQCW0gXpzQMhCgoQ8gIOfnAPjL8AAJbSAAkmBAMAltIDCToEAgCW0gIJLgQBAJbSAQkqBNQAAPgAABMA8AASEPACFBDPCAD4AAECA/AGDBAFAJbSBQcmBH8AjL8DFBIQBQCC0gAKGgQBEgw+DwIA+AwNEhIfAgD4FQgEBy8CAPgFBhIDAACBvw==",
@@ -1497,7 +5083,7 @@
    "exports": 3,
    "stereo": true
   },
-  "source": "875e394a2bba"
+  "source": "ee618353554e"
  },
  "runway.frag16": {
   "code": "fgSivn4K/r4ADQjBEA0SwQ4D/L4ABAjIAAUMyAAGEMgBBAnIAQUNyAEGEcgABxTIAQcVyH8AjL8AAYDwAgZkAQABgPAEBIYBIA3MwAACCMgAAwzIAQIJyAEDDch/AIy/AAOA8AICyQAoDZLA/wIKfs3MzD0AABzIAAEgyAEAHch/AIy/ACXGwgglysIBASHIfwCMvxIKChBwD4y/BQUEEAUHBhAUBAQQFQYGEAIAltIC6R0EAwCW0gPpIQTyBAQK8gYGCn4i/ocAAYDwAgJAAAAIDMgACRTIAAoAyAEIDcgQHULCEh0EwhmlBMIVJYDCECVDwgEJFcgBCgHIfwCMvwQGAgoFCgYKAQMCEAgAAAoBAJbSAwcGBAAAltIAAQYEBwCC0gIAySMAAAAKAQ4OEIAAACAAAILSAA8mgIAAACAAAJbSAAfIAwEA2tIAAcoDB2ra0vIAygPyDAwK8ggICgYAltIQDMoDBACW0hEIygMGCQgQDwgIEBsICBAXAgZ+GQIQfgFVEn5wD4y/BAUEEAQIINICBQIABAUEEAEJgLoDAAAABACW0gETyiMEAJbSBBMmBAcJDBAJAJbSAQ0eJAYAltIJCRoEAQCW0gENHiQBCYC6AAAAAAMAltIFLQwEGBAKBgMLBggFANrSGTIMBAEA3tIBCRoEBGra0gMzDAQFVQx+AAC+0gEBygMBCYC6AwAAAAEAltIFDcojAQCW0gENGgQEAwwQBwCW0gUNEiQGAJbSBwMaBAQAltIFDRIkAQmAugAAAAABAN7SBAMaBP8CCH4AAEBABwIKfgEIvtIBMwwEAQMGEAEAltIB6xEEAwMCEAAAltIBAQIC8gAACPIAAAgCAQAQGgACEAEDAhATAAQQAQCC0gENFIQDCJbSDAQGBAQIltINBAYEAQiW0g4EBgQDCQReAQEAXg8cAPgCAAAAAACBvw==",
@@ -1617,7 +5203,7 @@
     }
    ]
   },
-  "source": "edd055f54294"
+  "source": "998ba11619a9"
  },
  "runway.frag32": {
   "code": "fgSivn4K/r4ADQjBEA0SwQ4D/L4ABAjIAAUMyAAGEMgBBAnIAQUNyAEGEcgABxTIAQcVyH8AjL8AAYDwAgZkAQABgPAEBIYBIA3MwAACCMgAAwzIAQIJyAEDDch/AIy/AAOA8AICyQAoDZLA/wIKfs3MzD0AABzIAAEgyAEAHch/AIy/ACXGwgglysIBASHIfwCMvxIKChBwD4y/BQUEEAUHBhAUBAQQFQYGEAIAltIC6R0EAwCW0gPpIQTyBAQK8gYGCn4i/ocAAYDwAgJAAAAIDMgACRTIAAoAyAEIDcgQHULCEh0EwhmlBMIVJYDCECVDwgEJFcgBCgHIfwCMvwQGAgoFCgYKAQMCEAgAAAoBAJbSAwcGBAAAltIAAQYEBwCC0gIAySMAAAAKAQ4OEIAAACAAAILSAA8mgIAAACAAAJbSAAfIAwEA2tIAAcoDB2ra0vIAygPyDAwK8ggICgYAltIQDMoDBACW0hEIygMGCQgQDwgIEBsICBAXAgZ+GQIQfgFVEn5wD4y/BAUEEAQIINICBQIABAUEEAEJgLoDAAAABACW0gETyiMEAJbSBBMmBAcJDBAJAJbSAQ0eJAYAltIJCRoEAQCW0gENHiQBCYC6AAAAAAMAltIFLQwEGBAKBgMLBggFANrSGTIMBAEA3tIBCRoEBGra0gMzDAQFVQx+AAC+0gEBygMBCYC6AwAAAAEAltIFDcojAQCW0gENGgQEAwwQBwCW0gUNEiQGAJbSBwMaBAQAltIFDRIkAQmAugAAAAABAN7SBAMaBP8CCH4AAEBABwIKfgEIvtIBMwwEAQMGEAEAltIB6xEEAwMCEAAAltIBAQIC8gAACPIAAAgCAQAQGgACEAEDAhATAAQQAQCC0gENFIQDCJbSDAQGBAQIltINBAYEAQiW0g4EBgQPGAD4AwQBAAAAgb8=",
@@ -1737,7 +5323,7 @@
     }
    ]
   },
-  "source": "edd055f54294"
+  "source": "998ba11619a9"
  },
  "runway.frag16/stereo": {
   "code": "fgSivn4K/r4ADQjBEA0SwQ4D/L4ABAjIAAUMyAAGEMgBBAnIAQUNyAEGEcgABxTIAQcVyH8AjL8AAYDwAgZkAQABgPAEBIYBIA3MwAACCMgAAwzIAQIJyAEDDch/AIy/AAOA8AICyQAoDZLA/wIKfs3MzD0AABzIAAEgyAEAHch/AIy/ACXGwgglysIBASHIfwCMvxIKChBwD4y/BQUEEAUHBhAUBAQQFQYGEAIAltIC6R0EAwCW0gPpIQTyBAQK8gYGCn4i/ocAAYDwAgJAAAAIDMgACRTIAAoAyAEIDcgBCRXIAQoByP8cA8IAAQAA/5wDwgEBAAD/HATCAgEAABmlBMIVJYDCECVCwn8AjL8GBgIKBwoGCgEDAhAIAAAKAQCW0gMHBgQAAJbSAAEGBAcAgtICAMkjAAAACgEODhCAAAAgAACC0gAPJoCAAAAgAACW0gAHyAMBANrSAAHKAwdq2tLyAMoD8gwMCvIICAoGAJbSEAzKAwQAltIRCMoDBgkIEA8ICBAbCAgQFwIGfhkCEH4BVRJ+cA+MvwQFBBAECCDSAgUCAAQFBBABCYC6AwAAAAQAltIBE8ojBACW0gQTJgQHCQwQCQCW0gENHiQGAJbSCQkaBAEAltIBDR4kAQmAugAAAAADAJbSBS0MBBgQCgYDCwYIBQDa0hkyDAQBAN7SAQkaBARq2tIDMwwEBVUMfgAAvtIBAcoDAQmAugMAAAABAJbSBQ3KIwEAltIBDRoEBAMMEAcAltIFDRIkBgCW0gcDGgQEAJbSBQ0SJAEJgLoAAAAAAQDe0gQDGgT/Agh+AABAQAUCCn4BCL7SATMMBAEDBhABAJbSAesRBAMDAhAAAJbSAQECAvIAAAjyAAAIAgEAEBoAAhABAwIQEwAEEAEAgtIBCRSEAwiW0gwEBgQECJbSDQQGBAEIltIOBAYEAwkEXgEBAF4PHAD4AgAAAAAAgb8=",
@@ -1858,7 +5444,7 @@
    ],
    "stereo": true
   },
-  "source": "edd055f54294"
+  "source": "998ba11619a9"
  },
  "runway.frag32/stereo": {
   "code": "fgSivn4K/r4ADQjBEA0SwQ4D/L4ABAjIAAUMyAAGEMgBBAnIAQUNyAEGEcgABxTIAQcVyH8AjL8AAYDwAgZkAQABgPAEBIYBIA3MwAACCMgAAwzIAQIJyAEDDch/AIy/AAOA8AICyQAoDZLA/wIKfs3MzD0AABzIAAEgyAEAHch/AIy/ACXGwgglysIBASHIfwCMvxIKChBwD4y/BQUEEAUHBhAUBAQQFQYGEAIAltIC6R0EAwCW0gPpIQTyBAQK8gYGCn4i/ocAAYDwAgJAAAAIDMgACRTIAAoAyAEIDcgBCRXIAQoByP8cA8IAAQAA/5wDwgEBAAD/HATCAgEAABmlBMIVJYDCECVCwn8AjL8GBgIKBwoGCgEDAhAIAAAKAQCW0gMHBgQAAJbSAAEGBAcAgtICAMkjAAAACgEODhCAAAAgAACC0gAPJoCAAAAgAACW0gAHyAMBANrSAAHKAwdq2tLyAMoD8gwMCvIICAoGAJbSEAzKAwQAltIRCMoDBgkIEA8ICBAbCAgQFwIGfhkCEH4BVRJ+cA+MvwQFBBAECCDSAgUCAAQFBBABCYC6AwAAAAQAltIBE8ojBACW0gQTJgQHCQwQCQCW0gENHiQGAJbSCQkaBAEAltIBDR4kAQmAugAAAAADAJbSBS0MBBgQCgYDCwYIBQDa0hkyDAQBAN7SAQkaBARq2tIDMwwEBVUMfgAAvtIBAcoDAQmAugMAAAABAJbSBQ3KIwEAltIBDRoEBAMMEAcAltIFDRIkBgCW0gcDGgQEAJbSBQ0SJAEJgLoAAAAAAQDe0gQDGgT/Agh+AABAQAUCCn4BCL7SATMMBAEDBhABAJbSAesRBAMDAhAAAJbSAQECAvIAAAjyAAAIAgEAEBoAAhABAwIQEwAEEAEAgtIBCRSEAwiW0gwEBgQECJbSDQQGBAEIltIOBAYEDxgA+AMEAQAAAIG/",
@@ -1979,7 +5565,7 @@
    ],
    "stereo": true
   },
-  "source": "edd055f54294"
+  "source": "998ba11619a9"
  },
  "sdf.frag16": {
   "code": "fgSivn4K/r4QDZLADgP8vgAEFMgABRjIAAYcyH8AjL8MJczCFCXIwiAllMIBBBXIAQUZyH8AjL8bAgh+HAIEfh0CBn4eAhB+AQYdyAIAltIQCAoEAwCW0hEIDgQEAJbSEggiBAIAltIpCgoEAwCW0ikMDgQEAJbSKQ4SBAABgPACAkAAKCXAwkQllsIkJVjC/wIcfgAAQEB/AIy/AAoGCgEMCAoDBwYQAg4QCgMAltIECQ4EAwCW0ggRDgQDTwZ+agAC0AMAAQAECggKBQwQCv8GBg4AAIA+A0sGfgQJCBAGDhIKBACW0ggREgQDAQjSAwYCADAlgMIEAJbSCRMSBARPCH6ABgYgCACW0gM/AAJ/AIy/AAoSCgEMFAoJExIQAg4WCgkAltIKFSYECQCW0gsXJgT/CAgOAACAPglPEn4ESwh+AwiC0gMnyCMIAADSCAGpAf8SEg4AAIA+BAEI0gcIAgAJSxJ+gAgIIPIGBgAKAJbSBD8gBAQIgtIEJ8gjAwkIEGoAAtAHAAEAAwkGAAQBCNIDEgIAChEQAIAICCAJAJbSBD8gBAQIgtIEJ8gjAwkIEGoAAtADAAEABCWAwgkREAADCQYACAcGEHAPjL8CAJbSAlEMBBYEBBB/AIy/AwQGEAAGCBABBhAQAgYSEAoAgtICBwACAA0AwX8AjL8SDQjCEA1GwgIHBBB/AIy/EA4OCgwKCgoNDBYKBQsKEEglBsIFAJbSCxcWBAUAltIHDxYEBwCC0gpdyCMsCgoKLQ4OEIAKCiB/AIy/BQCC0gUPMoCACgogBQCW0gVfyAMKDtrSBQvKAwIlB8IAJUbCGAIOfhQODhAVDg4gGQIWfn8AjL8EAJbSDA4SBAdq2tLyCsoDFBYWEBUWFiAIAJbSDRYiBBoCFn4UFhYQClUGfhUWFiAJAJbSDhYmBP8EFhAAAGBAFxYYEAEJgLoDAAAAAgCW0goHyiMCAJbSAgcOBAcFBhANAJbSCgceJAMAltINBQ4EBwCW0goHHiQBCYC6AAAAACsCFH4GAJbSBlUoBDECFH4wFBQGBhUMCAoM2tIxYhgEAgDe0gcFDgQDatrSBmMYBApVDn4CAL7SAgvKAwEJgLoDAAAABQCW0goPyiMFAJbSBQ8eBAMLDhANAJbSCg8OJAcAltINCx4EAwCW0goPDiQBCYC6AAAAAAMA3tIDCx4EAAgUyAALHMgBCBXIAQsdyAoM2tIHDxYEDWra0gUPFgQDCL7SA2MYBAMHDBADAJbSA+s5BAYHBhACAJbSAwUCAvIEBggKVQR+AAkYyAEJGcgBCYC6AwAAAAAAltIKBcojAACW0gAFCgQNAQIQAgCW0goDNiQBAJbSAgEGBAIAltIKAzYkAQmAugAAAAAKDNrSBw8aBAAA3tICAQYEAWra0gYPGgQKVQR+AAC+0gAPFgQBCYC6AwAAAAUAltIKBcojAgCW0gUFCgQBBQoQDQCW0goLBiQFAJbSDQUWBAEAltIKCwYkAQmAugAAAAABAN7SAQUWBAEAvtIBDxoEfiL+hwAHgPAAAEAABQCC0gsvACIFAJbSAwsyBHAPjL8ACQAIARECCAITBAgCAJbSAwUmBAEAltIDAyIEAACW0gMBEgQAAwBeAgsCXg8cAPgAAQAAAACBvw==",
@@ -2151,7 +5737,7 @@
     }
    ]
   },
-  "source": "2aec23b88480"
+  "source": "5040e2aaa5f5"
  },
  "sdf.frag32": {
   "code": "fgSivn4K/r4QDZLADgP8vgAEFMgABRjIAAYcyH8AjL8MJczCFCXIwiAllMIBBBXIAQUZyH8AjL8bAgh+HAIEfh0CBn4eAhB+AQYdyAIAltIQCAoEAwCW0hEIDgQEAJbSEggiBAIAltIpCgoEAwCW0ikMDgQEAJbSKQ4SBAABgPACAkAAKCXAwkQllsIkJVjC/wIcfgAAQEB/AIy/AAoGCgEMCAoDBwYQAg4QCgMAltIECQ4EAwCW0ggRDgQDTwZ+agAC0AMAAQAECggKBQwQCv8GBg4AAIA+A0sGfgQJCBAGDhIKBACW0ggREgQDAQjSAwYCADAlgMIEAJbSCRMSBARPCH6ABgYgCACW0gM/AAJ/AIy/AAoSCgEMFAoJExIQAg4WCgkAltIKFSYECQCW0gsXJgT/CAgOAACAPglPEn4ESwh+AwiC0gMnyCMIAADSCAGpAf8SEg4AAIA+BAEI0gcIAgAJSxJ+gAgIIPIGBgAKAJbSBD8gBAQIgtIEJ8gjAwkIEGoAAtAHAAEAAwkGAAQBCNIDEgIAChEQAIAICCAJAJbSBD8gBAQIgtIEJ8gjAwkIEGoAAtADAAEABCWAwgkREAADCQYACAcGEHAPjL8CAJbSAlEMBBYEBBB/AIy/AwQGEAAGCBABBhAQAgYSEAoAgtICBwACAA0AwX8AjL8SDQjCEA1GwgIHBBB/AIy/EA4OCgwKCgoNDBYKBQsKEEglBsIFAJbSCxcWBAUAltIHDxYEBwCC0gpdyCMsCgoKLQ4OEIAKCiB/AIy/BQCC0gUPMoCACgogBQCW0gVfyAMKDtrSBQvKAwIlB8IAJUbCGAIOfhQODhAVDg4gGQIWfn8AjL8EAJbSDA4SBAdq2tLyCsoDFBYWEBUWFiAIAJbSDRYiBBoCFn4UFhYQClUGfhUWFiAJAJbSDhYmBP8EFhAAAGBAFxYYEAEJgLoDAAAAAgCW0goHyiMCAJbSAgcOBAcFBhANAJbSCgceJAMAltINBQ4EBwCW0goHHiQBCYC6AAAAACsCFH4GAJbSBlUoBDECFH4wFBQGBhUMCAoM2tIxYhgEAgDe0gcFDgQDatrSBmMYBApVDn4CAL7SAgvKAwEJgLoDAAAABQCW0goPyiMFAJbSBQ8eBAMLDhANAJbSCg8OJAcAltINCx4EAwCW0goPDiQBCYC6AAAAAAMA3tIDCx4EAAgUyAALHMgBCBXIAQsdyAoM2tIHDxYEDWra0gUPFgQDCL7SA2MYBAMHDBADAJbSA+s5BAYHBhACAJbSAwUCAvIEBggKVQR+AAkYyAEJGcgBCYC6AwAAAAAAltIKBcojAACW0gAFCgQNAQIQAgCW0goDNiQBAJbSAgEGBAIAltIKAzYkAQmAugAAAAAKDNrSBw8aBAAA3tICAQYEAWra0gYPGgQKVQR+AAC+0gAPFgQBCYC6AwAAAAUAltIKBcojAgCW0gUFCgQBBQoQDQCW0goLBiQFAJbSDQUWBAEAltIKCwYkAQmAugAAAAABAN7SAQUWBAEAvtIBDxoEfiL+hwAHgPAAAEAABQCC0gsvACIFAJbSAwsyBHAPjL8ACQAIARECCAITBAgCAJbSAwUmBAEAltIDAyIEAACW0gMBEgQPGAD4AAECBQAAgb8=",
@@ -2323,7 +5909,7 @@
     }
    ]
   },
-  "source": "2aec23b88480"
+  "source": "5040e2aaa5f5"
  },
  "sdf.frag16/stereo": {
   "code": "fgSivn4K/r4QDZLADgP8vgAEFMgABRjIAAYcyH8AjL8MJczCFCXIwiAllMIBBBXIAQUZyH8AjL8bAgh+HAIEfh0CBn4eAhB+AQYdyAIAltIQCAoEAwCW0hEIDgQEAJbSEggiBAIAltIpCgoEAwCW0ikMDgQEAJbSKQ4SBAABgPACAkAAKCXAwkQllsIkJVjC/wIcfgAAQEB/AIy/AAoGCgEMCAoDBwYQAg4QCgMAltIECQ4EAwCW0ggRDgQDTwZ+agAC0AMAAQAECggKBQwQCv8GBg4AAIA+A0sGfgQJCBAGDhIKBACW0ggREgQDAQjSAwYCADAlgMIEAJbSCRMSBARPCH6ABgYgCACW0gM/AAJ/AIy/AAoSCgEMFAoJExIQAg4WCgkAltIKFSYECQCW0gsXJgT/CAgOAACAPglPEn4ESwh+AwiC0gMnyCMIAADSCAGpAf8SEg4AAIA+BAEI0gcIAgAJSxJ+gAgIIPIGBgAKAJbSBD8gBAQIgtIEJ8gjAwkIEGoAAtAHAAEAAwkGAAQBCNIDEgIAChEQAIAICCAJAJbSBD8gBAQIgtIEJ8gjAwkIEGoAAtADAAEABCWAwgkREAADCQYACAcGEHAPjL8CAJbSAlEMBBYEBBB/AIy/AwQGEAAGCBABBhAQAgYSEAoAgtICBwACAA0AwX8AjL//DAjCAAEAAP+MCMIBAQAA/wwGwgIBAAACBwQQfwCMvxAKCgoRDBYKDA4OCgULChBIJQbCBQCW0gsXFgQFAJbSBw8WBAcAgtIKXcgjLAoKCi0ODhCACgogfwCMvwUAgtIFDzKAgAoKIAUAltIFX8gDCg7a0gULygMCJQfCACVGwhgCDn4UDg4QFQ4OIBkCFn5/AIy/BACW0gwOEgQHatrS8grKAxQWFhAVFhYgCACW0g0WIgQaAhZ+FBYWEApVBn4VFhYgCQCW0g4WJgT/BBYQAABgQBcWGBABCYC6AwAAAAIAltIKB8ojAgCW0gIHDgQHBQYQDQCW0goHHiQDAJbSDQUOBAcAltIKBx4kAQmAugAAAAArAhR+BgCW0gZVKAQxAhR+MBQUBgYVDAgKDNrSMWIYBAIA3tIHBQ4EA2ra0gZjGAQKVQ5+AgC+0gILygMBCYC6AwAAAAUAltIKD8ojBQCW0gUPHgQDCw4QDQCW0goPDiQHAJbSDQseBAMAltIKDw4kAQmAugAAAAADAN7SAwseBAAIFMgACxzIAQgVyAELHcgKDNrSBw8WBA1q2tIFDxYEAwi+0gNjGAQDBwwQAwCW0gPrOQQGBwYQAgCW0gMFAgLyBAYIClUEfgAJGMgBCRnIAQmAugMAAAAAAJbSCgXKIwAAltIABQoEDQECEAIAltIKAzYkAQCW0gIBBgQCAJbSCgM2JAEJgLoAAAAACgza0gcPGgQAAN7SAgEGBAFq2tIGDxoEClUEfgAAvtIADxYEAQmAugMAAAAFAJbSCgXKIwIAltIFBQoEAQUKEA0AltIKCwYkBQCW0g0FFgQBAJbSCgsGJAEJgLoAAAAAAQDe0gEFFgQBAL7SAQ8aBH4i/ocAB4DwAABAAAUAgtILLwAiBQCW0gMLMgRwD4y/AAkACAERAggCEwQIAgCW0gMFJgQBAJbSAwMiBAAAltIDARIEAAMAXgILAl4PHAD4AAEAAAAAgb8=",
@@ -2496,7 +6082,7 @@
    ],
    "stereo": true
   },
-  "source": "2aec23b88480"
+  "source": "5040e2aaa5f5"
  },
  "sdf.frag32/stereo": {
   "code": "fgSivn4K/r4QDZLADgP8vgAEFMgABRjIAAYcyH8AjL8MJczCFCXIwiAllMIBBBXIAQUZyH8AjL8bAgh+HAIEfh0CBn4eAhB+AQYdyAIAltIQCAoEAwCW0hEIDgQEAJbSEggiBAIAltIpCgoEAwCW0ikMDgQEAJbSKQ4SBAABgPACAkAAKCXAwkQllsIkJVjC/wIcfgAAQEB/AIy/AAoGCgEMCAoDBwYQAg4QCgMAltIECQ4EAwCW0ggRDgQDTwZ+agAC0AMAAQAECggKBQwQCv8GBg4AAIA+A0sGfgQJCBAGDhIKBACW0ggREgQDAQjSAwYCADAlgMIEAJbSCRMSBARPCH6ABgYgCACW0gM/AAJ/AIy/AAoSCgEMFAoJExIQAg4WCgkAltIKFSYECQCW0gsXJgT/CAgOAACAPglPEn4ESwh+AwiC0gMnyCMIAADSCAGpAf8SEg4AAIA+BAEI0gcIAgAJSxJ+gAgIIPIGBgAKAJbSBD8gBAQIgtIEJ8gjAwkIEGoAAtAHAAEAAwkGAAQBCNIDEgIAChEQAIAICCAJAJbSBD8gBAQIgtIEJ8gjAwkIEGoAAtADAAEABCWAwgkREAADCQYACAcGEHAPjL8CAJbSAlEMBBYEBBB/AIy/AwQGEAAGCBABBhAQAgYSEAoAgtICBwACAA0AwX8AjL//DAjCAAEAAP+MCMIBAQAA/wwGwgIBAAACBwQQfwCMvxAKCgoRDBYKDA4OCgULChBIJQbCBQCW0gsXFgQFAJbSBw8WBAcAgtIKXcgjLAoKCi0ODhCACgogfwCMvwUAgtIFDzKAgAoKIAUAltIFX8gDCg7a0gULygMCJQfCACVGwhgCDn4UDg4QFQ4OIBkCFn5/AIy/BACW0gwOEgQHatrS8grKAxQWFhAVFhYgCACW0g0WIgQaAhZ+FBYWEApVBn4VFhYgCQCW0g4WJgT/BBYQAABgQBcWGBABCYC6AwAAAAIAltIKB8ojAgCW0gIHDgQHBQYQDQCW0goHHiQDAJbSDQUOBAcAltIKBx4kAQmAugAAAAArAhR+BgCW0gZVKAQxAhR+MBQUBgYVDAgKDNrSMWIYBAIA3tIHBQ4EA2ra0gZjGAQKVQ5+AgC+0gILygMBCYC6AwAAAAUAltIKD8ojBQCW0gUPHgQDCw4QDQCW0goPDiQHAJbSDQseBAMAltIKDw4kAQmAugAAAAADAN7SAwseBAAIFMgACxzIAQgVyAELHcgKDNrSBw8WBA1q2tIFDxYEAwi+0gNjGAQDBwwQAwCW0gPrOQQGBwYQAgCW0gMFAgLyBAYIClUEfgAJGMgBCRnIAQmAugMAAAAAAJbSCgXKIwAAltIABQoEDQECEAIAltIKAzYkAQCW0gIBBgQCAJbSCgM2JAEJgLoAAAAACgza0gcPGgQAAN7SAgEGBAFq2tIGDxoEClUEfgAAvtIADxYEAQmAugMAAAAFAJbSCgXKIwIAltIFBQoEAQUKEA0AltIKCwYkBQCW0g0FFgQBAJbSCgsGJAEJgLoAAAAAAQDe0gEFFgQBAL7SAQ8aBH4i/ocAB4DwAABAAAUAgtILLwAiBQCW0gMLMgRwD4y/AAkACAERAggCEwQIAgCW0gMFJgQBAJbSAwMiBAAAltIDARIEDxgA+AABAgUAAIG/",
@@ -2669,7 +6255,7 @@
    ],
    "stereo": true
   },
-  "source": "2aec23b88480"
+  "source": "5040e2aaa5f5"
  },
  "sdfgradient.frag16": {
   "code": "fgSivn4K/r4QDQjBDgP8vgAEHMgBBB3IAAUIyH8AjL8oHdLCAQUJyAAGIMgBBiHIDB3gwn8AjL8kDgYKJQQICgMHBhAmEAoKAwCW0gQJDgQDAJbSBQsOBANPBn4OAALQJwABACgOCAopBAoK/wYGDgAAgD4DSwZ+BAkIECoQDAoEAJbSBQsSBAMBCNInBgIAMB2SwgQAltIGDRIEBE8IfhQd2MKABgYgfwCMvyQODAolBBIKBg0MECYQFAoGAJbSCRMaBAYAltIKFRoE/wgIDgAAgD4GTwx+BEsIfgUAltIDjwACBQAA0gUBOQD/DAwOAACAPgQBCNIrCAIABksMfgMIgtIDZ8gjgAgIIAMAANLyBjoACQCW0gSPFAQECILSBGfII2oAAtArAAEAAwkIEAMJBgAEAQjSJwwCAAkLCgCACAggBgCW0gSPFAQECILSBGfII2oAAtAnAAEAAwkIEAYLDAADCRIAQwIKfkQCBn4cHdzCRQIIfkYCFH4DAJbSMAoOBAQAltIxChIEBQCW0jIKKgQADRLBfwCMvwMAltI9Dg4EBACW0j0EEgQFAJbSPRAWBAgdRsIAAYDwAwOJAAYTChD/Agh+zcxMPUMICBBqAAjQOeABAEACFH5BAhZ+QgIYfjQYGBA1GBggcA+MvwMAltIDeRQENgYSEDsCBn4DAJbSOAgOBANJCH4DCQgIfwCMvwwSBhANCAgQAA+A8AMDQAAQGUDCfwCMvwAODgoBBBoKBB2AwhIZAsIHDw4QBwCW0g0bHgR/AIy/BBAQCkgdAsIHAJbSCBEeBHAPjL8JDQwAAwgQ0gYHAgAECBDSBgkCAAUIENIGCwIAOgYGEDoICBA6CgoQAAYGEAEICBACCgoQAwwMEAMGBhADCAgQAwoKEEQdgMI0FhIQNRISIH8AjL8ADg4KBgCC0gYFyCOADg4gAQwMEAAdQMIGAILSBw0SgIAMDCAGAJbSBgfIAwgC2tIGDcoDNBQOEDUODiB/AIy/AwCW0gAODgQHatrS8gzKAwQAltIBEhIEJB1AwgIdAcI6AhJ+NxIaED8CFH5/AIy/AQIWfgUAltICGBYECFUcfgEJgLoDAAAADACW0ggdyiMMAJbSDB06BAcZHBAPAJbSCB0eJA4AltIPGToEBwCW0ggdHiQBCYC6AAAAAAIAltICfSgEABYQBgIRBAgIAtrSAQIIBAcA3tIHGToECmra0gIDCAT/Ahx+AABAQAhVFn4GAL7SBw3KAwEJgLoDAAAABwCW0ggXyiMHAJbSBxcuBAoPFhAMAJbSCBcqJAsAltIMDy4ECACW0ggXKiQBCYC6AAAAAAcA3tIIDy4EAAggyAALKMgBCCHIAQspyAsC2tIKFSIEDGra0ggVIgQACTzIAQk9yAAIvtIHAwgEAAECEAAAltIA6zkEAQEAEAAAltIADQICC1UCfvIADAgBCYC6AwAAAAAAltILA8ojAACW0gADBgQMAQIQAgCW0gsDMiQBAJbSAgEGBAIAltILAzIkAQmAugAAAAAHANrSChU+BAAA3tICAQYEAWra0g8VPgQHVQR+AAC+0gAVIgQBCYC6AwAAAAgAltIHBcojAgCW0ggFCgQBBRAQCwCW0gcRBiQIAJbSCwUiBAEAltIHEQYkAQmAugAAAAABAN7SAQUiBAEAvtIBFT4EfiL+hwAHgPAAAKsABwCC0jcSAiIHAJbSBg82BHAPjL8ABwAIAQkCCAILBAgCAJbSBgUWBAEAltIGAxIEAACW0gYBDgQAAwBeAg8CXg8cAPgAAQAAAACBvw==",
@@ -2842,7 +6428,7 @@
     }
    ]
   },
-  "source": "ae0ada029586"
+  "source": "e9c198b72866"
  },
  "sdfgradient.frag32": {
   "code": "fgSivn4K/r4QDQjBDgP8vgAEHMgBBB3IAAUIyH8AjL8oHdLCAQUJyAAGIMgBBiHIDB3gwn8AjL8kDgYKJQQICgMHBhAmEAoKAwCW0gQJDgQDAJbSBQsOBANPBn4OAALQJwABACgOCAopBAoK/wYGDgAAgD4DSwZ+BAkIECoQDAoEAJbSBQsSBAMBCNInBgIAMB2SwgQAltIGDRIEBE8IfhQd2MKABgYgfwCMvyQODAolBBIKBg0MECYQFAoGAJbSCRMaBAYAltIKFRoE/wgIDgAAgD4GTwx+BEsIfgUAltIDjwACBQAA0gUBOQD/DAwOAACAPgQBCNIrCAIABksMfgMIgtIDZ8gjgAgIIAMAANLyBjoACQCW0gSPFAQECILSBGfII2oAAtArAAEAAwkIEAMJBgAEAQjSJwwCAAkLCgCACAggBgCW0gSPFAQECILSBGfII2oAAtAnAAEAAwkIEAYLDAADCRIAQwIKfkQCBn4cHdzCRQIIfkYCFH4DAJbSMAoOBAQAltIxChIEBQCW0jIKKgQADRLBfwCMvwMAltI9Dg4EBACW0j0EEgQFAJbSPRAWBAgdRsIAAYDwAwOJAAYTChD/Agh+zcxMPUMICBBqAAjQOeABAEACFH5BAhZ+QgIYfjQYGBA1GBggcA+MvwMAltIDeRQENgYSEDsCBn4DAJbSOAgOBANJCH4DCQgIfwCMvwwSBhANCAgQAA+A8AMDQAAQGUDCfwCMvwAODgoBBBoKBB2AwhIZAsIHDw4QBwCW0g0bHgR/AIy/BBAQCkgdAsIHAJbSCBEeBHAPjL8JDQwAAwgQ0gYHAgAECBDSBgkCAAUIENIGCwIAOgYGEDoICBA6CgoQAAYGEAEICBACCgoQAwwMEAMGBhADCAgQAwoKEEQdgMI0FhIQNRISIH8AjL8ADg4KBgCC0gYFyCOADg4gAQwMEAAdQMIGAILSBw0SgIAMDCAGAJbSBgfIAwgC2tIGDcoDNBQOEDUODiB/AIy/AwCW0gAODgQHatrS8gzKAwQAltIBEhIEJB1AwgIdAcI6AhJ+NxIaED8CFH5/AIy/AQIWfgUAltICGBYECFUcfgEJgLoDAAAADACW0ggdyiMMAJbSDB06BAcZHBAPAJbSCB0eJA4AltIPGToEBwCW0ggdHiQBCYC6AAAAAAIAltICfSgEABYQBgIRBAgIAtrSAQIIBAcA3tIHGToECmra0gIDCAT/Ahx+AABAQAhVFn4GAL7SBw3KAwEJgLoDAAAABwCW0ggXyiMHAJbSBxcuBAoPFhAMAJbSCBcqJAsAltIMDy4ECACW0ggXKiQBCYC6AAAAAAcA3tIIDy4EAAggyAALKMgBCCHIAQspyAsC2tIKFSIEDGra0ggVIgQACTzIAQk9yAAIvtIHAwgEAAECEAAAltIA6zkEAQEAEAAAltIADQICC1UCfvIADAgBCYC6AwAAAAAAltILA8ojAACW0gADBgQMAQIQAgCW0gsDMiQBAJbSAgEGBAIAltILAzIkAQmAugAAAAAHANrSChU+BAAA3tICAQYEAWra0g8VPgQHVQR+AAC+0gAVIgQBCYC6AwAAAAgAltIHBcojAgCW0ggFCgQBBRAQCwCW0gcRBiQIAJbSCwUiBAEAltIHEQYkAQmAugAAAAABAN7SAQUiBAEAvtIBFT4EfiL+hwAHgPAAAKsABwCC0jcSAiIHAJbSBg82BHAPjL8ABwAIAQkCCAILBAgCAJbSBgUWBAEAltIGAxIEAACW0gYBDgQPGAD4AAECBwAAgb8=",
@@ -3015,7 +6601,7 @@
     }
    ]
   },
-  "source": "ae0ada029586"
+  "source": "e9c198b72866"
  },
  "sdfgradient.frag16/stereo": {
   "code": "fgSivn4K/r4QDQjBDgP8vgAEHMgBBB3IAAUIyH8AjL8oHdLCAQUJyAAGIMgBBiHIDB3gwn8AjL8kDgYKJQQICgMHBhAmEAoKAwCW0gQJDgQDAJbSBQsOBANPBn4OAALQJwABACgOCAopBAoK/wYGDgAAgD4DSwZ+BAkIECoQDAoEAJbSBQsSBAMBCNInBgIAMB2SwgQAltIGDRIEBE8IfhQd2MKABgYgfwCMvyQODAolBBIKBg0MECYQFAoGAJbSCRMaBAYAltIKFRoE/wgIDgAAgD4GTwx+BEsIfgUAltIDjwACBQAA0gUBOQD/DAwOAACAPgQBCNIrCAIABksMfgMIgtIDZ8gjgAgIIAMAANLyBjoACQCW0gSPFAQECILSBGfII2oAAtArAAEAAwkIEAMJBgAEAQjSJwwCAAkLCgCACAggBgCW0gSPFAQECILSBGfII2oAAtAnAAEAAwkIEAYLDAADCRIAQwIKfkQCBn4cHdzCRQIIfkYCFH4DAJbSMAoOBAQAltIxChIEBQCW0jIKKgQADRLBfwCMvwMAltI9Dg4EBACW0j0EEgQFAJbSPRAWBAgdRsIAAYDwAwOJAAYTChD/Agh+zcxMPUMICBBqAAjQOeABAEACFH5BAhZ+QgIYfjQYGBA1GBggcA+MvwMAltIDeRQENgYSEDsCBn4DAJbSOAgOBANJCH4DCQgIfwCMvwwSBhANCAgQAA+A8AMDQAD/GADCAAEAAP8YAsIBAQAAfwCMvwAODgoEHYDCBw8OEHAPjL8JDQwABAQSCv8YAsICAQAAAwgQ0gYHAgAECBDSBgkCAAUIENIGCwIAOgYGEDoICBA6CgoQfwCMvwAGBhABCAgQAgoKEAMMDBADBgYQAwgIEAMKChBEHYDCBBAQCkgdAsIHAJbSCRMeBAcAltIIER4EfwCMvwAODgoGAILSBgXII4AODiABDAwQAB1AwgYAgtIHDRKAgAwMIAYAltIGB8gDCALa0gYNygM0FA4QNQ4OIH8AjL8DAJbSAA4OBAdq2tLyDMoDNBYSEDUSEiAEAJbSARISBCQdQMICHQHCOgISfjcSGhA/AhR+fwCMvwECFn4FAJbSAhgWBAhVHH4BCYC6AwAAAAwAltIIHcojDACW0gwdOgQHGRwQDwCW0ggdHiQOAJbSDxk6BAcAltIIHR4kAQmAugAAAAACAJbSAn0oBAAWEAYCEQQICALa0gECCAQHAN7SBxk6BApq2tICAwgE/wIcfgAAQEAIVRZ+BgC+0gcNygMBCYC6AwAAAAcAltIIF8ojBwCW0gcXLgQKDxYQDACW0ggXKiQLAJbSDA8uBAgAltIIFyokAQmAugAAAAAHAN7SCA8uBAAIIMgACyjIAQghyAELKcgLAtrSChUiBAxq2tIIFSIEAAk8yAEJPcgACL7SBwMIBAABAhAAAJbSAOs5BAEBABAAAJbSAA0CAgtVAn7yAAwIAQmAugMAAAAAAJbSCwPKIwAAltIAAwYEDAECEAIAltILAzIkAQCW0gIBBgQCAJbSCwMyJAEJgLoAAAAABwDa0goVPgQAAN7SAgEGBAFq2tIPFT4EB1UEfgAAvtIAFSIEAQmAugMAAAAIAJbSBwXKIwIAltIIBQoEAQUQEAsAltIHEQYkCACW0gsFIgQBAJbSBxEGJAEJgLoAAAAAAQDe0gEFIgQBAL7SARU+BH4i/ocAB4DwAACrAAcAgtI3EgIiBwCW0gYPNgRwD4y/AAcACAEJAggCCwQIAgCW0gYFFgQBAJbSBgMSBAAAltIGAQ4EAAMAXgIPAl4PHAD4AAEAAAAAgb8=",
@@ -3189,7 +6775,7 @@
    ],
    "stereo": true
   },
-  "source": "ae0ada029586"
+  "source": "e9c198b72866"
  },
  "sdfgradient.frag32/stereo": {
   "code": "fgSivn4K/r4QDQjBDgP8vgAEHMgBBB3IAAUIyH8AjL8oHdLCAQUJyAAGIMgBBiHIDB3gwn8AjL8kDgYKJQQICgMHBhAmEAoKAwCW0gQJDgQDAJbSBQsOBANPBn4OAALQJwABACgOCAopBAoK/wYGDgAAgD4DSwZ+BAkIECoQDAoEAJbSBQsSBAMBCNInBgIAMB2SwgQAltIGDRIEBE8IfhQd2MKABgYgfwCMvyQODAolBBIKBg0MECYQFAoGAJbSCRMaBAYAltIKFRoE/wgIDgAAgD4GTwx+BEsIfgUAltIDjwACBQAA0gUBOQD/DAwOAACAPgQBCNIrCAIABksMfgMIgtIDZ8gjgAgIIAMAANLyBjoACQCW0gSPFAQECILSBGfII2oAAtArAAEAAwkIEAMJBgAEAQjSJwwCAAkLCgCACAggBgCW0gSPFAQECILSBGfII2oAAtAnAAEAAwkIEAYLDAADCRIAQwIKfkQCBn4cHdzCRQIIfkYCFH4DAJbSMAoOBAQAltIxChIEBQCW0jIKKgQADRLBfwCMvwMAltI9Dg4EBACW0j0EEgQFAJbSPRAWBAgdRsIAAYDwAwOJAAYTChD/Agh+zcxMPUMICBBqAAjQOeABAEACFH5BAhZ+QgIYfjQYGBA1GBggcA+MvwMAltIDeRQENgYSEDsCBn4DAJbSOAgOBANJCH4DCQgIfwCMvwwSBhANCAgQAA+A8AMDQAD/GADCAAEAAP8YAsIBAQAAfwCMvwAODgoEHYDCBw8OEHAPjL8JDQwABAQSCv8YAsICAQAAAwgQ0gYHAgAECBDSBgkCAAUIENIGCwIAOgYGEDoICBA6CgoQfwCMvwAGBhABCAgQAgoKEAMMDBADBgYQAwgIEAMKChBEHYDCBBAQCkgdAsIHAJbSCRMeBAcAltIIER4EfwCMvwAODgoGAILSBgXII4AODiABDAwQAB1AwgYAgtIHDRKAgAwMIAYAltIGB8gDCALa0gYNygM0FA4QNQ4OIH8AjL8DAJbSAA4OBAdq2tLyDMoDNBYSEDUSEiAEAJbSARISBCQdQMICHQHCOgISfjcSGhA/AhR+fwCMvwECFn4FAJbSAhgWBAhVHH4BCYC6AwAAAAwAltIIHcojDACW0gwdOgQHGRwQDwCW0ggdHiQOAJbSDxk6BAcAltIIHR4kAQmAugAAAAACAJbSAn0oBAAWEAYCEQQICALa0gECCAQHAN7SBxk6BApq2tICAwgE/wIcfgAAQEAIVRZ+BgC+0gcNygMBCYC6AwAAAAcAltIIF8ojBwCW0gcXLgQKDxYQDACW0ggXKiQLAJbSDA8uBAgAltIIFyokAQmAugAAAAAHAN7SCA8uBAAIIMgACyjIAQghyAELKcgLAtrSChUiBAxq2tIIFSIEAAk8yAEJPcgACL7SBwMIBAABAhAAAJbSAOs5BAEBABAAAJbSAA0CAgtVAn7yAAwIAQmAugMAAAAAAJbSCwPKIwAAltIAAwYEDAECEAIAltILAzIkAQCW0gIBBgQCAJbSCwMyJAEJgLoAAAAABwDa0goVPgQAAN7SAgEGBAFq2tIPFT4EB1UEfgAAvtIAFSIEAQmAugMAAAAIAJbSBwXKIwIAltIIBQoEAQUQEAsAltIHEQYkCACW0gsFIgQBAJbSBxEGJAEJgLoAAAAAAQDe0gEFIgQBAL7SARU+BH4i/ocAB4DwAACrAAcAgtI3EgIiBwCW0gYPNgRwD4y/AAcACAEJAggCCwQIAgCW0gYFFgQBAJbSBgMSBAAAltIGAQ4EDxgA+AABAgcAAIG/",
@@ -3363,7 +6949,7 @@
    ],
    "stereo": true
   },
-  "source": "ae0ada029586"
+  "source": "e9c198b72866"
  },
  "sdfmask.frag16": {
   "code": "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",
@@ -3573,7 +7159,7 @@
     }
    ]
   },
-  "source": "f095b7b06acf"
+  "source": "000369cfb0fc"
  },
  "sdfmask.frag32": {
   "code": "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",
@@ -3783,7 +7369,7 @@
     }
    ]
   },
-  "source": "f095b7b06acf"
+  "source": "000369cfb0fc"
  },
  "sdfmask.frag16/stereo": {
   "code": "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",
@@ -3994,7 +7580,7 @@
    ],
    "stereo": true
   },
-  "source": "f095b7b06acf"
+  "source": "000369cfb0fc"
  },
  "sdfmask.frag32/stereo": {
   "code": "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",
@@ -4205,7 +7791,7 @@
    ],
    "stereo": true
   },
-  "source": "f095b7b06acf"
+  "source": "000369cfb0fc"
  },
  "sdfmaskflat.frag16": {
   "code": "fgSivn4K/r4oDabADgP8vgAACMgAAQzIAQAJyH8AjL9ATdrCDE3ewjhNyMIBAQ3I/wIIfs3MTD0wTeLCfwCMvzYEBBA3BgYQPwgIEAUAltIUCAoEBgCW0hUIDgQCAJbSFggKBAMAltIXCA4EEgIIfgIAltICIRAEEwIIfgMAltIDIxAEAA0SwRANCMFKAgh+BACW0gWREARLAgp+BQCW0gaTFAR/AIy/AAOA8AQFyQAAA4DwAgfrABRNzMIkTUfCIE2SwgAEJMgABSjIAAYsyD8CCH5AAgR+QQIGfkICGH4BBCXIAQUpyAEGLch/AIy/AgCW0hgICgQDAJbSGQgOBAQAltIaCDIEAgCW0iUSCgQDAJbSJRQOBAQAltIlFhIEAAGA8AICQAAoTcDCRBIcCkUUHgoOHRwQRhYgCn8AjL8AEgYKARQICgMHBhACFhgKAwCW0gQJDgQEEggKAwCW0gwZDgQFFBgKBAkIEAYWGgoEAJbSDBkSBANPBn4EAJbSDRsSBARPCH4OAJbSDx86BP8GBg4AAIA+DgCW0hAhOgQDSwZ+/wgIDgAAgD4OTxx+BEsIfgMBCNIDBgIAgAYGIP8cHA4AAIA+BAEI0gcIAgAAAALQBwABAA5LHH4gDcLADACW0gOHAAJqAALQAwABAAwAANIMAakBgAgIIAMIgtIDN8gjDQCW0gSHMATyBgYABAiC0gQ3yCMMAADSDRkCAA0BCNJHHAIAAwkIEIAaGiADAADSAwkCAH8AjL8QCUDCEgkBwgQIgtINN8gjDgCW0g2HMAQDCQgQagAC0EcAAQAOGRgAAwkGAAwHBhB/AIy/ABIICgEUEgoCFhYKBE2AwkhNBMIECQgQBACW0gkTEgQEAJbSCxcSBDgICAqACAggPAIefhweEhA9AiB+HRISID4CIn7/Ahx+AABAQHAPjL8CAJbSAkkMBAMAltI0CgoEBQAI0vJqAAAHAJbSB2sUBAMPBhAeBgYQfwCMvwcAgtIDBwACBwCC0gd1yCM5Dg4QBACC0gQPIoCACAggBACW0gR3yAMDBgYQAgCW0jQMCgQFAJbSCGsUBAAGDBABBg4QCADa0gQJygMLatrS8gjKAwIGBhAATUDCAk0BwgILBBAeBAQQAwQKEH8AjL8GAJbSABIaBBwgEhAdEhIgBwCW0gESHgQcIhIQAgsEEB0SEiAIVQp+AwCW0gISDgT/BBIQAABgQB8SGBABCYC6AwAAAAIAltIIC8ojAgCW0gILFgQLBQoQDQCW0ggLLiQFAJbSDQUWBAgAltIICy4kAQmAugAAAAAnAhZ+CgCW0gpNLAQPAhZ+DhYWBgoXFAgLANrSDx4oBAIA3tIIBRYEBWra0gofKAQLVRB+AgC+0gIJygMBCYC6AwAAAAQAltILEcojBACW0gQRIgQFCRAQDQCW0gsRFiQIAJbSDQkiBAUAltILERYkAQmAugAAAAAEAN7SBQkiBAAIFMgACyDIAQgVyAELIcgLANrSCBEWBA1q2tIFERYEBAi+0gQfKAQECRQQBACW0gTrOQQKCQgQAgCW0gQFAgLyBAgIC1UEfgAJKMgBCSnIAQmAugMAAAAAAJbSCwXKIwAAltIABQoEDQECEAIAltILAzYkAQCW0gIBBgQCAJbSCwM2JAEJgLoAAAAACwDa0ggRKgQAAN7SAgEGBAFq2tIKESoEC1UEfgAAvtIAERYEAQmAugMAAAAFAJbSCwXKIwIAltIFBQoEAQUKEA0AltILCwYkBQCW0g0FFgQBAJbSCwsGJAEJgLoAAAAAAQDe0gEFFgQBAL7SAREqBH4i/ocAB4DwAAAkAAUAgtIJPwAiBQCW0gQLMgRwD4y/AA0ACAEPAggCBwQIAgCW0gQFDgQBAJbSBAMeBAAAltIEARoEAAMAXgILAl4PHAD4AAEAAAAAgb8=",
@@ -4414,7 +8000,7 @@
     }
    ]
   },
-  "source": "5aa9543bf919"
+  "source": "49c9107b4915"
  },
  "sdfmaskflat.frag32": {
   "code": "fgSivn4K/r4oDabADgP8vgAACMgAAQzIAQAJyH8AjL9ATdrCDE3ewjhNyMIBAQ3I/wIIfs3MTD0wTeLCfwCMvzYEBBA3BgYQPwgIEAUAltIUCAoEBgCW0hUIDgQCAJbSFggKBAMAltIXCA4EEgIIfgIAltICIRAEEwIIfgMAltIDIxAEAA0SwRANCMFKAgh+BACW0gWREARLAgp+BQCW0gaTFAR/AIy/AAOA8AQFyQAAA4DwAgfrABRNzMIkTUfCIE2SwgAEJMgABSjIAAYsyD8CCH5AAgR+QQIGfkICGH4BBCXIAQUpyAEGLch/AIy/AgCW0hgICgQDAJbSGQgOBAQAltIaCDIEAgCW0iUSCgQDAJbSJRQOBAQAltIlFhIEAAGA8AICQAAoTcDCRBIcCkUUHgoOHRwQRhYgCn8AjL8AEgYKARQICgMHBhACFhgKAwCW0gQJDgQEEggKAwCW0gwZDgQFFBgKBAkIEAYWGgoEAJbSDBkSBANPBn4EAJbSDRsSBARPCH4OAJbSDx86BP8GBg4AAIA+DgCW0hAhOgQDSwZ+/wgIDgAAgD4OTxx+BEsIfgMBCNIDBgIAgAYGIP8cHA4AAIA+BAEI0gcIAgAAAALQBwABAA5LHH4gDcLADACW0gOHAAJqAALQAwABAAwAANIMAakBgAgIIAMIgtIDN8gjDQCW0gSHMATyBgYABAiC0gQ3yCMMAADSDRkCAA0BCNJHHAIAAwkIEIAaGiADAADSAwkCAH8AjL8QCUDCEgkBwgQIgtINN8gjDgCW0g2HMAQDCQgQagAC0EcAAQAOGRgAAwkGAAwHBhB/AIy/ABIICgEUEgoCFhYKBE2AwkhNBMIECQgQBACW0gkTEgQEAJbSCxcSBDgICAqACAggPAIefhweEhA9AiB+HRISID4CIn7/Ahx+AABAQHAPjL8CAJbSAkkMBAMAltI0CgoEBQAI0vJqAAAHAJbSB2sUBAMPBhAeBgYQfwCMvwcAgtIDBwACBwCC0gd1yCM5Dg4QBACC0gQPIoCACAggBACW0gR3yAMDBgYQAgCW0jQMCgQFAJbSCGsUBAAGDBABBg4QCADa0gQJygMLatrS8gjKAwIGBhAATUDCAk0BwgILBBAeBAQQAwQKEH8AjL8GAJbSABIaBBwgEhAdEhIgBwCW0gESHgQcIhIQAgsEEB0SEiAIVQp+AwCW0gISDgT/BBIQAABgQB8SGBABCYC6AwAAAAIAltIIC8ojAgCW0gILFgQLBQoQDQCW0ggLLiQFAJbSDQUWBAgAltIICy4kAQmAugAAAAAnAhZ+CgCW0gpNLAQPAhZ+DhYWBgoXFAgLANrSDx4oBAIA3tIIBRYEBWra0gofKAQLVRB+AgC+0gIJygMBCYC6AwAAAAQAltILEcojBACW0gQRIgQFCRAQDQCW0gsRFiQIAJbSDQkiBAUAltILERYkAQmAugAAAAAEAN7SBQkiBAAIFMgACyDIAQgVyAELIcgLANrSCBEWBA1q2tIFERYEBAi+0gQfKAQECRQQBACW0gTrOQQKCQgQAgCW0gQFAgLyBAgIC1UEfgAJKMgBCSnIAQmAugMAAAAAAJbSCwXKIwAAltIABQoEDQECEAIAltILAzYkAQCW0gIBBgQCAJbSCwM2JAEJgLoAAAAACwDa0ggRKgQAAN7SAgEGBAFq2tIKESoEC1UEfgAAvtIAERYEAQmAugMAAAAFAJbSCwXKIwIAltIFBQoEAQUKEA0AltILCwYkBQCW0g0FFgQBAJbSCwsGJAEJgLoAAAAAAQDe0gEFFgQBAL7SAREqBH4i/ocAB4DwAAAkAAUAgtIJPwAiBQCW0gQLMgRwD4y/AA0ACAEPAggCBwQIAgCW0gQFDgQBAJbSBAMeBAAAltIEARoEDxgA+AABAgUAAIG/",
@@ -4623,7 +8209,7 @@
     }
    ]
   },
-  "source": "5aa9543bf919"
+  "source": "49c9107b4915"
  },
  "sdfmaskflat.frag16/stereo": {
   "code": "fgSivn4K/r4oDabADgP8vgAACMgAAQzIAQAJyH8AjL9ATdrCDE3ewjhNyMIBAQ3I/wIIfs3MTD0wTeLCfwCMvzYEBBA3BgYQPwgIEAUAltIUCAoEBgCW0hUIDgQCAJbSFggKBAMAltIXCA4EEgIIfgIAltICIRAEEwIIfgMAltIDIxAEAA0SwRANCMFKAgh+BACW0gWREARLAgp+BQCW0gaTFAR/AIy/AAOA8AQFyQAAA4DwAgfrABRNzMIkTUfCIE2SwgAEJMgABSjIAAYsyD8CCH5AAgR+QQIGfkICGH4BBCXIAQUpyAEGLch/AIy/AgCW0hgICgQDAJbSGQgOBAQAltIaCDIEAgCW0iUSCgQDAJbSJRQOBAQAltIlFhIEAAGA8AICQAAoTcDCRBIcCkUUHgoOHRwQRhYgCn8AjL8AEgYKARQICgMHBhACFhgKAwCW0gQJDgQEEggKAwCW0gwZDgQFFBgKBAkIEAYWGgoEAJbSDBkSBANPBn4EAJbSDRsSBARPCH4OAJbSDx86BP8GBg4AAIA+DgCW0hAhOgQDSwZ+/wgIDgAAgD4OTxx+BEsIfgMBCNIDBgIAgAYGIP8cHA4AAIA+BAEI0gcIAgAAAALQBwABAA5LHH4gDcLADACW0gOHAAJqAALQAwABAAwAANIMAakBgAgIIAMIgtIDN8gjDQCW0gSHMATyBgYABAiC0gQ3yCMMAADSDRkCAA0BCNJHHAIAAwkIEIAaGiADAADSAwkCAH8AjL//CADCAAEAAP+IAMIBAQAA/wgBwgIBAAAECILSDTfIIw4AltINhzAEAwkIEGoAAtBHAAEADhkYAAMJBgAMBwYQfwCMvwASCAoBFBIKAhYWCgRNgMJITQTCBAkIEAQAltIJExIEBACW0gsXEgQ4CAgKgAgIIDwCHn4cHhIQPQIgfh0SEiA+AiJ+/wIcfgAAQEBwD4y/AgCW0gJJDAQDAJbSNAoKBAUACNLyagAABwCW0gdrFAQDDwYQHgYGEH8AjL8HAILSAwcAAgcAgtIHdcgjOQ4OEAQAgtIEDyKAgAgIIAQAltIEd8gDAwYGEAIAltI0DAoEBQCW0ghrFAQABgwQAQYOEAgA2tIECcoDC2ra0vIIygMCBgYQAE1AwgJNAcICCwQQHgQEEAMEChB/AIy/BgCW0gASGgQcIBIQHRISIAcAltIBEh4EHCISEAILBBAdEhIgCFUKfgMAltICEg4E/wQSEAAAYEAfEhgQAQmAugMAAAACAJbSCAvKIwIAltICCxYECwUKEA0AltIICy4kBQCW0g0FFgQIAJbSCAsuJAEJgLoAAAAAJwIWfgoAltIKTSwEDwIWfg4WFgYKFxQICwDa0g8eKAQCAN7SCAUWBAVq2tIKHygEC1UQfgIAvtICCcoDAQmAugMAAAAEAJbSCxHKIwQAltIEESIEBQkQEA0AltILERYkCACW0g0JIgQFAJbSCxEWJAEJgLoAAAAABADe0gUJIgQACBTIAAsgyAEIFcgBCyHICwDa0ggRFgQNatrSBREWBAQIvtIEHygEBAkUEAQAltIE6zkECgkIEAIAltIEBQIC8gQICAtVBH4ACSjIAQkpyAEJgLoDAAAAAACW0gsFyiMAAJbSAAUKBA0BAhACAJbSCwM2JAEAltICAQYEAgCW0gsDNiQBCYC6AAAAAAsA2tIIESoEAADe0gIBBgQBatrSChEqBAtVBH4AAL7SABEWBAEJgLoDAAAABQCW0gsFyiMCAJbSBQUKBAEFChANAJbSCwsGJAUAltINBRYEAQCW0gsLBiQBCYC6AAAAAAEA3tIBBRYEAQC+0gERKgR+Iv6HAAeA8AAAJAAFAILSCT8AIgUAltIECzIEcA+MvwANAAgBDwIIAgcECAIAltIEBQ4EAQCW0gQDHgQAAJbSBAEaBAADAF4CCwJeDxwA+AABAAAAAIG/",
@@ -4833,7 +8419,7 @@
    ],
    "stereo": true
   },
-  "source": "5aa9543bf919"
+  "source": "49c9107b4915"
  },
  "sdfmaskflat.frag32/stereo": {
   "code": "fgSivn4K/r4oDabADgP8vgAACMgAAQzIAQAJyH8AjL9ATdrCDE3ewjhNyMIBAQ3I/wIIfs3MTD0wTeLCfwCMvzYEBBA3BgYQPwgIEAUAltIUCAoEBgCW0hUIDgQCAJbSFggKBAMAltIXCA4EEgIIfgIAltICIRAEEwIIfgMAltIDIxAEAA0SwRANCMFKAgh+BACW0gWREARLAgp+BQCW0gaTFAR/AIy/AAOA8AQFyQAAA4DwAgfrABRNzMIkTUfCIE2SwgAEJMgABSjIAAYsyD8CCH5AAgR+QQIGfkICGH4BBCXIAQUpyAEGLch/AIy/AgCW0hgICgQDAJbSGQgOBAQAltIaCDIEAgCW0iUSCgQDAJbSJRQOBAQAltIlFhIEAAGA8AICQAAoTcDCRBIcCkUUHgoOHRwQRhYgCn8AjL8AEgYKARQICgMHBhACFhgKAwCW0gQJDgQEEggKAwCW0gwZDgQFFBgKBAkIEAYWGgoEAJbSDBkSBANPBn4EAJbSDRsSBARPCH4OAJbSDx86BP8GBg4AAIA+DgCW0hAhOgQDSwZ+/wgIDgAAgD4OTxx+BEsIfgMBCNIDBgIAgAYGIP8cHA4AAIA+BAEI0gcIAgAAAALQBwABAA5LHH4gDcLADACW0gOHAAJqAALQAwABAAwAANIMAakBgAgIIAMIgtIDN8gjDQCW0gSHMATyBgYABAiC0gQ3yCMMAADSDRkCAA0BCNJHHAIAAwkIEIAaGiADAADSAwkCAH8AjL//CADCAAEAAP+IAMIBAQAA/wgBwgIBAAAECILSDTfIIw4AltINhzAEAwkIEGoAAtBHAAEADhkYAAMJBgAMBwYQfwCMvwASCAoBFBIKAhYWCgRNgMJITQTCBAkIEAQAltIJExIEBACW0gsXEgQ4CAgKgAgIIDwCHn4cHhIQPQIgfh0SEiA+AiJ+/wIcfgAAQEBwD4y/AgCW0gJJDAQDAJbSNAoKBAUACNLyagAABwCW0gdrFAQDDwYQHgYGEH8AjL8HAILSAwcAAgcAgtIHdcgjOQ4OEAQAgtIEDyKAgAgIIAQAltIEd8gDAwYGEAIAltI0DAoEBQCW0ghrFAQABgwQAQYOEAgA2tIECcoDC2ra0vIIygMCBgYQAE1AwgJNAcICCwQQHgQEEAMEChB/AIy/BgCW0gASGgQcIBIQHRISIAcAltIBEh4EHCISEAILBBAdEhIgCFUKfgMAltICEg4E/wQSEAAAYEAfEhgQAQmAugMAAAACAJbSCAvKIwIAltICCxYECwUKEA0AltIICy4kBQCW0g0FFgQIAJbSCAsuJAEJgLoAAAAAJwIWfgoAltIKTSwEDwIWfg4WFgYKFxQICwDa0g8eKAQCAN7SCAUWBAVq2tIKHygEC1UQfgIAvtICCcoDAQmAugMAAAAEAJbSCxHKIwQAltIEESIEBQkQEA0AltILERYkCACW0g0JIgQFAJbSCxEWJAEJgLoAAAAABADe0gUJIgQACBTIAAsgyAEIFcgBCyHICwDa0ggRFgQNatrSBREWBAQIvtIEHygEBAkUEAQAltIE6zkECgkIEAIAltIEBQIC8gQICAtVBH4ACSjIAQkpyAEJgLoDAAAAAACW0gsFyiMAAJbSAAUKBA0BAhACAJbSCwM2JAEAltICAQYEAgCW0gsDNiQBCYC6AAAAAAsA2tIIESoEAADe0gIBBgQBatrSChEqBAtVBH4AAL7SABEWBAEJgLoDAAAABQCW0gsFyiMCAJbSBQUKBAEFChANAJbSCwsGJAUAltINBRYEAQCW0gsLBiQBCYC6AAAAAAEA3tIBBRYEAQC+0gERKgR+Iv6HAAeA8AAAJAAFAILSCT8AIgUAltIECzIEcA+MvwANAAgBDwIIAgcECAIAltIEBQ4EAQCW0gQDHgQAAJbSBAEaBA8YAPgAAQIFAACBvw==",
@@ -5043,7 +8629,7 @@
    ],
    "stereo": true
   },
-  "source": "5aa9543bf919"
+  "source": "49c9107b4915"
  },
  "simplelit.vert": {
   "code": "ACGAvggFyMIABczCAA3AwIACDn7yAhZ+fwCMvxYCAH4VAgJ+FAIEfgAAltIaCAIEAQCW0hkIBgQCAJbSGAgKBEwJysJECdLCVAkFwgIAltIcCgoEAQCW0h0KBgQAAJbSHgoCBAAFRMICBQLCfwCMvwoKFH4AAJbSEgwCBAEAltIRDAYEAgCW0hAMCgQYAgx+GwIGfhoCCH4ZAgp+BgCW0iQEGgQUAQDCAwCW0icEDgQEAJbSJgQSBAUAltIlBBYEBgCW0igCGgQFAJbSKQIWBAQAltIqAhIEAwCW0isCDgQGAJbSFAAaBAoAltIK6c0DAwCW0hcADgQEAJbSFgASBAUAltIVABYEBBQUEPAMGhAKAJbSCgc2BPAKGhDPCAD4BgUEA/AGGBB/AIy/ABoaEAoAgtIIFDIECRoYPg8CAPgICQcHHwIA+AIBAAsvAgD4CgwHAwAAgb8=",
@@ -5086,7 +8672,7 @@
    ],
    "exports": 3
   },
-  "source": "f5a18d7cc272"
+  "source": "4553849c4220"
  },
  "simplelit.vert/stereo": {
   "code": "ACGAvoEGDjaCDiQ0mCQUOJskADgAIDjgAAACgAAgOOAKCgKAmSQcOAAgOOAODgKACAXIwgAFwMJ/AIy/FAImfhMAltIACE4EEwCW0gQKTgQTAJbSEAxOBHEPjL8KAJbSCicCBJokADgNAJbSDScOBAwAltIMJwoECwCW0gsnBgQAIDjgAAACgBUCJH4SAJbSAQhKBAANxMASAJbSBQpKBBIAltIRDEoEcQ+Mvw0AltIRJTYEFgIifgQAltICCEYEfwCMvwANQMICjQHCEAkCwgQAltIGChIECgCW0g4lKgQEAJbSEgwSBAsAltIPJS4EDACW0hAlMgQHIyB+EACW0hDpzQN/AIy/AyAKEIACHH7yAh5+cA+MvwAAltIACSoEAwCW0gMJNgQCAJbSAgkyBAEAltIBCS4E1AAA+AAABwDwABQQ8AIWEM8IAPgAAQID8AYMEAUAltIFByoEBBYUEAUAgtIAChoEARQMPg8CAPgICQ4OHwIA+BMSBA8vAgD4BQYOAwAAgb8=",
@@ -5130,7 +8716,7 @@
    "exports": 3,
    "stereo": true
   },
-  "source": "f5a18d7cc272"
+  "source": "4553849c4220"
  },
  "simplelitdisp.vert": {
   "code": "ACGAvgANCMF/AIy/CBXSwgAV1sIQDYDAfwCMvyoCDn4oAhx+AAHawgAAltIuCB4EAgCW0iwIOgQCAJbSMAoKBAAAltIyCgIEAwCW0iYMAgQAAJbSJAwKBP8CBH7NzMw9KQIWfn8AjL87BAQQNAIefgEAltItCC4EDwCW0jgEPgQBAJbSMQoGBAAAltI3AD4ENQIefgEAltIlDAYEDwCW0jkEPgQBAJbSNwI+BDYCHn4CAJbSOgQ+BAIAltI3BgoENwIGfgAHkPAAAIEAVJkQwhQdDsJEGcjCTBnEwhABDMIIAcDCfwCMvyEKJn6AAgZ+DwIifg0CJH4FAiB+8gIefnAPjL8AAJbSAAlABAEAltIBCUAEAgCW0gIJQAQDAAAQAAAAEAMCAhADBAQQAACW0gAREgQBAgIQAgQEEAEAltIBExYEAgCW0gIVGgQFAJbSLgAeBAYAltItAC4EAACW0iwAOgQAAJbSMAICBA4CIH4MAgh+BgCW0jECGgQBAJbSMgIWBAAAltIkBAIEAQCW0iYEBgQFAJbSJQQaBAIAltITAEYEBgCW0hIAQgQHAJbSEQBKBAQAltIQABIEBACW0hQKEgQHAJbSFQoeBAYAltIWChoEAgCW0hcKCgQIAJbSE+nNAwIAltILAgoEBgCW0goCGgQHAJbSCQIeBAQAltIIAhIEGBAQEPAIFBDwDhYQzwgA+AQHBgLwBBIQCACW0ggFKgQcFhQQCACC0gYQJgQHFBI+DwIA+AwNAwMfAgD4AAUBDy8CAPgICQMCAACBvw==",
@@ -5224,7 +8810,7 @@
    ],
    "exports": 3
   },
-  "source": "1b714ce3802f"
+  "source": "e56ee4c41e13"
  },
  "simplelitdisp.vert/stereo": {
   "code": "ACGAvgANCMH/Ahx+zczMPYEGJjaCJig0fwCMvwgV0sIAFdbCEA2GwH8AjL8oAg5+AgCW0iwIHgQADdrCKQIkfgIAltIwCgoEAQCW0i0ISgQCAJbSJAwKBH8AjL87HCAQNAIcfg4AltI4IDoEKgIWfgEAltIxCgYEDgCW0jcEOgQ1AgR+AACW0i4ILgQBAJbSJQwGBAIAltI5IAoEAACW0jIKAgQPAJbSNwIKBDYCAn4AAJbSJgwCBAEAltI6IAYEEACW0jcABgQ3AiJ+AAeQ8A4AgQAIDcDCmCgcOH8AjL8FAgZ+cA+MvwAAltIACQwEAwAAEA8AltIBCQwEAAAAEAgAltIAERIEAx4IEBUAltICCQwEmygCOAEICBAAIDjgAQAGgAkAltIEExYEACA44A4OBoADKggQAggIEAUAltIsEB4ECgCW0gQVGgSZKAg4BQCW0jASFgQVAJbSJBQWBAAgOOAEBAaAEA0AwhCdAMJxD4y/AQCW0g8rBgQPAJbSLRBKBA8AltIxEj4EAwCW0hErDgQCAJbSECsKBAAAltIOKwIEmigcOA8AltIlFD4EcA+MvwQAltIEHwIEBQCW0gUfBgQGAJbSBh8KBAcAltIHHw4EACA44A4ABoAIAJbSLhAuBAgAltIyEiIECACW0iYUIgQTIyJ+EQCW0hHpzQN/AIy/ACIiEIACHH7yAiB+cA+MvwAAltIAERIEAwCW0gMRHgQCAJbSAhEaBAEAltIBERYE1AAA+AAAEwDwAAoQ8AIMEM8IAPgAAQID8AYIEAUAltIRBxYEAQwMEAUAgtIGChIEBwwIPg8CAPgMDQ4OHwIA+BUPCBAvAgD4BQQOAwAAgb8=",
@@ -5319,7 +8905,7 @@
    "exports": 3,
    "stereo": true
   },
-  "source": "1b714ce3802f"
+  "source": "e56ee4c41e13"
  },
  "solid.frag16": {
   "code": "AAGCwn8AjL8FAgB+BwICfgQAAF4GAgJeDxwA+AABAAAAAIG/",
@@ -5342,7 +8928,7 @@
    ],
    "inputs": 0
   },
-  "source": "bd48e6f5b25c"
+  "source": "9964faae2dde"
  },
  "solid.frag32": {
   "code": "AAGCwn8AjL8EAgB+BQICfgYCBH4HAgZ+DxgA+AABAgMAAIG/",
@@ -5365,7 +8951,7 @@
    ],
    "inputs": 0
   },
-  "source": "3b473cf96be0"
+  "source": "c0ebfd3f9b79"
  },
  "solid.vert": {
   "code": "ACGAvgAFBsNECQ7DcACMvwwIEBAQChA+FAwQPhgQEAYNCBIQEQoSPhUMEj4ZEhIGDggUEBIKFD4WDBQ+GhQUBg8IFhATChY+FwwWPhsWFgYcEBgQIBIYPiQUGD4oFhg+HRAaECESGj4lFBo+KRYaPh4QHBAiEhw+JhQcPioWHD4fEB4QIxIePicUHj4rFh4+zwgA+AwNDg+AAgB+DwIA+AAAAAAAAIG/",
@@ -5386,7 +8972,7 @@
    ],
    "exports": 1
   },
-  "source": "7a6ba80458e3"
+  "source": "864607bb70d4"
  },
  "stars.frag16": {
   "code": "fgSivn4K/r4ADQjBEA3SwA4D/L4AAgjIAAMMyAAEEMgBAgnIAQMNyAEEEcgABRTIAQUVyH8AjL8AAYDwAgYkAQABgPAEBEYBAAAIyAABDMgBAAnIAQENyH4i/ocACIDwAgBAABgNgMByD4y/8gwECnEPjL/yCAYKfwCMvwgBhMIAAcDCfwCMvwoCAn4CAJbSBATKAwMAltIFBsoDAgcEEAMEBBAHBAQQcA+MvwIBABACCCDSAAECAAIBABAIAAQQAgUEEAYABhABAILSAhMEhAsAABACCJbSAAYGBAQIltIBBgYEAQiW0gIGBgQCCQReAQEAXg8cAPgCAAAAAACBvw==",
@@ -5454,7 +9040,7 @@
     }
    ]
   },
-  "source": "e12379aab5de"
+  "source": "61e81bb4eda4"
  },
  "stars.frag32": {
   "code": "fgSivn4K/r4ADQjBEA3SwA4D/L4AAgjIAAMMyAAEEMgBAgnIAQMNyAEEEcgABRTIAQUVyH8AjL8AAYDwAgYkAQABgPAEBEYBAAAIyAABDMgBAAnIAQENyH4i/ocACIDwAgBAABgNgMByD4y/8gwECnEPjL/yCAYKfwCMvwgBhMIAAcDCfwCMvwoCAn4CAJbSBATKAwMAltIFBsoDAgcEEAMEBBAHBAQQcA+MvwIBABACCCDSAAECAAIBABAIAAQQAgUEEAYABhABAILSAhMEhAIIltIABgYEBAiW0gEGBgQBCJbSAgYGBAsAABAPGAD4AgQBAAAAgb8=",
@@ -5522,7 +9108,7 @@
     }
    ]
   },
-  "source": "e12379aab5de"
+  "source": "61e81bb4eda4"
  },
  "stars.frag16/stereo": {
   "code": "fgSivn4K/r4ADQjBEA3SwA4D/L4AAgjIAAMMyAAEEMgBAgnIAQMNyAEEEcgABRTIAQUVyH8AjL8AAYDwAgYkAQABgPAEBEYBAAAIyAABDMgBAAnIAQENyH4i/ocACIDwAgBAABgNgMByD4y/8gwECnEPjL/yCAYKfwCMvwgBhMIAAcDCfwCMvwoCAn4CAJbSBATKAwMAltIFBsoDAgcEEAMEBBAHBAQQcA+MvwIBABACCCDSAAECAAIBABAIAAQQAgUEEAYABhABAILSAhMEhAsAABACCJbSAAYGBAQIltIBBgYEAQiW0gIGBgQCCQReAQEAXg8cAPgCAAAAAACBvw==",
@@ -5591,7 +9177,7 @@
    ],
    "stereo": true
   },
-  "source": "e12379aab5de"
+  "source": "61e81bb4eda4"
  },
  "stars.frag32/stereo": {
   "code": "fgSivn4K/r4ADQjBEA3SwA4D/L4AAgjIAAMMyAAEEMgBAgnIAQMNyAEEEcgABRTIAQUVyH8AjL8AAYDwAgYkAQABgPAEBEYBAAAIyAABDMgBAAnIAQENyH4i/ocACIDwAgBAABgNgMByD4y/8gwECnEPjL/yCAYKfwCMvwgBhMIAAcDCfwCMvwoCAn4CAJbSBATKAwMAltIFBsoDAgcEEAMEBBAHBAQQcA+MvwIBABACCCDSAAECAAIBABAIAAQQAgUEEAYABhABAILSAhMEhAIIltIABgYEBAiW0gEGBgQBCJbSAgYGBAsAABAPGAD4AgQBAAAAgb8=",
@@ -5660,7 +9246,7 @@
    ],
    "stereo": true
   },
-  "source": "e12379aab5de"
+  "source": "61e81bb4eda4"
  },
  "stars.vert": {
   "code": "ACGAvggFyMIABczCAA3AwH8AjL8WAgB+FQICfhQCBH4AAJbSGggCBAEAltIZCAYEAgCW0hgICgRMCcrCRAnEwgIAltIcCgoEAQCW0h0KBgQAAJbSHgoCBAAAltISDAIEAQCW0hEMBgQCAJbSEAwKBH8AjL8bAgZ+GgIIfhkCCn4YAgx+AwCW0gsEDgQEAJbSCgQSBAUAltIJBBYEAgCW0ggEGgQCAJbSDAIKBAUAltINAhYEBACW0g4CEgQBAJbSDwIOBAEAltIXAAYEAwCW0hYAEgQEAJbSFQAWBAAAltIUAAoEFQUJwgGBCcIYBQrCCAXEwhAFSMIABcDCfwCMvxICBH4TBAQGFAQEBgUAltIMBCIEAgIOfgYAltINBCYEBQCW0gUBHAQDAg5+BgCW0gYDHAQHAJbSDgQyBAYCEn4IAJbSDwQ2BAcAltIHCSQEBwISfggAltIICyQECQCW0hAEMgQKAhR+zwgA+AAEAwECAJbSEQQ2BAkAltIJESgECwIUfgIAltICEygEgAIUfg8CAPgFBgcIHwIA+AkCCgoAAIG/",
@@ -5738,7 +9324,7 @@
    ],
    "exports": 2
   },
-  "source": "15a830a05156"
+  "source": "5f7e2e1e130d"
  },
  "stars.vert/stereo": {
   "code": "ACGAvoEGDjaCDhQ0mxQAOJgUFjgAIDjgAAACgAAgOOALDgKACAXIwgAFwMKZFBY4fwCMvxQCJH4SAJbSAAhKBBIAltIECkoEFgCW0hAMSgQAIDjgCxICgHEPjL8QAJbSEC0KBA8AltIPLQYEFgICfhUCBH4OAJbSDi0CBJoUADgBAJbSAggGBAIAltIBCAoECwCW0hEtDgQEAJbSBQoKBAUAltIGCgYEACA44AAAAoAADcDABQCW0hIMFgQEAJbSEQwSBH8AjL8BAQHCGIUBwgAFxMIIBcjCFQUMwhAFQMJxD4y/CgCW0hIJOgQOAJbSEwk+BA8AltIUCUIEBACW0hUJLgR/AIy/GAIWfgIWFgYDFhYGCgIgfgsCIn4IAJbSFBYiBAkAltIVFiYEEgCW0hYWMgQTAJbSFxY2BAwAltIAFjIECwCW0gEWNgQOAhp+CACW0ggRQAQPAiB+CQCW0gkTRAQSAiJ+DQCW0hIZNAQTAiR+gAIMfhAAltITG0AEDACW0gwhRAQLAJbSCyNIBHAPjL8AAJbSAAsqBAMAltIDCxIEAgCW0gILPgQBAJbSAQs6BNQAAPgAAAcAzwgA+AABAgMPAgD4CAkNEB8CAPgMCwYGAACBvw==",
@@ -5817,7 +9403,7 @@
    "exports": 2,
    "stereo": true
   },
-  "source": "15a830a05156"
+  "source": "5f7e2e1e130d"
  },
  "texture.frag16": {
   "code": "fgSUvn4K/r4QA/y+AA3GwgAACMgAAQzIAQAJyAEBDch/AIy/EgIAfhMCAn4AAJbSAiEABAEAltIDIwQEfhT+hwAPgPAAAEAAcA+Mvw8GBhAOBAQQDQICEAwAABAAAwBeAgcCXg8cAPgAAQAAAACBvw==",
@@ -5848,7 +9434,7 @@
    ],
    "inputs": 1
   },
-  "source": "7631ba38b1d9"
+  "source": "ed331185d734"
  },
  "texture.frag32": {
   "code": "fgSUvn4K/r4QA/y+AA3GwgAACMgAAQzIAQAJyAEBDch/AIy/EgIAfhMCAn4AAJbSAiEABAEAltIDIwQEfhT+hwAPgPAAAEAAcA+Mvw8GBhAOBAQQDQICEAwAABAPGAD4AAECAwAAgb8=",
@@ -5879,7 +9465,7 @@
    ],
    "inputs": 1
   },
-  "source": "7631ba38b1d9"
+  "source": "ed331185d734"
  },
  "texture.frag16/stereo": {
   "code": "fgSUvn4K/r4QA/y+AA3GwgAACMgAAQzIAQAJyAEBDch/AIy/EgIAfhMCAn4AAJbSAiEABAEAltIDIwQEfhT+hwAPgPAAAEAAcA+Mvw8GBhAOBAQQDQICEAwAABAAAwBeAgcCXg8cAPgAAQAAAACBvw==",
@@ -5911,7 +9497,7 @@
    "inputs": 1,
    "stereo": true
   },
-  "source": "7631ba38b1d9"
+  "source": "ed331185d734"
  },
  "texture.frag32/stereo": {
   "code": "fgSUvn4K/r4QA/y+AA3GwgAACMgAAQzIAQAJyAEBDch/AIy/EgIAfhMCAn4AAJbSAiEABAEAltIDIwQEfhT+hwAPgPAAAEAAcA+Mvw8GBhAOBAQQDQICEAwAABAPGAD4AAECAwAAgb8=",
@@ -5943,7 +9529,7 @@
    "inputs": 1,
    "stereo": true
   },
-  "source": "7631ba38b1d9"
+  "source": "ed331185d734"
  },
  "texture.vert": {
   "code": "ACGAvggFxsIABcDCfwCMvxICAH4RAgJ+EAIEfgAAltICCAIEAQCW0gEIBgQCAJbSAAgKBAIAltIECgoEAQCW0gUKBgQAAJbSBgoCBEwJwMJECcjCAACW0g4MAgQBAJbSDQwGBAIAltIMDAoEfwCMvwcCBn4GAgh+BQIKfgQCDH4DAJbSEwQOBAQAltISBBIEBQCW0hEEFgQCAJbSEAQaBAIAltIUAgoEBQCW0hUCFgQEAJbSFgISBAEAltIXAg4EAQCW0gMABgQDAJbSAgASBAQAltIBABYEAACW0gAACgTPCAD4AAQDAYACBH4PAgD4CAkCAgAAgb8=",
@@ -5969,7 +9555,7 @@
    ],
    "exports": 1
   },
-  "source": "5998b004cc55"
+  "source": "7e1da2259528"
  },
  "texture.vert/stereo": {
   "code": "ACGAvoEGDjaCDiQ0mCQUOJskADgAIDjgAAACgAAgOOAKCgKACAXGwgAFwMKZJBw4ACA44A4OAoB/AIy/EAImfhMAltIACE4EEwCW0gQKTgQTAJbSDAxOBHEPjL8KAJbSCicCBJokADgNAJbSDScOBAwAltIMJwoECwCW0gsnBgQAIDjgAAACgBICJH4RAiZ+EgCW0gIISgQEAJbSAQhOBAQAltIFChIEBQCW0gYKSgQEAJbSDQwSBAUAltIODBYEcQ+MvwYAltIOCSoECgCW0g8JLgQLAJbSEAkyBAQAltIRCTYEgAImfnAPjL8AAJbSAAsaBAMAltIDCxIEAgCW0gILLgQBAJbSAQsqBNQAAPgAAAcAzwgA+AABAgMPAgD4CAkTEwAAgb8=",
@@ -5996,6 +9582,6 @@
    "exports": 1,
    "stereo": true
   },
-  "source": "5998b004cc55"
+  "source": "7e1da2259528"
  }
 }

@@ -230,3 +230,23 @@ light colour's alpha there (spheres 1.5, 2.5 at the flash; circle ribbons 4; spi
 such field, so the material's 1 stayed. The shaders already read the property; the converter and the plugin now carry
 the field over (`docs/conversion.md`, `src/setters.c`). Found on PC by holding `_TimeOffset` and `_EmissionColor`
 constant, which didn't stop the flash, and then dumping the per-renderer block's other members.
+
+## Halloween2: probe-lit materials (PLAN.md step 18, 2026-12-27)
+
+- Its trees, pumpkins, pumpkin faces and house (7 SimpleLit materials) are lit only by the baked reflection probe: PC's
+  variant reads two global cubemaps, `_ReflectionProbeTexture1`/`2` (set by the game's `BakedReflectionProbe`, a PS4 class
+  too), and turns each of their six channels into a light's colour through `_LightProbeLightBakeIdA`-`F` (globals the
+  lights set): `min(p, 0.5) * id.rgb + (max(p - 0.5, 0) * id.a)^2`. No directional diffuse. The PS4's nearest variant
+  adds diffuse and drops the emission mask: flat grey trees, faces in the wrong colour.
+- `shaders/probelit.vert.ll` (and `probelitpacked.vert.ll` for MESH_PACKING: a vertex is drawn only where
+  `|colour.g - _MeshPackingId| <= 0.1`) export the world normal and compute the emission and mask coordinates per vertex
+  (affine in uv and time). The four pixel programs are wrappers that `tools/shaders/probelit.js` writes from one template
+  around `@probeLight`, `@probeLitColor` and `@probeFog` (common.ll): the mask added, multiplied or absent; white boost or
+  plain emission; height fog softened by distance (HEIGHT_FOG_DEPTH_SOFTEN) or not.
+- Cubemaps: `@sampleCubeL` turns the direction into face coordinates in [1, 2] and the face index (`llvm.amdgcn.cube*`),
+  as Mesa does, for `image_sample_l` on a cube resource (binding dimension 4 in the program's interface).
+- Globals (the probe textures, bake ids, `_BaseColorBoost`) are in the constant buffer but not in the Shader's properties,
+  so the game's global values reach them.
+- The camera position comes from `@camPos`, which the build renames to `@camPosStereo` (UnityStereoGlobals) in the
+  stereo programs, like `@fogAmount`.
+- Debugging found the pumpkin texture dark on purpose: the faces are separate meshes (HalloweenPumpkinsLight).

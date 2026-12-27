@@ -152,6 +152,39 @@ SHADERS['EnvironmentPorter/CustomParticles Stars'] = {
   ],
 };
 
+// Halloween2's trees, pumpkins and house: lit by the baked reflection probe (the globals _ReflectionProbeTexture1/2 and
+// _LightProbeLightBakeIdA-F that the game's BakedReflectionProbe and lights set), with a white-boosted emission through
+// a mask, or (the house) a plain emission on a packed mesh. The PS4's build has no such variant: the nearest adds
+// directional diffuse light and drops the mask (flat grey trees, pumpkins without faces). DIRECTIONAL_RIM and
+// METAL_SMOOTHNESS_TEXTURE change nothing in PC's compiled variants.
+{
+  const PROBE = ['REFLECTION_PROBE', '_PROBE_CALCULATION_PRECISE', 'OCCLUSION_BEFORE_EMISSION', '_OCCLUSION_SOURCE_MPM_B', '_EMISSIONTEXTURE_SIMPLE',
+    '_EMISSION_ALPHA_SOURCE_COPY_EMISSION', 'HEIGHT_FOG'];
+  const allowed = [...SIMPLE_LIT_ALLOWED, 'DIRECTIONAL_RIM', 'METAL_SMOOTHNESS_TEXTURE'];
+  const properties = [
+    ...P('Color', '_Color', '_EmissionTexColor', '_NominalDiffuseLevel'),
+    ...P('Vector', '_InputUvMultiplier', '_EmissionTexSpeed', '_EmissionMaskSpeed', '_TimeHelperOffset'),
+    ...P('Float', '_TimeOffset', '_Smoothness', '_Metallic', '_AmbientMultiplier', '_AmbientMinimalValue', '_EmissionBrightness',
+      '_EmissionTexBloomIntensity', '_EmissionTexWhiteboostMultiplier', '_EmissionMaskIntensity', '_ReflectionProbeIntensity',
+      '_ReflectionProbeGrayscale', '_ColoredMetalMultiplier', '_WhiteOffset', '_FogHeightScale', '_FogHeightOffset', ...FOG),
+    ...P('Texture', '_EmissionTex', '_EmissionMask'),
+    ...P('Float', ...Object.values(SIMPLE_LIT_STATE)),
+  ];
+  SHADERS['EnvironmentPorter/SimpleLit Probe Masked'] = { pcShader: SIMPLE_LIT, required: [...PROBE, 'EMISSION_MASK', '_MASKBLEND_ADD', '_EMISSIONCOLORTYPE_WHITEBOOST'],
+    allowed, vertex: 'probelit', fragment: 'probelit', state: SIMPLE_LIT_STATE, properties };
+  SHADERS['EnvironmentPorter/SimpleLit Probe Packed'] = { pcShader: SIMPLE_LIT, required: [...PROBE, 'MESH_PACKING'],
+    allowed, vertex: 'probelitpacked', fragment: 'probelitflat', state: SIMPLE_LIT_STATE,
+    properties: [...properties.filter(p => !/Mask/.test(p.name)), ...P('Float', '_MeshPackingId')] };
+  // The pumpkins' glowing faces (separate meshes): the mask multiplies, the emission colour type is the main effect's
+  // (computed as the white boost), and the height fog softens with distance; their bloom copy has neither mask nor boost.
+  const soft = [...properties, ...P('Float', '_FogSoften', '_FogSoftenOffset')];
+  SHADERS['EnvironmentPorter/SimpleLit Probe Light'] = { pcShader: SIMPLE_LIT,
+    required: [...PROBE, 'EMISSION_MASK', '_EMISSIONCOLORTYPE_MAINEFFECT', 'HEIGHT_FOG_DEPTH_SOFTEN'],
+    allowed, vertex: 'probelit', fragment: 'probelitlight', state: SIMPLE_LIT_STATE, properties: soft };
+  SHADERS['EnvironmentPorter/SimpleLit Probe Soft'] = { pcShader: SIMPLE_LIT, required: [...PROBE, 'HEIGHT_FOG_DEPTH_SOFTEN'],
+    allowed, vertex: 'probelit', fragment: 'probelitflatsoft', state: SIMPLE_LIT_STATE, properties: soft.filter(p => !/^_EmissionMask$|MaskIntensity/.test(p.name)) };
+}
+
 function colorOf(pc, name) {
   const e = pc.m_SavedProperties.m_Colors.find(p => p.first === name);
   return e ? e.second : null;

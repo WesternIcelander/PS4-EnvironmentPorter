@@ -55,11 +55,11 @@ const macros = src => src.replace(/\bf\(([-+0-9.eE]+)\)/g, (m, x) => fhex(x)).re
 // stereo programs bind (UnityStereoGlobals for UnityPerFrame; UnityPerCamera without _WorldSpaceCameraPos, whose stereo
 // copy is in UnityStereoGlobals).
 const stereo = (src, vertex) => {
-  const fog = !vertex && src.includes('@fogAmount(');
+  const fog = !vertex && (src.includes('@fogAmount(') || src.includes('@camPos('));
   let t = vertex
     ? src.replace(/@worldToClip\(<4 x i32> %frame, /g, '@worldToClipStereo(<4 x i32> %frame, i32 %v3, ').replace(/@exportPos\(<4 x float> (%\w+)\)/g, '@exportPosStereo(<4 x float> $1, i32 %v3)')
       .replace(/@fogParam\(/g, '@fogParamStereo(').replace(/@eyeIndex\(/g, '@eyeIndexStereo(')
-    : src.replace(/@fogAmount\(/g, '@fogAmountStereo(');
+    : src.replace(/@fogAmount\(/g, '@fogAmountStereo(').replace(/@camPos\(/g, '@camPosStereo(');
   if (vertex && /@worldToClip\(|@exportPos\(/.test(t)) throw new Error('stereo: a call left unrenamed');
   return t.replace(/^; ps4: (\{.*\})\s*$/m, (m, j) => { const x = JSON.parse(j);
     x.cbs = x.cbs.map(c => (c === 'UnityPerFrame' ? 'UnityStereoGlobals' : c === 'UnityPerCamera' ? (fog ? 'UnityStereoGlobals' : 'UnityPerCamera/stereo') : c));
