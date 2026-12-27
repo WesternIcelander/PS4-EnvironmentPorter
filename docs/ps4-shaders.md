@@ -250,3 +250,18 @@ constant, which didn't stop the flash, and then dumping the per-renderer block's
 - The camera position comes from `@camPos`, which the build renames to `@camPosStereo` (UnityStereoGlobals) in the
   stereo programs, like `@fogAmount`.
 - Debugging found the pumpkin texture dark on purpose: the faces are separate meshes (HalloweenPumpkinsLight).
+
+## Rock Mixtape 2: crowd flashlights and waterfalls (PLAN.md step 18, 2026-12-27)
+
+- The red dots and rectangles floating below the stage on PC are the crowd's 300 flashlights
+  (`FlashlightCrowd_RockMixtapeTwo`, light id 400): a SimpleLit material whose colour is an emission texture that
+  `MaterialPropertyBlockColorSetter` tints through `_EmissionTexColor`. The PS4's nearest variant has no
+  `_EMISSIONTEXTURE_SIMPLE`, so they drew black. `shaders/flashlight.frag.ll` (with `probelit.vert.ll`) computes PC's
+  variant: the reflection probe with box projection (`_ReflectionProbePosition`, `_ReflectionProbeBoundsMin`/`Max`, set
+  by the PS4's `BakedReflectionProbe` too) and the plain probe math (no precise saturation steps), ambient, the emission,
+  and the bloom fog. It reuses `@probeChannel`, `@probeSat`, `@probeFog` and the probe-lit constant buffer.
+- The waterfalls' transparent layer (CustomParticles): the main texture on the mesh's second UVs, distorted, with two
+  scrolling red masks added to its alpha, and fog that lerps the colour to the bloom pre-pass (`_FOGTYPE_LERP`).
+  `shaders/particlesuv2.vert.ll` and `waterfall.frag.ll`. The PS4's nearest variant multiplied the masks and dropped
+  the distortion and second UVs (a flat pink sheet). Their opaque layer (SimpleLit with a normal map, specular, point
+  lights and box-projected reflections) still uses the PS4's nearest variant.

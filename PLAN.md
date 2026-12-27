@@ -355,7 +355,11 @@ on, the tool version, and the components dropped.
       (`shaders/probelit*`, `docs/ps4-shaders.md`). **Done** (2026-12-27): matches PC at 0:36 of 556e8, except the orange
       sky glow and ground haze, which every environment shows weaker on the console.
     - Prodigy: the smoke haze (BigSmokePS) doesn't show, so the crowd and the orange glow are missing; side blocks flat red.
-    - Rock Mixtape 2: the waterfalls are flat pink cutouts; the floating red particles are missing.
+    - Rock Mixtape 2: the waterfalls are flat pink cutouts; the floating red particles are missing. The "particles" are the
+      crowd's 300 flashlights, which drew black (no emission texture on the PS4): our own shader
+      (`shaders/flashlight.frag.ll`). **Done** (2026-12-27). The waterfalls' transparent layer has its own shader now
+      (streaks, masks, distortion on the second UVs); still open: their opaque layer (normal map, specular, point lights),
+      so they look brighter and pinker than on PC.
     - Hip Hop Mixtape 2: floor rails and dice cubes bright white where PC has them dark.
     - Later, if Siggi wants them: Grid's red glow, Prism's white lasers and frame, Halloween2026's ghosts, the weaker fog
       and bloom everywhere.

@@ -183,7 +183,35 @@ SHADERS['EnvironmentPorter/CustomParticles Stars'] = {
     allowed, vertex: 'probelit', fragment: 'probelitlight', state: SIMPLE_LIT_STATE, properties: soft };
   SHADERS['EnvironmentPorter/SimpleLit Probe Soft'] = { pcShader: SIMPLE_LIT, required: [...PROBE, 'HEIGHT_FOG_DEPTH_SOFTEN'],
     allowed, vertex: 'probelit', fragment: 'probelitflatsoft', state: SIMPLE_LIT_STATE, properties: soft.filter(p => !/^_EmissionMask$|MaskIntensity/.test(p.name)) };
+  // Rock Mixtape 2's crowd flashlights: probe-lit with box projection, the simpler (not precise) probe math, and an emission
+  // texture that MaterialPropertyBlockColorSetter tints through _EmissionTexColor. The PS4's nearest variant has no emission
+  // texture: the lights drew black. LIGHT_FALLOFF and a distortion target without DISTORTION_SIMPLE change nothing in PC's
+  // compiled variant.
+  SHADERS['EnvironmentPorter/SimpleLit Probe Box Emission'] = { pcShader: SIMPLE_LIT,
+    required: ['REFLECTION_PROBE', 'REFLECTION_PROBE_BOX_PROJECTION', 'MULTIPLY_REFLECTIONS', '_EMISSIONTEXTURE_SIMPLE', 'FOG', 'HEIGHT_FOG'],
+    allowed: [...SIMPLE_LIT_ALLOWED, 'LIGHT_FALLOFF', '_DISTORTION_TARGET_EMISSIONTEX'],
+    vertex: 'probelit', fragment: 'flashlight', state: SIMPLE_LIT_STATE,
+    properties: properties.filter(p => !/Mask|Whiteboost|Grayscale|ColoredMetal|WhiteOffset/.test(p.name)) };
 }
+
+// Rock Mixtape 2's transparent waterfalls: the main texture on the second UVs, distorted, plus two scrolling red masks,
+// added; fog lerps the colour to the bloom pre-pass. The PS4's nearest variant multiplies the masks and drops the
+// distortion and second UVs (a flat pink sheet).
+SHADERS['EnvironmentPorter/CustomParticles Waterfall'] = {
+  pcShader: CUSTOM_PARTICLES,
+  required: ['MAIN_TEXTURE', 'MASK', 'MASK2', 'MASK_RED_IS_ALPHA', 'MASK2_RED_IS_ALPHA', '_MASKBLEND_ADD', '_MASK2BLEND_ADD', 'DISTORTION_SIMPLE',
+    'SECONDARY_UVS_MAIN', '_SECONDARY_UVS_IMPORT', 'SQUARE_ALPHA', 'GREEN_CHANNEL_WHITEBOOST', 'HEIGHT_FOG', '_FOGTYPE_LERP'],
+  allowed: ['_WHITEBOOSTTYPE_MAINEFFECT'],
+  vertex: 'particlesuv2', fragment: 'waterfall', state: CUSTOM_PARTICLES_STATE,
+  properties: [
+    ...P('Color', '_Color'),
+    ...P('Vector', '_UvPanning', '_MaskPanning', '_Mask2Panning', '_DistortionPanning', '_DistortionAxes', '_TimeHelperOffset'),
+    ...P('Float', '_TimeOffset', '_MaskStrength', '_Mask2Strength', '_DistortionStrength', '_Intensity', '_AlphaMultiplier',
+      '_QuestWhiteboostMultiplier', '_FogHeightScale', '_FogHeightOffset', '_FogStartOffset', '_FogScale'),
+    ...P('Texture', '_MainTex', '_MaskTex', '_Mask2Tex'), ...P('Texture', '_DistortionTex'),
+    ...P('Float', ...new Set(Object.values(CUSTOM_PARTICLES_STATE))),
+  ],
+};
 
 function colorOf(pc, name) {
   const e = pc.m_SavedProperties.m_Colors.find(p => p.first === name);
